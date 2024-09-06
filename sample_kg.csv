@@ -1,0 +1,5 @@
+x_name,x_type,y_name,y_type,relation
+Alice,Person,Apple,Food,LIKES_TO_EAT
+Alice,Person,reading,Activity,HAS_HOBBY
+Alice,Person,Pizza,Food,LIKES_TO_EAT
+Alice,Person,Berlin,Place,LIVES_IN

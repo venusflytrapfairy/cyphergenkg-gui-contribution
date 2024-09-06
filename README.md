@@ -1,0 +1,60 @@
+# gui
+
+This repository contains a web gui for querying knwoledge graphs using llms and the instructions on how to use it.
+
+## Getting started
+
+### Installing python packages
+
+Create a virtual environment using `python3 -m venv env-name`.
+
+Activate the virtual environment using `source env-name/bin/activate`.
+
+To install the python packages required to run this web gui, run
+`pip install -r requirements.txt`
+
+### Getting Neo4j
+
+Download Neo4j from the [official website](https://neo4j.com/deployment-center/?desktop-gdb). You do not need admin rights for the Linux AppImage.
+
+The AppImage can be started by navigating into the directory it is saved in and executing `./AppImageName`.
+
+### Getting Ollama
+
+Follow [this guide](https://github.com/ollama/ollama/blob/main/docs/linux.md) to install Ollama.
+
+Use `ollama pull modelname` to pull the desired LLMs.
+
+### Extracting subgraph from PrimeKG
+
+Download the PrimeKG csv file from the [PrimeKG repository](https://github.com/mims-harvard/PrimeKG?tab=readme-ov-file).
+
+Run `python convert_primekg.py --file_path path/to/kgfile.csv --out_dir desired/outdir/`.
+
+This will create a 2-hop subgraph around "multiple sclerosis", make most of the bidirectional relationships unidirectional and rename some relationships accordingly.
+
+### Importing graph into Neo4j
+
+This can be done with a small sample KG using the `sample_kg.csv` or using the 2-hop PrimeKG subgraph.
+
+To import the graph file into Neo4j, start the Neo4j AppImage, create a new project and add a new database. Make sure that the APOC plugin is installed.
+
+Then, click on the three dots next to the DBMS and choose Open Folder > Import. Copy the 2-hop file into this directory.
+
+Start the database.
+
+Then, execute `python import_data.py --file-name kg_file-name.csv`.
+
+Check that the data have been imported correctly into the database by checking in the Neo4j Browser.
+
+### Running Web Gui
+
+Ensure that the Neo4j Database and Ollama are running. Then, run `streamlit run web_gui.py`.
+
+When using the sample graph, check the graph file for an inspiration for questions.
+
+The 50 benchmark questions can be found in `questions.tsv`.
+
+## License
+
+??
