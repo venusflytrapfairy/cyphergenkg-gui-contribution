@@ -1,6 +1,6 @@
 # gui
 
-This repository contains a web gui for querying knwoledge graphs using llms and the instructions on how to use it.
+This repository contains a web gui for querying knowledge graphs using llms and the instructions on how to use it.
 
 ## Getting started
 
