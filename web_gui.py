@@ -6,10 +6,12 @@ import re
 #from langchain_openai import ChatOpenAI
 from langchain_community.llms import Ollama
 from langchain.prompts import PromptTemplate
+from langchain_openai import ChatOpenAI
 import datetime
 import json
 import pandas as pd
 import ollama
+import os
 
 st.title("Knowledge Graph Question Answering")
 
@@ -31,7 +33,7 @@ The question is:
 response_generation_template = """Task: Generate a response sentence based on the question and the list of answers. The question is {question} and 
 the list of answers is {answers}. Don't say anything else.
 """
-
+openai_key = os.getenv('OPENAI_KEY')
 
 
 def generate_response(question, model):
@@ -47,7 +49,10 @@ def generate_response(question, model):
     rel_dir_dict = get_rel_dir_dict(schema)
     node_types = get_node_types(schema)
     dir_dict = get_dir_dict(rel_dir_dict)
-    llm = Ollama(model=model, temperature=0, keep_alive="10m", cache=False)
+    if "gpt" in model:
+        llm = ChatOpenAI(temperature=0,model=model,openai_api_key=openai_key)
+    else:
+        llm = Ollama(model=model, temperature=0, keep_alive="10m", cache=False)
     cypher_prompt = PromptTemplate(
         template=cypher_generation_template,
         input_variables=["question", "schema", "relations", "nodes"],
@@ -97,6 +102,7 @@ def generate_response(question, model):
 with st.form("my_form"):
     models = ollama.list()["models"]
     models = [x["name"] for x in models]
+    models = ["gpt-4o", "gpt-4-turbo"] + models
 
     model_choice = st.selectbox(
         'Choose a model:',
