@@ -102,7 +102,8 @@ def generate_response(question, model):
 with st.form("my_form"):
     models = ollama.list()["models"]
     models = [x["name"] for x in models]
-    models = ["gpt-4o", "gpt-4-turbo"] + models
+    if openai_key:
+        models = ["gpt-4o", "gpt-4-turbo"] + models
 
     model_choice = st.selectbox(
         'Choose a model:',

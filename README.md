@@ -47,6 +47,9 @@ Then, execute `python import_data.py --file-name kg_file-name.csv`.
 
 Check that the data have been imported correctly into the database by checking in the Neo4j Browser.
 
+### Using the GPT API
+Export your Openai API key as an environment variable by running `export OPENAI_KEY="your-key"` in your terminal.
+
 ### Running Web Gui
 
 Ensure that the Neo4j Database and Ollama are running. Then, run `streamlit run web_gui.py`.
