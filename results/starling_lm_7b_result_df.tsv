@@ -1,0 +1,822 @@
+hop_nr	question	answer	extractable_relations	named_items	named_item_types	result	aimessage	parsed_cypher	checked_cypher	correct
+1	What are the names of the drugs that are contraindicated when a patient has multiple sclerosis?	Ascorbic acid;Zinc gluconate	contraindication	multiple sclerosis	drug	[]	"
+To generate a Cypher statement to query the graph database for the names of drugs that are contraindicated when a patient has multiple sclerosis, you can use the following query:
+
+```cypher
+MATCH (disease:disease {name: 'Multiple Sclerosis'})-[:contraindication]->(drug:drug)
+RETURN drug.name AS ContraindicatedDrugs
+```
+
+This Cypher statement will return the names of drugs that have a contraindication relationship with the disease node labeled as ""Multiple Sclerosis""."	"MATCH (disease:disease {name: 'Multiple Sclerosis'})-[:contraindication]->(drug:drug)
+RETURN drug.name AS ContraindicatedDrugs"	"MATCH (disease:disease {name: 'Multiple Sclerosis'})<-[:contraindication]-(drug:drug)
+RETURN drug.name AS ContraindicatedDrugs"	False
+1	Which drugs are contraindicated when I have dermatitis?	Hydrocortisone;Cortisone acetate;Triamcinolone	contradindication	dermatitis	drug	"Generated Cypher Statement is not valid
+{code: Neo.ClientError.Statement.SyntaxError} {message: Unexpected end of input: expected CYPHER, EXPLAIN, PROFILE or Query (line 0, column 0 (offset: 1))
+""""
+ ^}"	" Dermatitis, which refers to inflammation of the skin, can be caused by various factors such as allergies, irritants, infections, or autoimmune conditions. When treating dermatitis, certain medications may be contraindicated or require caution due to potential side effects or interactions with other treatments. Here are some examples:
+
+1. Topical corticosteroids: These are commonly used for treating inflammatory skin conditions like eczema and dermatitis. However, prolonged use or high-potency steroids may cause skin atrophy, telangiectasias, or adrenal suppression.
+2. Topical calcineurin inhibitors (tacrolimus and pimecrolimus): These are alternative treatments for inflammatory skin conditions but should be used with caution in patients with a history of herpes simplex virus infection, as they may increase the risk of reactivation.
+3. Phototherapy: Ultraviolet (UV) light therapy can be effective for treating dermatitis, but it requires careful monitoring to avoid side effects such as skin aging, cataracts, or an increased risk of skin cancer.
+4. Systemic immunosuppressants (e.g., methotrexate, cyclosporine): These medications can be used for severe cases of dermatitis but may have significant side effects, including liver toxicity, kidney damage, and an increased risk of infections.
+5. Antibiotics: If a bacterial infection is present alongside dermatitis, antibiotics may be prescribed. However, prolonged use or improper use can lead to antibiotic resistance and other side effects.
+6. Oral corticosteroids: These are typically reserved for short-term use due to potential side effects such as adrenal suppression, osteoporosis, and hyperglycemia.
+
+Before starting any treatment, it is essential to consult with a healthcare professional who can assess your specific condition and recommend the most appropriate course of action. They will consider factors such as the type of dermatitis you have, its severity, and any potential drug interactions or contraindications."			False
+1	Which drugs cause Alkalosis as a side effect?	Methylprednisolone;Prednisone	side effect	Alkalosis	drug	"Generated Cypher Statement is not valid
+{code: Neo.ClientError.Statement.SyntaxError} {message: Unexpected end of input: expected CYPHER, EXPLAIN, PROFILE or Query (line 0, column 0 (offset: 1))
+""""
+ ^}"	" Alkalosis, or an increase in blood pH above the normal range of 7.35 to 7.45, can be caused by several medications as a side effect. Some of these drugs include:
+
+1. Diuretics: These medications are used to treat fluid retention and high blood pressure. Examples include furosemide (Lasix), bumetanide (Bumex), and ethacrynic acid.
+2. Beta-blockers: These drugs are used to treat heart conditions, hypertension, glaucoma, and migraines. Examples include propranolol (Inderal), atenolol (Tenormin), and metoprolol (Lopressor).
+3. Antacids: Overuse of antacids can cause alkalosis by neutralizing stomach acid and increasing the pH of the blood. Examples include aluminum hydroxide (Amphojel) and magnesium hydroxide (Milk of Magnesia).
+4. Theophylline: This medication is used to treat asthma and chronic obstructive pulmonary disease (COPD). Overdose or excessive use can lead to alkalosis.
+5. Sodium bicarbonate: This drug is used to treat metabolic acidosis, but if administered in excess, it can cause alkalosis.
+6. Certain anesthetics and local anesthetics: These drugs are used during surgery or for pain relief. Examples include lidocaine (Xylocaine) and propofol (Diprivan).
+7. Tricyclic antidepressants: These medications are used to treat depression. Examples include amitriptyline (Elavil), imipramine (Tofranil), and desipramine (Norpramin).
+
+It is important to note that alkalosis can also occur due to non-drug factors, such as hyperventilation, certain medical conditions, or high altitude exposure. Always consult with a healthcare professional if you have concerns about potential side effects from medications you are taking."			False
+1	Which drugs have Anxiety as side effect?	Methylprednisolone;Prednisone;Hydrocortisone;Dexamethasone;Betamethasone	side effect	Anxiety	drug	"Generated Cypher Statement is not valid
+{code: Neo.ClientError.Statement.SyntaxError} {message: Unexpected end of input: expected CYPHER, EXPLAIN, PROFILE or Query (line 0, column 0 (offset: 1))
+""""
+ ^}"	" Many medications and substances can cause anxiety as a side effect, including but not limited to:
+
+1. Antidepressants: Some antidepressant medications, such as selective serotonin reuptake inhibitors (SSRIs) like fluoxetine (Prozac), sertraline (Zoloft), and paroxetine (Paxil); serotonin-norepinephrine reuptake inhibitors (SNRIs) like venlafaxine (Effexor) and duloxetine (Cymbalta); and tricyclic antidepressants like amitriptyline, imipramine, and clomipramine can cause anxiety as a side effect.
+2. Beta-blockers: These medications, used to treat heart conditions and high blood pressure, can sometimes cause anxiety or mood changes as side effects. Examples include propranolol, atenolol, and metoprolol.
+3. Corticosteroids: These drugs are used to reduce inflammation and suppress the immune system but can cause mood swings, irritability, and anxiety as side effects. Examples include prednisone and methylprednisolone.
+4. Stimulants: Medications like methylphenidate (Ritalin) and amphetamines (Adderall), commonly used to treat ADHD, can cause anxiety or restlessness as side effects.
+5. Anticholinergic medications: These drugs, which include some antihistamines (like diphenhydramine) and certain medications for Parkinson's disease (like trihexyphenidyl), can cause anxiety as a side effect.
+6. Alcohol and recreational drugs: Substances like alcohol, cocaine, amphetamines, and marijuana can induce feelings of anxiety or panic in some individuals.
+7. Withdrawal from certain substances: Rapid withdrawal from alcohol, benzodiazepines, or opioids can cause anxiety as a side effect.
+
+It's important to note that the presence of anxiety as a side effect may depend on individual sensitivity and the specific medication or substance involved. If you suspect that your anxiety is due to a medication you are taking, it's crucial to discuss this with your healthcare provider, who can help determine if there are alternative treatments available for your condition."			False
+1	Which genes are expressed in the eye?	CBLB;RBPJ;KCNJ10;SLC11A1;CLEC16A	expression present in anatomical structure	eye	gene_protein	"Generated Cypher Statement is not valid
+{code: Neo.ClientError.Statement.SyntaxError} {message: Unexpected end of input: expected CYPHER, EXPLAIN, PROFILE or Query (line 0, column 0 (offset: 1))
+""""
+ ^}"	"
+
+The expression of genes in the eye varies depending on the specific cell types and tissues present within the eye. Some key genes involved in eye development, maintenance, and function include:
+
+1. Pax6: This gene is crucial for eye development and is responsible for specifying the eye field during embryonic development. Mutations in Pax6 can lead to various eye disorders such as aniridia (absence of iris) and microphthalmia (small eyes).
+
+2. Opa1: This gene encodes a protein that plays a role in maintaining the integrity of mitochondria, which are essential for energy production in cells. Mutations in OPA1 can cause optic atrophy, leading to vision loss.
+
+3. RHO: The Rho family of small GTPases, including RhoA, RhoB, and RhoC, play important roles in the regulation of cell shape, adhesion, and migration during eye development and maintenance. Mutations in these genes can lead to various eye disorders such as retinitis pigmentosa and glaucoma.
+
+4. CRYAB: This gene encodes a heat shock protein (HSP) that helps maintain the structural integrity of cytoskeletal proteins, which are essential for maintaining cell shape and function. Mutations in CRYAB can cause cataracts, a common eye disorder characterized by clouding of the lens.
+
+5. RPE65: This gene encodes an enzyme involved in the visual cycle, converting vitamin A into retinal, which is then incorporated into rhodopsin (rod photopigment) in photoreceptor cells. Mutations in RPE65 can cause Leber congenital amaurosis, a severe form of blindness.
+
+6. CACNA1F: This gene encodes a subunit of the voltage-gated calcium channel involved in regulating the release of neurotransmitters in photoreceptor cells. Mutations in CACNA1F can cause congenital stationary night blindness, a disorder characterized by difficulty seeing in low light conditions.
+
+These are just a few examples of genes expressed in the eye, and many more are involved in various aspects of eye development, function, and disease."			False
+1	What genes are expressed in the nasopharynx?	RBPJ	expression present in anatomical structure	nasopharynx	gene_protein	"Generated Cypher Statement is not valid
+{code: Neo.ClientError.Statement.SyntaxError} {message: Unexpected end of input: expected CYPHER, EXPLAIN, PROFILE or Query (line 0, column 0 (offset: 1))
+""""
+ ^}"	"
+
+The nasopharynx, located at the posterior part of the nasal cavity and the base of the skull, plays a crucial role in respiration, olfaction, and auditory function. The expression of genes in the nasopharynx is influenced by various factors such as cell types, developmental stages, and environmental conditions. Some key genes that are expressed in the nasopharynx include:
+
+1. Homeobox genes (e.g., HOXA2, HOXA9, HOXB8): These genes play a critical role in the development of the head and neck region during embryogenesis.
+2. Transcription factors: Many transcription factors are involved in regulating gene expression in the nasopharynx, such as PAX1, PAX9, SOX9, and MSX1. These proteins control cell differentiation, proliferation, and tissue organization.
+3. Odorant receptor genes (e.g., OR2AT4, OR51A1): These genes encode olfactory receptors that are expressed in the olfactory epithelium of the nasal cavity, allowing for the detection of various odorants.
+4. Immunoglobulin genes: The nasopharynx contains immune cells such as lymphocytes and plasma cells, which express immunoglobulin genes (e.g., IGHM, IGHA1, IGHG1) to produce antibodies against pathogens.
+5. Cilia-related genes: The nasopharynx contains ciliated epithelial cells that help in mucus clearance and airway defense. Genes involved in cilia formation and function include DNAI1, DNAH11, and RPGRIP1L.
+6. Epidermal growth factor receptor (EGFR) and its ligands: These genes play a role in cell proliferation, differentiation, and tissue repair in the nasopharynx.
+7. Genes involved in auditory function: The nasopharynx is adjacent to the middle ear, and genes related to hearing, such as TECTA, MYH9, and GJB2, are expressed in this region.
+
+This list is not exhaustive, as gene expression in the nasopharynx can vary depending on the specific cell types and tissues being considered. Additionally, environmental factors, diseases, and genetic predispositions can influence the expression of these genes in the nasopharynx."			False
+1	What proteins interact with GRB2?	CBLB;GC;IL7R;P2RX7;TNFRSF1A;VCAM1	protein-protein interaction	GRB2	gene_protein	"Generated Cypher Statement is not valid
+{code: Neo.ClientError.Statement.SyntaxError} {message: Unexpected end of input: expected CYPHER, EXPLAIN, PROFILE or Query (line 0, column 0 (offset: 1))
+""""
+ ^}"	"
+GRB2 (Grb2, or Growth Factor Receptor Binding Protein 2) is a key adaptor protein that plays a central role in signal transduction pathways. It interacts with various proteins to mediate cellular responses to extracellular signals. Some of the major proteins that interact with GRB2 include:
+
+1. SOS (Son of Sevenless): This guanine nucleotide exchange factor (GEF) for Ras family GTPases activates Ras by exchanging GDP for GTP on Ras proteins, thereby initiating downstream signaling cascades.
+
+2. SHP2 (Src Homology 2 Domain-Containing Tyrosine Phosphatase 2): This non-receptor tyrosine phosphatase dephosphorylates and activates various signaling proteins, including Ras and ERK1/2 kinases.
+
+3. Gab1 (Growth Factor Receptor Binding Protein 1): This adaptor protein binds to the activated receptors and recruits GRB2-SOS complexes to initiate Ras activation.
+
+4. Nck (Nck Family Adaptor Proteins): These adaptor proteins interact with GRB2 and facilitate the assembly of signaling complexes, including those involving Rho GTPases.
+
+5. PLCγ (Phospholipase Cγ): These enzymes hydrolyze phosphatidylinositol 4,5-bisphosphate (PIP2) into inositol 1,4,5-trisphosphate (IP3) and diacylglycerol (DAG), which subsequently activate downstream signaling pathways.
+
+6. Ras family GTPases (Ras, Rap1, and Rap2): These small G proteins are activated by GRB2-SOS complexes and mediate various cellular responses, including proliferation, differentiation, and migration.
+
+7. ERK1/2 (Extracellular Signal-Regulated Kinases 1 and 2): These kinases are activated downstream of Ras and mediate a variety of cellular processes, such as cell growth, differentiation, and survival.
+
+These interactions form complex signaling networks that allow GRB2 to participate in various cellular processes, including proliferation, differentiation, migration, and apoptosis."			False
+1	What proteins interact with the protein KPNA2?	CBLB;IL7R;IL10;VCAM1	protein-protein interaction	KPNA2	gene_protein	"Generated Cypher Statement is not valid
+{code: Neo.ClientError.Statement.SyntaxError} {message: Unexpected end of input: expected CYPHER, EXPLAIN, PROFILE or Query (line 0, column 0 (offset: 1))
+""""
+ ^}"	"1. Importin alpha (IMPα): IMPα is a family of proteins that function as receptors for nuclear localization signals (NLS) found in many proteins, including KPNA2. They bind to NLS-containing cargo proteins and transport them into the nucleus through interaction with importin beta (IMPβ).
+
+2. Importin beta (IMPβ): IMPβ is a family of proteins that function as adaptors for the nuclear import machinery. They interact with IMPα-cargo complexes and facilitate their translocation across the nuclear pore complex into the nucleus.
+
+3. Exportin 1 (XPO1): XPO1 is an export receptor that interacts with KPNA2 and other exportins to mediate the transport of cargo proteins out of the nucleus into the cytoplasm.
+
+4. RanGTP: Ran, a small G protein, binds to guanine nucleotides (GDP or GTP) and exists in two forms: RanGDP and RanGTP. The interaction between RanGTP and importins regulates the nuclear transport of cargo proteins, including KPNA2.
+
+5. Nucleoporins: These are a family of proteins that form the nucleus's pore complexes, which serve as gates for the selective transport of macromolecules between the nucleus and cytoplasm. Nucleoporins interact with importin complexes to facilitate nuclear transport.
+
+6. KPNA1: KPNA2 can also interact with its paralog, KPNA1 (also known as IMPα1), which is involved in the nuclear import of other cargo proteins.
+
+These interactions are crucial for the proper localization and function of KPNA2 within the cell."			False
+1	What are off-label uses of Zinc gluconate?	methemoglobinemia;sulfhemoglobinemia;attention deficit-hyperactivity disorder;attention deficit hyperactivity disorder, inattentive type;gastroenteritis;acrodermatitis enteropathica	off_label_use	zinc gluconate		"Generated Cypher Statement is not valid
+{code: Neo.ClientError.Statement.SyntaxError} {message: Unexpected end of input: expected CYPHER, EXPLAIN, PROFILE or Query (line 0, column 0 (offset: 1))
+""""
+ ^}"	"1. Cold sores: Some studies suggest that zinc gluconate may help reduce the duration and severity of cold sore outbreaks when applied topically as a cream or ointment.
+
+2. Diabetic foot ulcers: Zinc gluconate has been used in some cases to promote wound healing in diabetic foot ulcers, although more research is needed to confirm its effectiveness.
+
+3. Acne: Some dermatologists recommend using zinc gluconate as a topical treatment for acne due to its potential anti-inflammatory and antibacterial properties.
+
+4. Age-related macular degeneration (AMD): Zinc supplements, including zinc gluconate, have been studied for their potential role in slowing the progression of AMD, a leading cause of vision loss in older adults. However, results from clinical trials have been mixed, and further research is needed to determine its efficacy.
+
+5. Wilson's disease: Zinc gluconate has been used as part of a treatment plan for Wilson's disease, a rare genetic disorder that causes excess copper accumulation in the body, leading to liver and neurological problems.
+
+6. Alcohol-induced liver disease: Some studies have suggested that zinc supplementation may help improve liver function in patients with alcohol-induced liver disease, although more research is needed to confirm these findings.
+
+It's important to note that off-label uses of any medication or supplement should be discussed with a healthcare professional before implementation, as they can provide personalized advice based on an individual's medical history and current health status."			False
+1	What are off-label uses for Ascorbic acid?	Coronavinae infectious disease	off_label_use	Ascorbic acid		"Generated Cypher Statement is not valid
+{code: Neo.ClientError.Statement.SyntaxError} {message: Unexpected end of input: expected CYPHER, EXPLAIN, PROFILE or Query (line 0, column 0 (offset: 1))
+""""
+ ^}"	"1. Cold and Flu Prevention: While there's no definitive evidence that vitamin C prevents colds, it may reduce the duration and severity of cold symptoms. Some studies suggest that taking 200 mg of vitamin C twice daily may shorten the length of a cold by as much as one to two days.
+
+2. Asthma: Vitamin C may help prevent asthma attacks in some people, possibly due to its anti-inflammatory properties.
+
+3. Eye Health: Some research suggests that vitamin C may slow the progression of age-related macular degeneration and cataracts.
+
+4. Heart Disease: Vitamin C may help prevent heart disease by reducing inflammation, improving artery function, and lowering blood pressure.
+
+5. Cancer Prevention: Some studies suggest that vitamin C may reduce the risk of certain types of cancer, such as stomach, lung, and breast cancers.
+
+6. Smoking Cessation: Vitamin C supplements may help people quit smoking by reducing withdrawal symptoms.
+
+7. Skin Health: Vitamin C is essential for collagen production, which helps maintain skin's youthful appearance and aids in wound healing.
+
+8. Immunity Booster: Vitamin C is known to boost the immune system, making it more effective at fighting off infections.
+
+9. Diabetes Management: Some research suggests that vitamin C may help manage diabetes by improving insulin sensitivity and reducing oxidative stress.
+
+10. Oral Health: Vitamin C may help prevent gum disease and tooth decay by maintaining healthy gums and preventing scurvy, a condition caused by a deficiency of vitamin C.
+
+It's important to note that while these potential benefits exist, more research is needed to confirm the effectiveness of ascorbic acid for these off-label uses. Always consult with a healthcare professional before starting any supplement regimen."			False
+2	In which cellular components is a protein expressed that is associated with the Spasticity phenotype?	plasma membrane;cytoplasm;integral component of plasma membrane;membrane raft;actin cytoskeleton;glutamatergic synapse;mitochondrial outer membrane;integral component of presynaptic membrane;GABA-ergic synapse;growth cone;integral component of mitochondrial membrane	gene/protein associated with phenotype;interacts with cellular component	Spasticity	cellular component;gene_protein;effect_phenotype	"Generated Cypher Statement is not valid
+{code: Neo.ClientError.Statement.SyntaxError} {message: Unexpected end of input: expected CYPHER, EXPLAIN, PROFILE or Query (line 0, column 0 (offset: 1))
+""""
+ ^}"	"
+Spasticity is a motor disorder characterized by an increase in tonic stretch reflexes (muscle tone) resulting from hyperexcitability of the stretch reflex, which leads to intermittent velocity-dependent increases in resistance to passive stretch of muscles and tendon jerks. The expression of proteins associated with spasticity can be found in various cellular components, including:
+
+1. Motor neurons: Spasticity is often a result of damage to the central nervous system (CNS) or peripheral nerves, leading to altered excitability of motor neurons. Proteins such as glutamate receptors (e.g., N-methyl-D-aspartate receptor, NMDA receptor) and ion channels (e.g., voltage-gated sodium channels, calcium channels) play crucial roles in the regulation of motor neuron excitability.
+
+2. Glial cells: Astrocytes and oligodendrocytes are essential components of the CNS and play a role in maintaining the homeostatic environment for neuronal function. Dysregulation of glial cell functions, such as reactive astrogliosis and altered myelin formation by oligodendrocytes, can contribute to spasticity.
+
+3. Synapses: Proteins involved in synaptic transmission and plasticity, such as neurotransmitters (e.g., glutamate, glycine, GABA), receptors (e.g., AMPA receptor, GABA-B receptor), and signaling molecules (e.g., endocannabinoids), can modulate the excitability of motor neurons and contribute to spasticity.
+
+4. Intracellular signaling pathways: Proteins involved in intracellular signaling cascades, such as G-proteins, ion channels, and kinases (e.g., protein kinase C, PKC), can modulate the excitability of neurons and glial cells, thereby influencing spasticity.
+
+In summary, proteins associated with spasticity are expressed in various cellular components, including motor neurons, glial cells, synapses, and intracellular signaling pathways. Understanding the molecular mechanisms underlying spasticity can provide potential targets for therapeutic interventions."			False
+2	In which cellular components is a protein expressed that is associated with Nausea?	cytoplasm;extracellular space;extracellular region;secretory granule;secretory granule lumen	gene/protein associated with phenotype;interacts with cellular component	Nausea	cellular component;gene_protein;effect_phenotype	"Generated Cypher Statement is not valid
+{code: Neo.ClientError.Statement.SyntaxError} {message: Unexpected end of input: expected CYPHER, EXPLAIN, PROFILE or Query (line 0, column 0 (offset: 1))
+""""
+ ^}"	"1. Gastrin-releasing peptide (GRP) receptor: GRP is a neuropeptide that stimulates gastrin secretion and has been implicated in the regulation of nausea and vomiting. The GRP receptor, also known as the calcitonin gene-related peptide B (CGRP-B) receptor, is expressed in various cellular components including neurons, enteric glial cells, and enterochromaffin cells in the gastrointestinal tract.
+
+2. Neurokinin 1 (NK1) receptor: Substance P, a neuropeptide involved in nausea and vomiting, binds to the NK1 receptor, which is expressed in the central nervous system (CNS) and peripheral nervous system (PNS), particularly in the gastrointestinal tract.
+
+3. Dopamine D2 receptors: These receptors are involved in the regulation of nausea and vomiting through their role in the chemoreceptor trigger zone (CTZ) located in the medulla oblongata of the brainstem.
+
+4. Serotonin 5-HT3 receptors: These receptors are expressed in the gastrointestinal tract, particularly on enterochromaffin cells and vagal afferent nerve endings, where they play a crucial role in mediating nausea and vomiting.
+
+5. Transient receptor potential vanilloid 1 (TRPV1) receptors: TRPV1 receptors are expressed in sensory neurons and can be activated by various stimuli, including noxious heat, which may contribute to the sensation of nausea.
+
+6. Oxytocin receptors: Oxytocin, a hormone involved in childbirth and lactation, has been implicated in the regulation of nausea during pregnancy. The oxytocin receptor is expressed in various cellular components, including neurons in the hypothalamus and other brain regions.
+
+These proteins are associated with different cellular components and play a role in the complex mechanisms underlying nausea."			False
+2	What side effects does a drug have that is indicated for Richter syndrome?	Abdominal distention;Abdominal pain;Adrenal insufficiency;Alkalosis;Alopecia;Alopecia of scalp;Anaphylactic shock;Poor appetite;Anxiety;Arrhythmia;Arthralgia;Hypertrophic cardiomyopathy;Corneal ulceration;Delusions;Inflammatory abnormality of the skin;Atopic dermatitis;Vertigo;Bruising susceptibility;Edema;Abnormality of the endocrine system;Seizure;Abnormality of the eye;Fatigue;Fever;Erythema;Recurrent fractures;Gastrointestinal hemorrhage;Glycosuria;Hallucinations;Headache;Cardiac arrest;Cardiomegaly;Congestive heart failure;Hepatomegaly;Hirsutism;Hypercholesterolemia;Hyperglycemia;Hypernatremia;Hyperthyroidism;Hypothyroidism;Abnormal joint morphology;Arthropathy;Lethargy;Leukocytosis;Nausea;Abnormal peripheral nervous system morphology;Polyneuropathy;Peripheral neuropathy;Avascular necrosis;Osteoporosis;Generalized osteoporosis;Pancreatitis;Optic neuritis;Papilledema;Paraplegia;Paresthesia;Peptic ulcer;Petechiae;Pruritus;Pulmonary edema;Facial erythema;Loss of consciousness;Syncope;Tachycardia;Telangiectasia;Thrombophlebitis;Vasculitis;Vomiting;Increased body weight;Agitation;Emotional lability;Mood swings;Mood changes;Dermal atrophy;EEG abnormality;Impaired glucose tolerance;Growth delay;Increased intracranial pressure;Muscle weakness;Tendon rupture;Striae distensae;Irregular menstruation;Malnutrition;Abnormality of the skin;Paraparesis;Myalgia;Polyphagia;Memory impairment;Ocular hypertension;Subcapsular cataract;Personality changes;Vertebral compression fractures;Myopathy;Lipoatrophy;Mania;Blurred vision;Scaling skin;Hyperactivity;Hyperkinetic movements;Bradycardia;Dementia;Facial edema;Hyperhidrosis;Dry skin	side effect;indication	Richter syndrome	drug	"Generated Cypher Statement is not valid
+{code: Neo.ClientError.Statement.SyntaxError} {message: Unexpected end of input: expected CYPHER, EXPLAIN, PROFILE or Query (line 0, column 0 (offset: 1))
+""""
+ ^}"	"1. Immunosuppression: Cyclophosphamide, one of the common drugs used to treat Richter syndrome, can suppress the immune system, making patients more susceptible to infections.
+
+2. Myelosuppression: This drug can also cause a decrease in the production of blood cells, leading to anemia, thrombocytopenia (low platelet count), and leukopenia (low white blood cell count).
+
+3. Nausea and Vomiting: Cyclophosphamide can cause gastrointestinal side effects such as nausea and vomiting.
+
+4. Hair Loss: The drug can lead to alopecia or hair loss.
+
+5. Bladder Irritation: Cyclophosphamide can cause irritation in the bladder, leading to hemorrhagic cystitis, a condition characterized by blood in the urine.
+
+6. Secondary Cancers: Long-term use of cyclophosphamide may increase the risk of developing other types of cancer, such as leukemia or lymphoma.
+
+7. Kidney Damage: High doses of cyclophosphamide can cause kidney damage over time.
+
+8. Infertility: The drug can lead to temporary or permanent infertility in both men and women due to its effects on the reproductive system.
+
+9. Allergic Reactions: Some patients may experience allergic reactions, such as rash, itching, or difficulty breathing, upon exposure to cyclophosphamide.
+
+It is important for patients with Richter syndrome to discuss these potential side effects with their healthcare provider and closely monitor their condition while undergoing treatment."			False
+2	If I take drugs for dry eye syndrome, what side effects will they have?	Abdominal distention;Anaphylactic shock;Arrhythmia;Hypertrophic cardiomyopathy;Corneal ulceration;Atopic dermatitis;Bruising susceptibility;Edema;Inflammatory abnormality of the skin;Headache;Cardiac arrest;Cardiomegaly;Congestive heart failure;Hepatomegaly;Hirsutism;Hypernatremia;Abnormal joint morphology;Arthropathy;Keratitis;Mydriasis;Nausea;Abnormal peripheral nervous system morphology;Polyneuropathy;Peripheral neuropathy;Osteoporosis;Generalized osteoporosis;Pancreatitis;Optic neuritis;Papilledema;Paraplegia;Paresthesia;Peptic ulcer;Petechiae;Pulmonary edema;Seizure;Vertigo;Loss of consciousness;Syncope;Tachycardia;Thrombophlebitis;Vasculitis;Increased body weight;Hypokalemic alkalosis;Emotional lability;Mood swings;Mood changes;Avascular necrosis;Increased intracranial pressure;Muscle weakness;Tendon rupture;Striae distensae;Irregular menstruation;Paraparesis;Polyphagia;Ocular hypertension;Subcapsular cataract;Erythema;Personality changes;Vertebral compression fractures;Myopathy;Blurred vision;Bradycardia;Visual impairment;Pain;Hyperhidrosis;Dry skin	side effect;indication	dry eye syndrome	drug	"Generated Cypher Statement is not valid
+{code: Neo.ClientError.Statement.SyntaxError} {message: Unexpected end of input: expected CYPHER, EXPLAIN, PROFILE or Query (line 0, column 0 (offset: 1))
+""""
+ ^}"	"1. Artificial Tears: Side effects are generally minimal and may include a feeling of excess moisture in the eyes or mild irritation if the drops contain preservatives.
+
+2. Restasis (Cyclosporine): Common side effects include eye redness, discomfort, itching, or a foreign body sensation in the eyes. Less commonly, patients may experience increased sensitivity to light, blurred vision, or headache.
+
+3. Xiidra (Lifitegrast): Common side effects include eye irritation, such as redness, itching, or discomfort, and an unusual taste sensation.
+
+4. Steroid Eye Drops: If used for a prolonged period, steroid eye drops can cause increased eye pressure, cataracts, glaucoma, or even damage to the optic nerve. They should be used under close medical supervision.
+
+5. Punctal Occluders: These are small devices that block tear drainage from the eyes and help keep tears on the surface of the eye longer. Side effects are generally minimal but can include temporary discomfort or dryness in the corner of the eyelids where the device is placed.
+
+6. Immune System Suppressants (e.g., Ciclosporin): These medications can have significant side effects, including increased risk of infection, high blood pressure, kidney damage, and an increased risk of developing cataracts or glaucoma. They should be used under close medical supervision.
+
+It's important to discuss the potential side effects of any medication with your healthcare provider and follow their recommendations for use. Always inform your doctor about any pre-existing conditions or medications you are taking, as these can interact with eye drop medications."			False
+2	In what anatomical structures is there no expression of proteins that interact with leukocyte migration?	cerebellar vermis	expression absent in anatomical structure;interacts with biological process	leukocyte migration	anatomy;gene_protein	"Generated Cypher Statement is not valid
+{code: Neo.ClientError.Statement.SyntaxError} {message: Unexpected end of input: expected CYPHER, EXPLAIN, PROFILE or Query (line 0, column 0 (offset: 1))
+""""
+ ^}"	"1. Blood vessels: The endothelial cells lining blood vessels play a crucial role in regulating leukocyte migration during inflammation. They express adhesion molecules and chemokines that facilitate the adhesion, rolling, and transmigration of leukocytes across the vessel wall.
+
+2. Lymphatic system: The lymph nodes and lymphatic vessels are also involved in leukocyte migration. High endothelial venules (HEVs) within lymph nodes express specific adhesion molecules that allow circulating lymphocytes to exit the bloodstream and enter the lymph node tissue for immune surveillance and activation.
+
+3. Bone marrow: This is where most leukocytes are produced, but it does not directly participate in leukocyte migration. However, bone marrow stromal cells produce cytokines and chemokines that regulate the differentiation, maturation, and release of leukocytes into the circulation.
+
+4. Tissue-resident immune cells: These cells, such as macrophages and dendritic cells, are already present in tissues and do not require migration to perform their functions. However, they can contribute to the local inflammatory response by producing chemokines that attract circulating leukocytes to the site of injury or infection.
+
+5. Lymphoid organs: These include the thymus, spleen, and lymph nodes, where immune cells are produced, matured, and activated. While these organs do not directly participate in leukocyte migration, they produce and release chemokines that guide migrating leukocytes to sites of inflammation or infection.
+
+In summary, while many anatomical structures express proteins involved in leukocyte migration, some tissues like bone marrow primarily focus on producing and releasing these cells into circulation rather than directly participating in their migration process."			False
+2	In what anatomical structures is there no expression of proteins that interact with cell migration?	vastus lateralis;cerebellar vermis	expression absent in anatomical structure;interacts with biological process	cell migration	anatomy;gene_protein	"Generated Cypher Statement is not valid
+{code: Neo.ClientError.Statement.SyntaxError} {message: Unexpected end of input: expected CYPHER, EXPLAIN, PROFILE or Query (line 0, column 0 (offset: 1))
+""""
+ ^}"	"1. Extracellular Matrix (ECM): The ECM is a complex network of proteins and sugars that provide structural and biochemical support to cells. Some key proteins in the ECM, such as collagen, fibronectin, laminin, and proteoglycans, play crucial roles in cell migration by providing adhesion sites for integrin receptors on the cell surface.
+
+2. Cell Surface Receptors: Integrins are transmembrane proteins that mediate cell-ECM interactions and regulate cell migration. They can bind to various ECM proteins, such as collagen, fibronectin, and vitronectin, and transmit signals from the ECM into the cell, influencing cytoskeletal dynamics and cell movement.
+
+3. Cytoskeleton: The cytoskeleton is a network of protein filaments (actin, tubulin, and intermediate filaments) that provide structural support and mechanical stability to cells. Dynamic reorganization of the cytoskeleton is essential for cell migration, as it enables changes in cell shape, adhesion, and movement.
+
+4. Signaling Pathways: Various signaling pathways, such as Rho GTPases, PI3K/Akt, MAPK, and Wnt, are involved in regulating cell migration. These pathways control the activity of enzymes that modulate cytoskeletal dynamics, adhesion, and ECM remodeling, ultimately influencing cell movement.
+
+5. Adhesion Complexes: Focal adhesions and adherens junctions are multi-protein complexes that connect the cell to the ECM and neighboring cells, respectively. These complexes play crucial roles in transmitting mechanical forces, regulating cell migration, and maintaining cell shape and polarity.
+
+In summary, proteins involved in cell migration can be found in various anatomical structures, including the extracellular matrix, cell surface receptors, cytoskeleton, signaling pathways, and adhesion complexes. These proteins work together to regulate cell migration through a complex interplay of biochemical and mechanical processes."			False
+2	What genes and biological processes does an exposure to Tobacco Smoke Pollution interact with?	regulation of blood pressure;triglyceride metabolic process;respiratory system process;gene expression;DNA methylation;spermatogenesis;cognition;regulation of DNA methylation;developmental growth;immune response;cholesterol metabolic process;behavior;lipid metabolic process;DNA methylation on cytosine within a CG sequence;inflammatory response;regulation of gene silencing by miRNA;regulation of respiratory gaseous exchange;DNA metabolic process;respiratory gaseous exchange by respiratory system;menopause;circulatory system process;mRNA methylation;feeding behavior;hypersensitivity;estrone secretion;alanine metabolic process;lactate metabolic process;IFNG;IL1B;ARNT;ATF6B;BNIP3L;DDB2;FTH1;GADD45A;RAD51;TP53;TXN;AHRR;CNTNAP2;CYP1A1;EXT1;GFI1;HLA-DPB2;MYO1G;RUNX1;TTC7B;F2RL3;SLC7A8;C11orf52;FRMD4A;IL1B;IFNG;IL4;TNF;SERPINE1	interacts with gene_protein;interacts with biological process	Tobacco Smoke Pollution	gene_protein;exposure;biological_process	"Generated Cypher Statement is not valid
+{code: Neo.ClientError.Statement.SyntaxError} {message: Unexpected end of input: expected CYPHER, EXPLAIN, PROFILE or Query (line 0, column 0 (offset: 1))
+""""
+ ^}"	"1. Genes related to lung function and cancer risk: Exposure to tobacco smoke pollution can interact with various genes involved in lung function, such as the CFTR gene (cystic fibrosis transmembrane conductance regulator), which is associated with chronic obstructive pulmonary disease (COPD). Additionally, exposure to tobacco smoke can increase the risk of lung cancer in individuals with genetic predispositions, such as those carrying mutations in the BRCA1 and BRCA2 genes.
+
+2. Genes related to cardiovascular health: Tobacco smoke pollution can interact with genes involved in cardiovascular health, such as APOE (apolipoprotein E), which is associated with an increased risk of atherosclerosis and coronary heart disease. Other genes like CYP2A6, CYP2D6, and CYP2E1 are involved in the metabolism of nicotine and other harmful chemicals present in tobacco smoke, and their genetic variants can influence individual susceptibility to smoking-related cardiovascular diseases.
+
+3. Genes related to respiratory health: Exposure to tobacco smoke pollution can interact with genes involved in asthma and allergic rhinitis, such as ADAM33, IL4, IL13, and TNF. These genes are associated with airway inflammation and remodeling, which can be exacerbated by exposure to tobacco smoke.
+
+4. Genes related to addiction: Tobacco smoke contains nicotine, a highly addictive substance that interacts with various genes involved in addiction pathways, such as CHRNA5 (cholinergic receptor nicotinic alpha 5 subunit), DRD2 (dopamine receptor D2), and SLCO1B1 (solute carrier organic anion transporter family member 1B1). Genetic variants in these genes can influence an individual's susceptibility to nicotine addiction and smoking behavior.
+
+5. Epigenetic modifications: Exposure to tobacco smoke pollution can also lead to epigenetic changes, such as DNA methylation and histone modification, which can alter gene expression and contribute to the development of various diseases, including lung cancer, COPD, and cardiovascular diseases.
+
+In summary, exposure to tobacco smoke pollution interacts with a wide range of genes and biological processes related to lung function, cardiovascular health, respiratory health, addiction, and epigenetic modifications. These interactions can contribute to the development of various smoking-related diseases and health outcomes."			False
+2	What genes and biological processes does an exposure to Lead interact with?	regulation of blood pressure;gene expression;cognition;head development;regulation of DNA methylation;glucose metabolic process;mitochondrial DNA metabolic process;behavior;lipid metabolic process;DNA methylation on cytosine within a CG sequence;regulation of heart rate;memory;regulation of systemic arterial blood pressure;response to oxidative stress;psychomotor behavior;hemoglobin biosynthetic process;visual perception;developmental process involved in reproduction;metabolic process;regulation of humoral immune response mediated by circulating immunoglobulin;glomerular filtration;cortisol metabolic process;detection of oxidative stress;tissue homeostasis;social behavior;calcium ion homeostasis;heart contraction;humoral immune response;lymphocyte mediated immunity;transport;ethanolamine metabolic process;glutamate metabolic process;urea metabolic process;regulation of cortisol secretion;inositol metabolic process;DNA methylation involved in gamete generation;regulation of multicellular organism growth;regulation of amyloid-beta formation;regulation of genetic imprinting;positive regulation of multicellular organism growth;sensory perception of sound;homocysteine metabolic process;response to auditory stimulus;renal filtration;response to lead ion;detection of mechanical stimulus involved in sensory perception;cellular amine metabolic process;choline metabolic process;creatine metabolic process;brain development;ICAM1;ADAM9;LRPAP1;RTN4;APP;IL6;TNFRSF1B;CRP;ICAM1;H19;HYMAI;IGF2;PEG3;PLAGL1;MIR10A;MIR146A;MIR190B;MIR431;MIR651;IGF1;HEXB;B2M;MIR222;ALB;PON1	interacts with gene_protein;interacts with biological process	Lead	gene_protein;exposure;biological_process	"Generated Cypher Statement is not valid
+{code: Neo.ClientError.Statement.SyntaxError} {message: Unexpected end of input: expected CYPHER, EXPLAIN, PROFILE or Query (line 0, column 0 (offset: 1))
+""""
+ ^}"	"1. Blood Pressure Regulation: Exposure to lead can interfere with blood pressure regulation by affecting the production of red blood cells, which carry oxygen throughout the body. This can lead to hypertension or high blood pressure.
+
+2. Nervous System: Lead exposure can damage the nervous system, particularly in children, leading to learning disabilities, behavioral problems, and reduced intelligence quotient (IQ). It can also cause peripheral neuropathy, which affects the nerves outside the brain and spinal cord.
+
+3. Kidney Function: High levels of lead exposure can impair kidney function by interfering with the production of red blood cells and causing damage to the tubules in the kidneys that filter waste from the blood.
+
+4. Reproductive System: Lead exposure has been linked to reduced sperm count, decreased fertility, and adverse pregnancy outcomes, including low birth weight and premature births.
+
+5. Bone Health: Lead can accumulate in bones and interfere with bone growth and remodeling, leading to weakened bones and an increased risk of fractures.
+
+6. Immune System: Exposure to lead can weaken the immune system, making individuals more susceptible to infections and illnesses.
+
+7. Cardiovascular System: Lead exposure has been associated with an increased risk of cardiovascular diseases, including heart attacks and strokes, due to its effects on blood pressure regulation and cholesterol metabolism.
+
+8. Endocrine System: Lead can interfere with the function of hormones produced by the endocrine system, such as thyroid hormones and sex hormones, leading to a variety of health issues.
+
+9. Developmental Disorders: In children, lead exposure has been linked to attention deficit hyperactivity disorder (ADHD), autism spectrum disorders, and other developmental disorders.
+
+10. Cancer: Some studies have suggested that long-term exposure to high levels of lead may increase the risk of certain types of cancer, such as kidney cancer and lung cancer.
+
+In summary, lead exposure can interact with various genes and biological processes, affecting multiple systems in the body, including the nervous system, cardiovascular system, reproductive system, immune system, endocrine system, and bone health."			False
+2	With which pathways do proteins interact that are associated with sleep-wake disorder?	Interleukin-1 processing;Pyroptosis;CLEC7A/inflammasome pathway;Interleukin-10 signaling;Interleukin-4 and Interleukin-13 signaling;Interleukin-1 signaling;Purinergic signaling in leishmaniasis infection;Opioid Signalling;Androgen biosynthesis;Glucocorticoid biosynthesis;G-protein activation;Peptide hormone biosynthesis;Endogenous sterols;Peptide ligand-binding receptors;G alpha (s) signalling events;G alpha (i) signalling events;Defective ACTH causes obesity and POMCD;FOXO-mediated transcription of oxidative stress, metabolic and neuronal genes;ADORA2B mediated anti-inflammatory cytokines production	gene/protein associated with disease;interacts with pathway	sleep-wake disorder	pathway;gene_protein	"Generated Cypher Statement is not valid
+{code: Neo.ClientError.Statement.SyntaxError} {message: Unexpected end of input: expected CYPHER, EXPLAIN, PROFILE or Query (line 0, column 0 (offset: 1))
+""""
+ ^}"	"1. Circadian Rhythm Pathway: The circadian rhythm is a biological process that regulates the sleep-wake cycle, controlling various physiological processes in the body. Key proteins involved in this pathway include CLOCK, BMAL1, PER, and CRY. Mutations or dysregulation of these proteins can lead to sleep disorders such as circadian rhythm sleep disorders (CRSDs).
+
+2. Melatonin Synthesis Pathway: Melatonin is a hormone produced by the pineal gland that helps regulate sleep-wake cycles. The production of melatonin depends on the activity of several enzymes, including tryptophan hydroxylase (TPH), aromatic L-amino acid decarboxylase (AADC), and acetylserotonine O-methyltransferase (ASMT). Dysregulation of these enzymes can lead to sleep disorders such as insomnia or delayed sleep phase syndrome.
+
+3. Sleep Homeostasis Pathway: This pathway is responsible for the regulation of sleep based on the need for rest and recovery. Key proteins involved in this process include adenosine, which accumulates in the brain during wakefulness and promotes sleepiness, and orexin (hypocretin), a neuropeptide that promotes wakefulness. Disruptions in the balance of these proteins can lead to sleep disorders such as narcolepsy or idiopathic hypersomnia.
+
+4. Stress Response Pathway: Chronic stress and anxiety can disrupt sleep patterns, leading to sleep disorders like insomnia. The hypothalamic-pituitary-adrenal (HPA) axis plays a crucial role in the body's stress response, with key proteins such as corticotropin-releasing hormone (CRH), adrenocorticotropic hormone (ACTH), and cortisol regulating the release of stress hormones. Dysregulation of this pathway can contribute to sleep disorders.
+
+5. Sleep Apnea Pathway: Obstructive sleep apnea (OSA) is a sleep disorder characterized by repeated episodes of partial or complete upper airway obstruction during sleep. Key proteins involved in the development and progression of OSA include adenosine deaminase (ADA), which breaks down adenosine, and nitric oxide synthases (NOS), which produce nitric oxide, a signaling molecule that relaxes smooth muscle and helps maintain airway patency.
+
+6. REM Sleep Regulation Pathway: Rapid eye movement (REM) sleep is characterized by vivid dreams and is essential for memory consolidation and emotional regulation. Key proteins involved in the regulation of REM sleep include cholinergic neurons, which release acetylcholine, and monoamine neurotransmitters such as serotonin, dopamine, and norepinephrine. Dysregulation of these pathways can lead to sleep disorders like REM sleep behavior disorder (RBD).
+
+In summary, various proteins and signaling pathways are involved in the regulation of sleep-wake cycles and the development of sleep disorders. Understanding these pathways is crucial for developing targeted therapies and interventions for sleep-related conditions."			False
+2	With which pathways do proteins interact that are associated with sickle cell anemia?	Immunoregulatory interactions between a Lymphoid and a non-Lymphoid cell;Integrin cell surface interactions;Interleukin-4 and Interleukin-13 signaling;Interferon gamma signaling	gene/protein associated with disease;interacts with pathway	sickle cell anemia	pathway;gene_protein	"Generated Cypher Statement is not valid
+{code: Neo.ClientError.Statement.SyntaxError} {message: Unexpected end of input: expected CYPHER, EXPLAIN, PROFILE or Query (line 0, column 0 (offset: 1))
+""""
+ ^}"	"
+
+Sickle cell anemia, also known as sickle cell disease (SCD), is a genetic disorder caused by a mutation in the HBB gene, specifically the substitution of a single nucleotide at codon 6 in exon 1. This leads to the production of an abnormal form of hemoglobin called hemoglobin S (HbS). The interaction of proteins associated with sickle cell anemia occurs through several pathways:
+
+1. Hemoglobin synthesis and degradation: The HBB gene encodes the β-globin chain of hemoglobin, a protein responsible for carrying oxygen in red blood cells. In SCD, the mutated β-globin chain forms abnormal HbS molecules that can polymerize under low oxygen conditions, leading to the formation of rigid, sickle-shaped red blood cells.
+
+2. Red blood cell membrane proteins: The interaction between HbS and certain red blood cell membrane proteins, such as band 3 (AE1/AE2) and glycophorin A, can contribute to the pathogenesis of SCD. These interactions may affect the stability of the red blood cell membrane and its ability to transport bicarbonate ions, leading to increased susceptibility to hemolysis (destruction of red blood cells).
+
+3. Cell signaling pathways: Sickle cell anemia can also impact various cell signaling pathways involved in red blood cell survival, adhesion, and inflammation. For example, the activation of the nuclear factor kappa B (NF-κB) pathway can lead to increased expression of adhesion molecules like intercellular adhesion molecule-1 (ICAM-1), which promotes the adherence of sickle red blood cells to the endothelium and contributes to vaso-occlusion.
+
+4. Immune response: SCD patients often experience recurrent infections due to impaired immune function, including defective neutrophil migration and reduced production of antibodies. This can be attributed to the interaction between sickle red blood cells and various components of the immune system, such as complement proteins and leukocytes.
+
+5. Oxidative stress: Sickle red blood cells are more susceptible to oxidative damage due to their reduced ability to scavenge reactive oxygen species (ROS). This can lead to further cellular damage and exacerbate the clinical manifestations of SCD.
+
+In summary, sickle cell anemia is a complex disorder involving interactions between mutated hemoglobin proteins, red blood cell membrane proteins, and various cell signaling pathways that contribute to the pathogenesis of the disease."			False
+2	What are phenotypes that gene POMC is associated with that also occur in neuromyelitis optica?	Ocular pain;Nausea	gene/protein associated with phenotype;phenotype present in disease	POMC;neuromyelitis optica	phenotype;gene_protein	"Generated Cypher Statement is not valid
+{code: Neo.ClientError.Statement.SyntaxError} {message: Unexpected end of input: expected CYPHER, EXPLAIN, PROFILE or Query (line 0, column 0 (offset: 1))
+""""
+ ^}"	"1. Optic Neuritis: Gene POMC has been associated with optic neuritis, a condition characterized by inflammation of the optic nerve, which can lead to vision loss. In neuromyelitis optica (NMO), optic neuritis is a common manifestation and often serves as an initial presenting symptom.
+
+2. Multiple Sclerosis: POMC gene variants have been implicated in the development of multiple sclerosis, an autoimmune disease that affects the central nervous system. NMO shares some clinical and pathological features with multiple sclerosis, suggesting a possible genetic overlap between these conditions.
+
+3. Autoimmunity: The POMC gene is involved in the regulation of the immune system, and its variants may contribute to an increased risk of autoimmune diseases, including neuromyelitis optica. In NMO, the immune system mistakenly attacks myelin sheaths surrounding nerve fibers, leading to inflammation and damage in the central nervous system.
+
+4. Thyroid Disorders: The POMC gene encodes a precursor protein that is cleaved to produce various peptides, including melanocortins and adrenocorticotropic hormone (ACTH). Variants in this gene have been associated with thyroid disorders such as hypothyroidism and hyperthyroidism. Although not directly related to NMO, these disorders may be relevant when considering the overall impact of POMC gene variants on an individual's health.
+
+5. Obesity and Metabolic Syndrome: The POMC gene is involved in regulating energy balance and metabolism. Variants in this gene have been linked to obesity, type 2 diabetes, and metabolic syndrome, which may indirectly influence the risk of developing neuromyelitis optica through associated metabolic changes.
+
+It's important to note that while these phenotypes are associated with gene POMC, they do not necessarily imply a direct causal relationship with neuromyelitis optica. Further research is needed to establish the precise role of POMC gene variants in the pathogenesis and progression of NMO."			False
+2	What are phenotypes that gene IFNG is associated with that also occur in neuromyelitis optica?	Nausea	gene/protein associated with phenotype;phenotype present in disease	IFNG;neuromyelitis optica	phenotype;gene_protein	"Generated Cypher Statement is not valid
+{code: Neo.ClientError.Statement.SyntaxError} {message: Unexpected end of input: expected CYPHER, EXPLAIN, PROFILE or Query (line 0, column 0 (offset: 1))
+""""
+ ^}"	"1. Autoimmune disorders: The IFNG gene, which encodes for the interferon gamma (IFN-γ) protein, plays a crucial role in the immune system's response to infections and can contribute to autoimmune disorders. Neuromyelitis optica (NMO), also known as Devic's disease, is an autoimmune disorder characterized by attacks on the optic nerves and spinal cord. Both IFNG gene and NMO are associated with immune system dysregulation.
+
+2. Multiple Sclerosis: There is some evidence suggesting that genetic variations in the IFNG gene may be linked to an increased risk of developing multiple sclerosis (MS), another demyelinating disease of the central nervous system similar to NMO. Both conditions involve inflammation and damage to myelin, the protective covering of nerve fibers.
+
+3. Inflammatory bowel disease: Some studies have found an association between genetic variations in the IFNG gene and an increased risk of developing inflammatory bowel diseases (IBD), such as Crohn's disease and ulcerative colitis. These conditions are characterized by chronic inflammation of the gastrointestinal tract, which shares some similarities with the inflammatory processes observed in NMO.
+
+4. Rheumatoid arthritis: Research has also implicated the IFNG gene in the development of rheumatoid arthritis (RA), an autoimmune disorder that causes joint inflammation and damage. The involvement of interferon gamma in the immune response and inflammatory processes shared between NMO and RA suggests a potential genetic link.
+
+In summary, the IFNG gene is associated with various autoimmune disorders and inflammatory conditions, including some phenotypes that overlap with neuromyelitis optica, such as multiple sclerosis, inflammatory bowel disease, and rheumatoid arthritis."			False
+2	What drugs should I take if I have a disease because of an exposure to Lead?	Methylprednisolone;Prednisone;Dalfampridine;Prednisolone;Hydrocortisone;Cortisone acetate;Hydrocortisone acetate;Dexamethasone;Betamethasone;Natalizumab;Teriflunomide;Ozanimod;Triamcinolone	indication;disease linked to exposure	lead	drug;exposure;disease	"Generated Cypher Statement is not valid
+{code: Neo.ClientError.Statement.SyntaxError} {message: Unexpected end of input: expected CYPHER, EXPLAIN, PROFILE or Query (line 0, column 0 (offset: 1))
+""""
+ ^}"	"1. Chelation Therapy: This is the primary treatment for lead poisoning and involves the use of medications that bind to lead in the bloodstream, allowing it to be excreted through urine. The most commonly used chelating agents are EDTA (ethylenediaminetetraacetic acid) and DMSA (dimercaprol or succimer).
+
+2. Supportive Care: This includes ensuring proper nutrition, hydration, and rest to help the body recover from the effects of lead exposure. Iron supplements may also be prescribed if blood tests show iron deficiency anemia, a common result of lead poisoning.
+
+3. Environmental Interventions: These are crucial in preventing further lead exposure. This includes removing lead sources from the home or workplace, such as old paint, pipes, and certain types of toys or jewelry.
+
+4. Monitoring: Regular blood tests are necessary to monitor the levels of lead in the body and ensure that treatment is effective.
+
+5. Psychological Support: Lead poisoning can have significant psychological effects, so counseling or therapy may be recommended for emotional support during recovery.
+
+It's important to note that these treatments should only be administered under the supervision of a healthcare professional, as they require careful monitoring and dosage adjustments."			False
+2	What drugs should I take if I have a disease because of an exposure to Tobacco Smoke Pollution?	Methylprednisolone;Prednisone;Dalfampridine;Prednisolone;Hydrocortisone;Cortisone acetate;Hydrocortisone acetate;Dexamethasone;Betamethasone;Natalizumab;Teriflunomide;Ozanimod;Triamcinolone	indication;disease linked to exposure	Tobacco Smoke Pollution	drug;exposure;disease	"Generated Cypher Statement is not valid
+{code: Neo.ClientError.Statement.SyntaxError} {message: Unexpected end of input: expected CYPHER, EXPLAIN, PROFILE or Query (line 0, column 0 (offset: 1))
+""""
+ ^}"	"1. Quit smoking: The most effective way to reduce your risk of diseases caused by tobacco smoke pollution is to quit smoking altogether. This will not only benefit you but also those around you who are exposed to secondhand smoke.
+
+2. Medications for specific conditions: Depending on the disease or condition caused by exposure to tobacco smoke pollution, a healthcare professional may prescribe medications to manage symptoms and improve overall health. For example:
+
+   - Respiratory diseases (e.g., asthma, COPD): Inhaled bronchodilators, corticosteroids, and other medications may be prescribed to alleviate symptoms and reduce inflammation in the airways.
+   
+   - Cardiovascular diseases: Medications such as statins, beta-blockers, ACE inhibitors, or antiplatelet agents may be prescribed to manage risk factors like high blood pressure, high cholesterol, and heart disease.
+   
+   - Cancer prevention: Certain medications, such as selective estrogen receptor modulators (SERMs) or aromatase inhibitors, may be prescribed for individuals at high risk of developing lung cancer due to a history of heavy smoking.
+
+3. Vaccinations: Some diseases associated with tobacco smoke exposure can be prevented through vaccination. For example, the pneumococcal vaccine can help prevent pneumonia and other infections caused by Streptococcus pneumoniae bacteria.
+
+4. Lifestyle changes: Adopting a healthy lifestyle, including regular exercise, a balanced diet, maintaining a healthy weight, and avoiding alcohol and drug abuse, can help manage the risk factors associated with diseases caused by tobacco smoke pollution.
+
+5. Support groups and counseling: Joining support groups or seeking professional counseling can be beneficial for individuals trying to quit smoking or cope with the health consequences of exposure to tobacco smoke pollution.
+
+Always consult a healthcare professional before starting any medication or treatment plan, as they will be able to provide personalized advice based on your specific medical history and needs."			False
+2	What diseases are the diseases where Dalfampridine is contraindicated for related to?	brain disease	contraindication;related to disease	Dalfampridine	disease	"Generated Cypher Statement is not valid
+{code: Neo.ClientError.Statement.SyntaxError} {message: Unexpected end of input: expected CYPHER, EXPLAIN, PROFILE or Query (line 0, column 0 (offset: 1))
+""""
+ ^}"	"1. Multiple Sclerosis (MS): Dalfampridine is contraindicated in patients with multiple sclerosis, as it has not been approved for this indication. MS is an autoimmune disease where the body's immune system attacks the protective covering of nerve fibers, leading to communication problems between the brain and the rest of the body.
+
+2. Seizure disorders: Dalfampridine should be used with caution in patients with a history of seizures or other conditions that lower the seizure threshold, as it may increase the risk of seizures.
+
+3. Porphyria: Dalfampridine is contraindicated in patients with acute porphyria, a group of rare genetic disorders affecting the heme biosynthesis pathway, which can cause severe neurological symptoms and potentially life-threatening complications.
+
+4. Hypersensitivity: Dalfampridine is contraindicated in patients with known hypersensitivity to the drug or its components, as it may cause allergic reactions.
+
+5. Concomitant medications: Dalfampridine should not be used with certain medications that can affect its metabolism or increase the risk of adverse effects, such as drugs that are strong inhibitors or inducers of the cytochrome P450 3A4 enzyme system.
+
+It is essential to consult a healthcare professional before starting any new medication to ensure it is appropriate for your specific medical condition and to avoid potential drug interactions or contraindications."			False
+2	What diseases are the diseases where Morphine is contraindicated for related to?	multiple sclerosis;megalencephalic leukoencephalopathy with cysts;encephalopathy, acute, infection-induced;diabetic encephalopathy;hydrocephalus;brain compression;cerebral sarcoidosis;hepatic encephalopathy;visual pathway disease;central nervous system origin vertigo;cerebellar disease;olfactory nerve disease;thalamic disease;pituitary gland disease;disorder of optic chiasm;basal ganglia disease;epilepsy;mental disorder;subarachnoid hemorrhage (disease);central nervous system cyst (disease);migraine disorder;prion disease;delayed encephalopathy after acute carbon monoxide poisoning;cerebral malaria;akinetic mutism;Reye syndrome;brain edema;encephalomalacia;intracranial hypertension;intracranial hypotension;kernicterus;Wernicke encephalopathy;encephalopathy, recurrent, of childhood;progressive bulbar palsy;cerebrovascular disorder;disorder of medulla oblongata;brain inflammatory disease;narcolepsy-cataplexy syndrome;meningoencephalocele;cerebral sinovenous thrombosis;autoimmune encephalopathy with parasomnia and obstructive sleep apnea;neurometabolic disease;cerebral organic aciduria;narcolepsy without cataplexy;cerebral lipidosis with dementia;brain neoplasm;colpocephaly;corpus callosum agenesis of blepharophimosis robin type;corpus callosum dysgenesis X-linked recessive;corpus callosum dysgenesis cleft spasm;corpus callosum dysgenesis hypopituitarism;cerebral degeneration;brain injury;encephalopathy;cluster headache syndrome;cerebral cortex disease;midbrain disease;central nervous system disease	contraindication;related to disease	Morphine	disease	"Generated Cypher Statement is not valid
+{code: Neo.ClientError.Statement.SyntaxError} {message: Unexpected end of input: expected CYPHER, EXPLAIN, PROFILE or Query (line 0, column 0 (offset: 1))
+""""
+ ^}"	"1. Respiratory depression: Morphine and other opioids can cause respiratory depression, which is a dangerous condition where breathing slows down or stops. This risk is increased in patients with pre-existing respiratory conditions, such as chronic obstructive pulmonary disease (COPD), asthma, or sleep apnea.
+
+2. Gastrointestinal issues: Opioids like morphine can cause constipation and other gastrointestinal side effects. Patients with a history of bowel obstruction, inflammatory bowel disease, or chronic constipation may be at increased risk for complications from these side effects.
+
+3. Hypersensitivity to opioids: Some individuals have an allergic reaction or hypersensitivity to morphine or other opioids. This can cause severe skin reactions, difficulty breathing, and other symptoms.
+
+4. Head injury or increased intracranial pressure: Morphine and other opioids may worsen head injuries or increase intracranial pressure in patients with brain tumors, head trauma, or other conditions affecting the brain.
+
+5. Acute liver or kidney failure: Patients with acute liver or kidney failure may have difficulty metabolizing and excreting morphine, leading to increased risk of side effects and toxicity.
+
+6. Addiction or substance use disorder: Morphine has a high potential for abuse and addiction. Patients with a history of drug or alcohol abuse should be carefully monitored when prescribed morphine.
+
+7. Obstructive sleep apnea: Opioids like morphine can worsen sleep apnea, leading to decreased oxygen levels in the blood and other complications.
+
+8. Pregnant or breastfeeding women: Morphine use during pregnancy may cause neonatal withdrawal syndrome in newborns, and it is generally not recommended for use in breastfeeding women due to potential harm to the infant.
+
+9. Elderly patients: Older adults may be more sensitive to the effects of morphine, increasing their risk of side effects such as respiratory depression, confusion, and falls.
+
+It's important to note that these contraindications are not exhaustive, and healthcare providers should carefully consider each patient's unique medical history and circumstances when prescribing medications like morphine."			False
+2	Which cellular components do the proteins an exposure to Lead affects interact with?	extracellular space;extracellular exosome;collagen-containing extracellular matrix;cell surface;plasma membrane;membrane;integral component of plasma membrane;external side of plasma membrane;membrane raft;focal adhesion;immunological synapse	interacts with gene_protein;interacts with cellular component	Lead	cellular component;gene_protein;exposure	"Generated Cypher Statement is not valid
+{code: Neo.ClientError.Statement.SyntaxError} {message: Unexpected end of input: expected CYPHER, EXPLAIN, PROFILE or Query (line 0, column 0 (offset: 1))
+""""
+ ^}"	"
+Lead exposure can affect various cellular components and processes, primarily through its interaction with proteins. Some of the key cellular components and interactions include:
+
+1. Enzymes: Lead can interfere with the function of enzymes by binding to their active sites, thereby inhibiting their activity. This can disrupt essential metabolic pathways and lead to a variety of health issues.
+
+2. DNA synthesis and repair proteins: Lead can interfere with the replication and transcription of DNA, as well as the repair of damaged DNA. This can result in mutations, chromosomal aberrations, and an increased risk of cancer.
+
+3. Cell membrane proteins: Lead can interact with cell membrane proteins involved in various cellular processes such as signal transduction, ion transport, and cell adhesion. This can disrupt normal cell function and lead to toxicity.
+
+4. Mitochondrial proteins: Lead can accumulate in mitochondria and interfere with the synthesis of essential proteins involved in energy production (ATP) through oxidative phosphorylation. This can impair cellular energy metabolism and contribute to cellular dysfunction.
+
+5. Cytoskeletal proteins: Lead can interact with cytoskeletal proteins such as actin, tubulin, and intermediate filaments, disrupting the structural integrity of cells and their ability to maintain shape and move.
+
+6. Transcription factors and signaling pathways: Lead can interfere with the function of transcription factors and signaling molecules, leading to altered gene expression and disrupted cellular signaling cascades. This can result in a variety of adverse effects on cellular processes and overall health.
+
+In summary, lead exposure affects various cellular components by interacting with proteins involved in enzymatic reactions, DNA synthesis and repair, cell membrane function, mitochondrial energy production, cytoskeletal structure, and transcription factor-mediated gene expression regulation."			False
+2	Which cellular components do the proteins an exposure to Tobacco Smoke Pollution affects interact with?	extracellular space;extracellular region;cytosol;lysosome	interacts with gene_protein;interacts with cellular component	Tobacco Smoke Pollution	cellular component;gene_protein;exposure	"Generated Cypher Statement is not valid
+{code: Neo.ClientError.Statement.SyntaxError} {message: Unexpected end of input: expected CYPHER, EXPLAIN, PROFILE or Query (line 0, column 0 (offset: 1))
+""""
+ ^}"	"1. Lung cells: The primary target of tobacco smoke pollution are the lung cells, which are directly exposed to the harmful chemicals in the smoke. These chemicals can cause inflammation and damage to the cilia (tiny hair-like structures) that help to clear mucus and foreign particles from the lungs. Over time, this damage can lead to chronic obstructive pulmonary disease (COPD), emphysema, and lung cancer.
+
+2. Cardiovascular system: Tobacco smoke pollution also affects the cardiovascular system by increasing heart rate, blood pressure, and the risk of blood clots. The chemicals in tobacco smoke can damage the lining of the arteries, leading to atherosclerosis (buildup of plaque) and increasing the risk of heart attack and stroke.
+
+3. Immune system: Exposure to tobacco smoke pollution can weaken the immune system, making it harder for the body to fight off infections. This is particularly concerning for individuals with pre-existing respiratory conditions like asthma or chronic bronchitis.
+
+4. Reproductive system: Studies have shown that exposure to secondhand smoke during pregnancy can lead to low birth weight, premature birth, and sudden infant death syndrome (SIDS). Additionally, it has been linked to reduced fertility in both men and women.
+
+5. Nervous system: Tobacco smoke pollution can affect the nervous system by causing changes in brain chemistry that lead to mood disorders like depression and anxiety. It can also contribute to cognitive decline and increase the risk of developing neurodegenerative diseases like Alzheimer's disease.
+
+6. Skin: Exposure to tobacco smoke pollution can cause premature aging of the skin, wrinkles, and a higher risk of developing skin cancer.
+
+In summary, proteins exposed to tobacco smoke pollution interact with various cellular components in the body, including those in lung cells, the cardiovascular system, immune system, reproductive system, nervous system, and skin. These interactions can lead to a wide range of health issues and diseases."			False
+2	What genes are associated with diseases that are linked to an exposure to Lead?	APOE;BCHE;CASP1;CBLB;CD6;CD40;CD58;CNR1;GC;HLA-DPB1;HLA-DQB1;HLA-DRA;HLA-DRB1;ICAM1;IRF8;IFNB1;IFNG;RBPJ;IL1B;IL1RN;IL2RA;IL7;IL7R;IL10;IL12A;IL17A;KCNJ10;MCAM;CLDN11;P2RX7;PDCD1;POMC;NECTIN2;SELE;SLC11A1;STAT4;TNFAIP3;TNFRSF1A;TYK2;VCAM1;VDR;TNFSF14;KIF1B;CLEC16A;NLRP3	gene/protein associated with disease;disease linked to exposure	Lead	gene_protein;disease,exposure	"Generated Cypher Statement is not valid
+{code: Neo.ClientError.Statement.SyntaxError} {message: Unexpected end of input: expected CYPHER, EXPLAIN, PROFILE or Query (line 0, column 0 (offset: 1))
+""""
+ ^}"	"1. APOE gene: The Apolipoprotein E (APOE) gene has been associated with an increased risk of cognitive decline and Alzheimer's disease in individuals exposed to lead. Variations in the APOE gene can influence how the brain responds to lead exposure, potentially exacerbating neurotoxic effects.
+
+2. SLC39A14 gene: The Solute Carrier Family 39 (Zinc Transporter), Member 14 (SLC39A14) gene has been linked to blood lead levels and cognitive function. Variations in this gene may influence the body's ability to transport lead, affecting its accumulation in the brain and subsequent neurotoxic effects.
+
+3. HFE gene: The Hemochromatosis (HFE) gene is associated with hereditary hemochromatuse, a condition characterized by excessive iron absorption. Some studies have suggested that variations in the HFE gene may influence blood lead levels and the risk of lead-related health effects.
+
+4. MT1A gene: The Metalothionein 1A (MT1A) gene encodes a protein involved in metal detoxification and homeostasis. Variations in this gene may affect an individual's ability to detoxify and excrete lead, potentially influencing the risk of lead-related health effects.
+
+5. GSTP1 gene: The Glutathione S-transferase P1 (GSTP1) gene encodes an enzyme involved in the detoxification of various xenobiotics, including lead. Variations in this gene may influence an individual's ability to detoxify and excrete lead, potentially affecting the risk of lead-related health effects.
+
+6. CYP2D6 gene: The Cytochrome P450 2D6 (CYP2D6) gene encodes an enzyme involved in the metabolism of various drugs and environmental chemicals, including lead. Variations in this gene may influence how individuals metabolize and excrete lead, potentially affecting the risk of lead-related health effects.
+
+It is important to note that the association between these genes and lead exposure-related diseases does not imply causation. Further research is needed to fully understand the complex interplay between genetic factors and environmental exposures like lead in the development of various diseases."			False
+2	What genes are associated with diseases that are linked to an exposure to Mercury?	APOE;BCHE;CASP1;CBLB;CD6;CD40;CD58;CNR1;GC;HLA-DPB1;HLA-DQB1;HLA-DRA;HLA-DRB1;ICAM1;IRF8;IFNB1;IFNG;RBPJ;IL1B;IL1RN;IL2RA;IL7;IL7R;IL10;IL12A;IL17A;KCNJ10;MCAM;CLDN11;P2RX7;PDCD1;POMC;NECTIN2;SELE;SLC11A1;STAT4;TNFAIP3;TNFRSF1A;TYK2;VCAM1;VDR;TNFSF14;KIF1B;CLEC16A;NLRP3	gene/protein associated with disease;disease linked to exposure	Mercury	gene_protein;disease;exposure	"Generated Cypher Statement is not valid
+{code: Neo.ClientError.Statement.SyntaxError} {message: Unexpected end of input: expected CYPHER, EXPLAIN, PROFILE or Query (line 0, column 0 (offset: 1))
+""""
+ ^}"	"1. ATP7A Gene: Mutations in the ATP7A gene have been associated with a rare genetic disorder called Menkes disease, which can lead to neurological problems and severe developmental delays. The ATP7A protein plays a crucial role in transporting copper and other heavy metals like mercury across cell membranes, so its dysfunction can result in an accumulation of these metals in the body.
+
+2. GST Gene Family: The glutathione S-transferase (GST) gene family encodes enzymes that play a critical role in detoxifying xenobiotics, including mercury compounds. Variations in these genes can affect an individual's ability to metabolize and eliminate mercury from the body, potentially increasing susceptibility to its toxic effects.
+
+3. MT Gene Family: The metallothionein (MT) gene family encodes proteins that bind to and help detoxify heavy metals like mercury. Polymorphisms in these genes can influence an individual's ability to handle mercury exposure, potentially affecting susceptibility to its toxic effects.
+
+4. ABCA3 Gene: The ATP-binding cassette subfamily A member 3 (ABCA3) gene encodes a protein involved in the transport of lipids and metals across cell membranes. Variations in this gene have been associated with an increased risk of developing chronic obstructive pulmonary disease (COPD), which can be exacerbated by exposure to mercury and other air pollutants.
+
+5. SOD2 Gene: The manganese superoxide dismutase 2 (SOD2) gene encodes an enzyme that helps protect cells from oxidative stress, a common consequence of mercury toxicity. Polymorphisms in this gene may influence susceptibility to the harmful effects of mercury exposure.
+
+6. NRF2 Gene: The nuclear factor erythroid-derived 2-like 2 (NRF2) gene encodes a transcription factor that plays a critical role in the cellular response to oxidative stress and toxicants like mercury. Variations in this gene can affect an individual's ability to mount an appropriate response to mercury exposure, potentially influencing susceptibility to its toxic effects.
+
+It is important to note that the association between these genes and mercury-related diseases does not imply causation, and further research is needed to fully understand the complex interplay of genetic and environmental factors in disease development."			False
+3	What side effects of the drug Methylprednisolone are similar to the multiple sclerosis phenotype?	Emotional lability;Paresthesia;Muscle Weakness;Paraplegia;Optic neuritis;Nausea	side effect;phenotype present in disease;related to disease	Methylprednisolone;multiple sclerosis	drug;phenotype	"Generated Cypher Statement is not valid
+{code: Neo.ClientError.Statement.SyntaxError} {message: Unexpected end of input: expected CYPHER, EXPLAIN, PROFILE or Query (line 0, column 0 (offset: 1))
+""""
+ ^}"	"1. Weight gain: Methylprednisolone, like other corticosteroids, can cause weight gain due to increased appetite and fluid retention. This is also a common symptom in patients with multiple sclerosis (MS), as the disease itself can lead to changes in metabolism and physical activity levels.
+
+2. Mood swings and emotional instability: Corticosteroids like methylprednisolone can cause mood swings, irritability, and emotional instability. These are also common symptoms experienced by individuals with MS, as the disease can affect the nervous system and lead to cognitive and emotional changes.
+
+3. Osteoporosis: Long-term use of corticosteroids like methylprednisolone can increase the risk of osteoporosis, as they can cause bone loss and reduce bone density. This is also a concern for individuals with MS, as the disease itself can affect bone health due to muscle weakness and reduced mobility.
+
+4. Cushing's syndrome-like symptoms: Prolonged use of methylprednisolone can lead to symptoms similar to Cushing's syndrome, such as a round face, increased fat deposition in the upper back and neck, and thinning skin. These symptoms can also be seen in individuals with MS due to hormonal changes and altered metabolism.
+
+5. Immune system suppression: Methylprednisolone, like other corticosteroids, can suppress the immune system, increasing the risk of infections. This is also a concern for individuals with MS, as their immune system is already affected by the disease, and they may be more susceptible to infections.
+
+It's important to note that while these side effects are similar between methylprednisolone use and multiple sclerosis, they do not necessarily indicate that the drug causes or worsens MS. The similarities are due to shared mechanisms of action and symptomatology."			False
+3	What side effects of the drug Prednisone are similar to the multiple sclerosis phenotype?	Paresthesia;Optic neuritis;Muscle weakness;Emotional lability;Nausea;Paraplegia	side effect;phenotype present in disease;related to disease	Methylprednisolone;neuromyelitis optica	drug;phenotype	"Generated Cypher Statement is not valid
+{code: Neo.ClientError.Statement.SyntaxError} {message: Unexpected end of input: expected CYPHER, EXPLAIN, PROFILE or Query (line 0, column 0 (offset: 1))
+""""
+ ^}"	"1. Weight Gain: Both MS and Prednisone can cause significant weight gain due to fluid retention, increased appetite, and changes in metabolism.
+
+2. Mood Swings and Psychological Effects: MS patients may experience mood swings, depression, or anxiety, which can be exacerbated by the use of Prednisone. The drug can cause irritability, restlessness, and sleep disturbances, further impacting mental health.
+
+3. Osteoporosis: Both MS and long-term use of Prednisone can increase the risk of osteoporosis, as the drug can lead to bone loss by affecting calcium metabolism and bone formation.
+
+4. Immune System Suppression: MS is an autoimmune disease, and Prednisone works by suppressing the immune system, which can make patients more susceptible to infections. This suppression effect is similar in both cases.
+
+5. Fluid Retention: Both MS and Prednisone can cause fluid retention, leading to swelling (edema) in various parts of the body.
+
+6. High Blood Pressure: The use of Prednisone can lead to increased blood pressure, a condition that is also commonly seen in MS patients.
+
+7. Adrenal Suppression: Long-term use of Prednisone can cause adrenal suppression or adrenal insufficiency, which is also a concern for some individuals with MS due to the impact on their immune system.
+
+8. Cushing's Syndrome: Prolonged use of Prednisone can lead to Cushing's syndrome, characterized by symptoms such as weight gain, rounded face, and muscle weakness, which are similar to those experienced by some MS patients.
+
+It is important for individuals taking Prednisone or living with MS to monitor these side effects closely and discuss any concerns with their healthcare provider."			False
+3	Which drug is contraindicated in a disease that was linked to an exposure to something that interacts with the protein IFNG?	Ascorbic acid;Zinc gluconate;Methylprednisolone;Prednisone;Prednisolone;Hydrocortisone;Cortisone acetate;Hydrocortisone acetate;Dexamethasone;Betamethasone;Triamcinolone	contraindication;disease linked to exposure;interacts with gene_protein	IFNG	drug;disease;exposure;gene_protein	"Generated Cypher Statement is not valid
+{code: Neo.ClientError.Statement.SyntaxError} {message: Unexpected end of input: expected CYPHER, EXPLAIN, PROFILE or Query (line 0, column 0 (offset: 1))
+""""
+ ^}"	"1. Methotrexate: Methotrexate is a medication commonly used to treat various conditions, including rheumatoid arthritis, psoriasis, and certain types of cancer. It is contraindicated in patients with severe renal or hepatic impairment, active infections, or those who have a history of hypersensitivity reactions to methotrexate or its excipients.
+
+2. TNF-alpha inhibitors: These drugs, such as etanercept, infliximab, adalimumab, and certolizumab pegol, are used to treat autoimmune diseases like rheumatoid arthritis, psoriatic arthritis, ankylosing spondylitis, and Crohn's disease. They are contraindicated in patients with severe infections, active or latent tuberculosis, and those who have a history of hypersensitivity reactions to these medications.
+
+3. Abatacept: This drug is used for the treatment of rheumatoid arthritis and is contraindicated in patients with severe infections, active tuberculosis, or those who have a history of hypersensitivity reactions to abatacept or its excipients.
+
+4. Anakinra: This medication is used to treat rheumatoid arthritis and is contraindicated in patients with severe infections, including sepsis, or those who have a history of hypersensitivity reactions to anakinra or its excipients.
+
+5. Ruxolitinib: This drug is used for the treatment of myelofibrosis and is contraindicated in patients with severe renal impairment, those with a history of hepatic disease, and those who have a history of hypersensitivity reactions to ruxolitinib or its excipients.
+
+In all these cases, the interaction with the protein IFNG (interferon-gamma) is not directly mentioned as a contraindication. However, these drugs are generally contraindicated in conditions where the immune system is compromised, and interferon-gamma plays a crucial role in regulating the immune response."			False
+3	Which drug is contraindicated in a disease that was linked to an exposure to something that interacts with the protein IL1B?	Ascorbic acid;Zinc gluconate;Methylprednisolone;Prednisone;Prednisolone;Hydrocortisone;Cortisone acetate;Hydrocortisone acetate;Dexamethasone;Betamethasone;Triamcinolone	contraindication;disease linked to exposure;interacts with gene_protein	IL1B	drug;disease;exposure;gene_protein	"Generated Cypher Statement is not valid
+{code: Neo.ClientError.Statement.SyntaxError} {message: Unexpected end of input: expected CYPHER, EXPLAIN, PROFILE or Query (line 0, column 0 (offset: 1))
+""""
+ ^}"	"1. Anakinra: Anakinra is a recombinant human IL-1 receptor antagonist (IL-1ra) that inhibits the biological activity of both IL-1α and IL-1β by binding to their shared receptor, IL-1R1. It is contraindicated in patients with active or suspected bacterial infections, as it may increase the risk of serious infections due to its immunosuppressive effects.
+
+2. Canakinumab: Canakinumab is a human monoclonal antibody that selectively binds and inhibits IL-1β. It is contraindicated in patients with active or suspected bacterial infections, as it may increase the risk of serious infections due to its immunosuppressive effects.
+
+3. Rilonacept: Rilonacept is a recombinant fusion protein that consists of the extracellular domains of the human IL-1 receptor type I (IL-1RI) fused to the Fc portion of human IgG1. It inhibits both IL-1α and IL-1β by binding to their shared receptor, IL-1R1. It is contraindicated in patients with active or suspected bacterial infections, as it may increase the risk of serious infections due to its immunosuppressive effects.
+
+These drugs are contraindicated in diseases linked to an exposure to something that interacts with the protein IL1B, such as certain autoimmune and inflammatory conditions, as they can potentially exacerbate the risk of bacterial infections. Always consult a healthcare professional before starting or changing any medication regimen."			False
+3	What pathways do the exposures that can lead to multiple sclerosis interact with?	Immunoregulatory interactions between a Lymphoid and a non-Lymphoid cell;Integrin cell surface interactions;Interleukin-10 signaling;Interleukin-4 and Interleukin-13 signaling;Interferon gamma signaling;Regulation of IFNG signaling;RUNX1 and FOXP3 control the development of regulatory T lymphocytes (Tregs);Gene and protein expression by JAK-STAT signaling after Interleukin-12 stimulation;Interleukin-1 processing;Pyroptosis;CLEC7A/inflammasome pathway;Interleukin-1 signaling;Purinergic signaling in leishmaniasis infection	disease linked to exposure;interacts with gene_protein;interacts with gene_protein	multiple sclerosis	pathway;exposure	"Generated Cypher Statement is not valid
+{code: Neo.ClientError.Statement.SyntaxError} {message: Unexpected end of input: expected CYPHER, EXPLAIN, PROFILE or Query (line 0, column 0 (offset: 1))
+""""
+ ^}"	"
+
+Multiple sclerosis (MS) is a complex disease thought to result from an interaction between genetic predisposition and environmental factors. The exact pathways through which these exposures contribute to MS are not fully understood, but several potential mechanisms have been proposed:
+
+1. Autoimmunity: MS is considered an autoimmune disease, where the body's immune system mistakenly attacks its own tissues, specifically the myelin sheath that surrounds nerve fibers in the central nervous system (CNS). Environmental factors may trigger an abnormal immune response in genetically susceptible individuals.
+
+2. Infection: Some researchers believe that certain viral or bacterial infections might play a role in MS development by initiating an autoimmune response. For example, Epstein-Barr virus (EBV) has been implicated as a potential trigger due to its ability to cause persistent infection and alter immune responses.
+
+3. Vitamin D deficiency: Vitamin D plays a crucial role in regulating the immune system. Some studies suggest that low levels of vitamin D may increase the risk of developing MS, possibly by influencing the balance between pro-inflammatory and anti-inflammatory immune responses.
+
+4. Smoking: Cigarette smoking has been associated with an increased risk of MS and a more severe disease course. The exact mechanism is unclear but may involve the impact of tobacco smoke on the immune system, oxidative stress, or inflammation.
+
+5. Sun exposure: Contrary to vitamin D deficiency, excessive sun exposure might increase the risk of MS through the production of nitrogen species and oxidative damage to myelin.
+
+6. Obesity: Some studies have found an association between obesity and a higher risk of developing MS or having a more severe disease course. The link may involve inflammation, immune system dysregulation, or hormonal factors.
+
+These pathways are not mutually exclusive, and it is likely that multiple interacting mechanisms contribute to the development of MS. Further research is needed to fully understand these complex relationships and identify potential targets for prevention and treatment strategies."			False
+3	What pathways do the exposures that can lead to atopic eczema interact with?	Immunoregulatory interactions between a Lymphoid and a non-Lymphoid cell;Integrin cell surface interactions;Interleukin-10 signaling;Interleukin-4 and Interleukin-13 signaling;Interferon gamma signaling	disease linked to exposure;interacts with gene_protein;interacts with gene_protein	atopic eczema	pathway;exposure	"Generated Cypher Statement is not valid
+{code: Neo.ClientError.Statement.SyntaxError} {message: Unexpected end of input: expected CYPHER, EXPLAIN, PROFILE or Query (line 0, column 0 (offset: 1))
+""""
+ ^}"	"1. Genetic predisposition: Atopic eczema has a strong genetic component, with studies showing that it often runs in families. Certain genes, such as those involved in the immune system and skin barrier function, can increase an individual's susceptibility to developing atopic eczema.
+
+2. Skin barrier dysfunction: A compromised skin barrier allows moisture out and irritants in, leading to dryness and increased sensitivity. This can be caused by genetic factors or environmental factors such as frequent bathing with harsh soaps.
+
+3. Immune system response: In individuals with atopic eczema, the immune system overreacts to harmless substances (allergens) like pollen, dust mites, pet dander, and certain foods. This leads to inflammation in the skin, causing redness, itching, and other symptoms of eczema.
+
+4. Environmental triggers: Various environmental factors can exacerbate atopic eczema, including dry climate, cold temperatures, excessive sweating, and exposure to irritants like soaps, detergents, and chemicals.
+
+5. Stress: Psychological stress can worsen the symptoms of atopic eczema by increasing inflammation in the body.
+
+6. Infections: Bacterial or viral skin infections can trigger flare-ups of atopic eczema, particularly in individuals with a compromised skin barrier.
+
+These pathways interact with each other in complex ways, and the exact combination of factors that contribute to the development and progression of atopic eczema varies among individuals. Treatment strategies often involve addressing these various contributing factors through a combination of topical therapies, oral medications, lifestyle modifications, and allergen avoidance."			False
+3	Which exposure can affect drugs that are approved for off-label-use for dermatitis?	Chlorpyrifos;glyphosate;Insecticides;Organophosphates;Pesticides;Lead;Tobacco Smoke Pollution	interacts with gene_protein;carrier;enzyme;target;transporter;off_label_use	dermatitis	exposure;drug	"Generated Cypher Statement is not valid
+{code: Neo.ClientError.Statement.SyntaxError} {message: Unexpected end of input: expected CYPHER, EXPLAIN, PROFILE or Query (line 0, column 0 (offset: 1))
+""""
+ ^}"	"1. Sun Exposure: Some medications used to treat dermatitis may increase the sensitivity of the skin to sunlight, leading to sunburn or exacerbation of the condition. Patients should be advised to avoid excessive sun exposure and use appropriate sunscreen while on these medications.
+
+2. Topical Steroids: Prolonged use of topical steroids can cause skin atrophy, telangiectasias, and striae. The use of potent steroids should be limited to short-term therapy, and patients should be monitored for any signs of adverse effects.
+
+3. Phototherapy: Certain medications used in phototherapy for dermatitis can cause photosensitivity reactions, increasing the risk of sunburn or skin damage when exposed to sunlight or artificial light sources. Patients should be advised to avoid excessive exposure to these sources during treatment.
+
+4. Systemic Medications: Some systemic medications used for treating dermatitis, such as methotrexate and cyclosporine, can have significant side effects and require close monitoring of liver function, kidney function, and blood counts. Patients should be informed about these potential risks and benefits.
+
+5. Drug Interactions: Some drugs used to treat dermatitis may interact with other medications the patient is taking, leading to increased or decreased effectiveness of the drugs involved. For example, topical corticosteroids can interact with oral antifungal agents, increasing the risk of systemic side effects.
+
+6. Allergic Reactions: Some patients may develop allergic reactions to specific ingredients in topical medications used for dermatitis, such as preservatives or emollients. These reactions can range from mild skin irritation to severe anaphylaxis.
+
+In summary, various exposures, including sun exposure, topical steroids, phototherapy, systemic medications, drug interactions, and allergic reactions, can affect drugs approved for off-label use in treating dermatitis. Patients should be closely monitored and educated about these potential risks to ensure the safe and effective use of these medications."			False
+3	Which exposure can affect drugs that are approved for off-label-use for heart disease?	Chlorpyrifos;glyphosate;Insecticides;Organophosphates;Pesticides;Lead;Tobacco Smoke Pollution	interacts with gene_protein;carrier;enzyme;target;transporter;off_label_use	heart disease	exposure;drug	"Generated Cypher Statement is not valid
+{code: Neo.ClientError.Statement.SyntaxError} {message: Unexpected end of input: expected CYPHER, EXPLAIN, PROFILE or Query (line 0, column 0 (offset: 1))
+""""
+ ^}"	"1. Drug interactions: Certain medications, when combined with other drugs, may increase or decrease the effectiveness of the heart medication, leading to potential risks or inadequate treatment. For example, some antibiotics, antifungal medications, and herbal supplements can interact with heart medications like beta-blockers, calcium channel blockers, and ACE inhibitors.
+
+2. Polypharmacy: The use of multiple medications simultaneously can increase the risk of drug interactions and side effects, which may affect the efficacy of the heart medication for off-label use.
+
+3. Genetic factors: Genetic variations in patients can influence how they metabolize and respond to certain drugs. This can impact the effectiveness of off-label heart medications.
+
+4. Age and comorbidities: Older adults and those with additional health conditions, such as kidney or liver disease, may require dose adjustments or alternative treatments for off-label heart medications due to altered drug metabolism and clearance.
+
+5. Lifestyle factors: Smoking, excessive alcohol consumption, poor diet, lack of exercise, and stress can all impact the effectiveness of off-label heart medications by exacerbating cardiovascular risk factors or interfering with drug absorption and metabolism.
+
+6. Non-adherence to treatment: Patients who do not follow their prescribed medication regimen may not experience the full benefits of off-label heart medications, leading to inadequate treatment for their condition.
+
+7. Inappropriate use: Off-label use of heart medications should be carefully considered and monitored by healthcare professionals to ensure that the potential risks are outweighed by the potential benefits. Misuse or overuse of these drugs can lead to adverse effects and reduced efficacy."			False
+3	Which drugs have synergistic interactions with drugs that are affected by proteins that CASP1 has protein-protein interactions with?	Methylprednisolone;Prednisone;Prednisolone;Hydrocortisone;Cortisone acetate;Hydrocortisone acetate;Dexamethasone;Zinc gluconate;Betamethasone;Natalizumab;Teriflunomide;Ozanimod;Triamcinolone	protein-protein interaction;carrier;enzyme;target;transporter;synergistic interaction	CASP1	drug;gene_protein	"Generated Cypher Statement is not valid
+{code: Neo.ClientError.Statement.SyntaxError} {message: Unexpected end of input: expected CYPHER, EXPLAIN, PROFILE or Query (line 0, column 0 (offset: 1))
+""""
+ ^}"	"1. Nonsteroidal anti-inflammatory drugs (NSAIDs): CASP1 is involved in the inflammatory response, and NSAIDs such as ibuprofen, naproxen, and aspirin are known to inhibit the activity of CASP1 by blocking the production of prostaglandins. These drugs can have synergistic interactions with other medications that also target inflammation or pain pathways.
+
+2. Anticonvulsants: Some anticonvulsant drugs, such as valproic acid and phenytoin, have been reported to inhibit CASP1 activity, potentially providing a synergistic effect when combined with other anticonvulsants or medications that target the same pathways.
+
+3. Immunosuppressive agents: Drugs like cyclosporine and tacrolimus, which are used to prevent organ rejection in transplant patients, can have synergistic interactions with CASP1 inhibitors, as they also modulate the immune response and inflammation.
+
+4. Antidepressants: Some antidepressant medications, such as selective serotonin reuptake inhibitors (SSRIs) and serotonin-norepinephrine reuptake inhibitors (SNRIs), can have synergistic interactions with CASP1 inhibitors in the context of inflammatory or autoimmune disorders, as they modulate neurotransmitter systems that are involved in regulating inflammation and immune response.
+
+5. Antidiabetic drugs: Some antidiabetic medications, such as metformin and pioglitazone, can have synergistic interactions with CASP1 inhibitors, as they also modulate inflammatory pathways and improve insulin sensitivity.
+
+It is important to note that the specific interactions between these drugs and CASP1 may depend on the context of the disease or condition being treated, and further research is needed to fully understand the potential synergistic effects of combining these medications. Always consult with a healthcare professional before making any changes to your medication regimen."			False
+3	Which drugs have synergistic interactions with drugs that are affected by proteins that IL1B has protein-protein interactions with?	Methylprednisolone;Prednisone;Dalfampridine;Prednisolone;Hydrocortisone;Cortisone acetate;Hydrocortisone acetate;Dexamethasone;Zinc gluconate;Betamethasone;Triamcinolone	protein-protein interaction;carrier;enzyme;target;transporter;synergistic interaction	IL1B	drug;gene_protein	"Generated Cypher Statement is not valid
+{code: Neo.ClientError.Statement.SyntaxError} {message: Unexpected end of input: expected CYPHER, EXPLAIN, PROFILE or Query (line 0, column 0 (offset: 1))
+""""
+ ^}"	"1. Nonsteroidal anti-inflammatory drugs (NSAIDs): NSAIDs, such as ibuprofen and naproxen, inhibit the enzyme cyclooxygenase (COX), which is involved in the production of prostaglandins that contribute to inflammation. IL1B plays a role in the inflammatory response, so drugs that target both IL1B and COX may have synergistic effects in reducing inflammation.
+
+2. Corticosteroids: These drugs, such as prednisone and dexamethasone, inhibit the release of IL-1β from immune cells by suppressing the activation of transcription factors like NF-κB. By targeting both IL1B and the inflammatory pathway, corticosteroids may have synergistic effects with other anti-inflammatory drugs.
+
+3. Interleukin-1 receptor antagonists (IL-1Ra): These drugs, such as anakinra, are designed to block the activity of IL-1β by binding to its receptor without activating it. By directly targeting IL1B's signaling pathway, these drugs may have synergistic effects when combined with other anti-inflammatory treatments.
+
+4. Janus kinase (JAK) inhibitors: JAK inhibitors, such as tofacitinib and baricitinib, are used to treat autoimmune diseases like rheumatoid arthritis by blocking the signaling pathways of various cytokines, including IL-1β. Combining these drugs with other anti-inflammatory treatments may have synergistic effects in reducing inflammation and disease activity.
+
+5. Biologic therapies: Some biologic drugs, such as tumor necrosis factor (TNF) inhibitors (e.g., etanercept, adalimumab), interleukin-6 (IL-6) inhibitors (e.g., tocilizumab), and interleukin-17 (IL-17) inhibitors (e.g., secukinumab), are used to treat inflammatory diseases by targeting specific cytokines or their signaling pathways. Combining these drugs with other anti-inflammatory treatments may have synergistic effects in reducing inflammation and disease activity.
+
+It is important to note that the combination of drugs should be carefully considered, as it may increase the risk of side effects or drug interactions. Always consult a healthcare professional before starting any new medication regimen."			False
+3	Which biological processes are affected by the gene APOE which are also affected by an exposure to something that is linked to multiple sclerosis?	cholesterol homeostasis;triglyceride metabolic process;cholesterol metabolic process;gene expression	interacts with biological process;interacts with biological process;disease linked to exposure	APOE;multiple sclerosis	biological process;gene_protein;exposure	"Generated Cypher Statement is not valid
+{code: Neo.ClientError.Statement.SyntaxError} {message: Unexpected end of input: expected CYPHER, EXPLAIN, PROFILE or Query (line 0, column 0 (offset: 1))
+""""
+ ^}"	"
+
+The APOE (Apolipoprotein E) gene is a significant genetic risk factor for developing multiple sclerosis (MS). It is involved in several biological processes, including lipid metabolism, cholesterol transport, and inflammation, which are also influenced by environmental factors linked to MS.
+
+Here are some key biological processes affected by the APOE gene that are also relevant to MS:
+
+1. Lipid metabolism: The APOE gene encodes for three major isoforms (APOE2, APOE3, and APOE4), which have different effects on lipid metabolism. APOE4 has been associated with an increased risk of MS, while APOE2 has a protective effect. Dysregulation in lipid metabolism can contribute to the development of MS by affecting myelin formation, repair, and inflammation.
+
+2. Cholesterol transport: APOE is involved in the transport of cholesterol and other lipids in the bloodstream. Imbalances in cholesterol levels have been linked to MS risk, as they can influence the integrity of myelin sheaths and promote inflammation.
+
+3. Inflammation: The APOE gene has been implicated in modulating inflammatory responses. APOE4 is associated with increased pro-inflammatory cytokine production, which can contribute to the immune system's overactivity and damage to myelin sheaths in MS.
+
+4. Immune response: APOE has been shown to influence the function of microglia, the brain's resident immune cells. Dysregulation of microglial activity can lead to the breakdown of myelin and the development of inflammatory lesions characteristic of MS.
+
+5. Blood-brain barrier (BBB) integrity: APOE has been implicated in maintaining BBB integrity, which is crucial for preventing the entry of harmful substances into the brain. Disruptions in BBB function can contribute to neuroinflammation and demyelination in MS.
+
+In summary, the APOE gene affects various biological processes that are also influenced by environmental factors linked to multiple sclerosis, such as lipid metabolism, cholesterol transport, inflammation, immune response, and blood-brain barrier integrity."			False
+3	Which biological processes are affected by the gene IL1B which are also affected by an exposure to something that is linked to multiple sclerosis?	inflammatory response;immune response	interacts with biological process;interacts with biological process;disease linked to exposure	IL1B;multiple sclerosis	biological process;gene_protein;exposure	"Generated Cypher Statement is not valid
+{code: Neo.ClientError.Statement.SyntaxError} {message: Unexpected end of input: expected CYPHER, EXPLAIN, PROFILE or Query (line 0, column 0 (offset: 1))
+""""
+ ^}"	"
+
+IL1B, or interleukin-1 beta, is a key cytokine involved in the immune response and inflammation. It plays a significant role in various biological processes, including the immune system's response to infection, tissue repair, and regulation of inflammation.
+
+Multiple sclerosis (MS) is an autoimmune disease characterized by inflammation in the central nervous system (CNS), leading to demyelination and neurodegeneration. Several factors and processes are affected by IL1B that are also linked to MS:
+
+1. Immune response: IL1B is produced by immune cells, such as macrophages and monocytes, in response to infection or inflammation. It helps regulate the immune system's response by activating other immune cells and promoting the production of other pro-inflammatory cytokines. In MS, an overactive immune response can lead to the destruction of myelin sheaths surrounding nerve fibers.
+
+2. Inflammation: IL1B is a potent inflammatory mediator that contributes to the recruitment and activation of immune cells at sites of inflammation. In MS, this can exacerbate the damage to the CNS tissue, including myelin and axons.
+
+3. Blood-brain barrier (BBB) disruption: IL1B has been implicated in the disruption of the BBB, which allows immune cells and inflammatory molecules to enter the CNS. This is a critical event in MS pathology, as it allows for the infiltration of immune cells that can cause further damage to myelin and axons.
+
+4. Apoptosis: IL1B has been shown to induce apoptosis (programmed cell death) in certain cell types, including neurons and glial cells. In MS, this could contribute to the loss of neuronal function and tissue damage.
+
+In summary, the gene IL1B is involved in various biological processes that are also affected by exposure to factors linked to multiple sclerosis, such as immune response regulation, inflammation, blood-brain barrier disruption, and apoptosis."			False
+3	What drugs should I not take for a disease that I got because exposure to Tobacco Smoke Pollution interacts with a protein relevant to that disease?	Ascorbic acid;Zinc gluconate;Methylprednisolone;Prednisone;Dalfampridine;Prednisolone;Hydrocortisone;Cortisone acetate;Hydrocortisone acetate;Dexamethasone;Betamethasone;Ozanimod;Triamcinolone;Tolvaptan;Nelarabine	contraindication;gene/protein associated with disease;interacts with gene_protein	Tobacco Smoke Pollution	drug;disease;exposure	"Generated Cypher Statement is not valid
+{code: Neo.ClientError.Statement.SyntaxError} {message: Unexpected end of input: expected CYPHER, EXPLAIN, PROFILE or Query (line 0, column 0 (offset: 1))
+""""
+ ^}"	"1. Consult your doctor: Always consult your healthcare provider before starting any new medication or making changes to your current treatment plan. They can provide personalized advice based on your specific medical history and the medications you are taking.
+
+2. Avoid drugs with contraindications: Certain medications may interact with proteins affected by tobacco smoke pollution, potentially exacerbating the disease or causing adverse effects. For example, if you have a respiratory condition like asthma or COPD, your doctor might advise against using beta-blockers, which can worsen breathing difficulties.
+
+3. Consider lifestyle changes: Quitting smoking and avoiding exposure to secondhand smoke is crucial for improving overall health and reducing the risk of complications from diseases related to tobacco smoke pollution. Additionally, maintaining a healthy diet, exercising regularly, and managing stress can contribute to better overall health.
+
+4. Medications that may interact with tobacco smoke pollution: Some medications that could potentially interact with proteins affected by tobacco smoke pollution include:
+
+   - Beta-blockers (e.g., atenolol, propranolol, metoprolol) for heart conditions or high blood pressure
+   - Angiotensin-converting enzyme (ACE) inhibitors (e.g., lisinopril, captopril, enalapril) for heart failure or high blood pressure
+   - Calcium channel blockers (e.g., nifedipine, verapamil, diltiazem) for high blood pressure or angina
+   - Corticosteroids (e.g., prednisone, methylprednisolone) for inflammatory conditions like asthma or arthritis
+   - Certain antidepressants (e.g., monoamine oxidase inhibitors, selective serotonin reuptake inhibitors)
+
+Remember that this list is not exhaustive, and the specific medications you should avoid depend on your individual medical condition and the proteins affected by tobacco smoke pollution in your case. Always consult with a healthcare professional for personalized advice."			False
+3	What drugs should I not take for a disease that I got because exposure to Lead interacts with a protein relevant to that disease?	Ascorbic acid;Zinc gluconate;Methylprednisolone;Prednisone;Prednisolone;Hydrocortisone;Cortisone acetate;Hydrocortisone acetate;Dexamethasone;Betamethasone;Ozanimod;Triamcinolone;Tolvaptan;Nelarabine	contraindication;gene/protein associated with disease;interacts with gene_protein	Lead	drug;disease;exposure	"Generated Cypher Statement is not valid
+{code: Neo.ClientError.Statement.SyntaxError} {message: Unexpected end of input: expected CYPHER, EXPLAIN, PROFILE or Query (line 0, column 0 (offset: 1))
+""""
+ ^}"	"1. Consult your healthcare provider: Always consult your healthcare provider before starting any new medication or making changes to your current treatment plan. They can provide personalized advice based on your specific medical history and condition.
+
+2. Avoid medications containing lead: Lead exposure itself is harmful, and taking medications that contain lead should be avoided. Some traditional medicines, such as certain ayurvedic or herbal remedies, may contain lead-based compounds and should be used with caution.
+
+3. Be cautious with chelation therapy: Chelation therapy involves the use of chemicals to bind and remove heavy metals like lead from the body. While it can be helpful in some cases, it is essential to consult a healthcare professional experienced in this treatment before starting any chelation therapy.
+
+4. Monitor drug interactions: If you have been exposed to lead and are taking medications for another disease, it's crucial to inform your healthcare provider about both conditions. They will consider the potential interactions between the drugs and the effects of lead exposure on your body when prescribing or adjusting your treatment plan.
+
+5. Follow safety precautions: If you suspect lead exposure, take immediate steps to minimize further exposure and seek medical attention. This may include avoiding contaminated environments, washing hands frequently, and using proper protective gear if working with materials that contain lead.
+
+Remember, it's essential to consult your healthcare provider for personalized advice based on your specific situation and medical history."			False
+3	What side effects does Prednisone have that also occur when a protein is expressed that is influenced by exposure to Tobacco Smoke Pollution?	Memory impairment;Fever;Leukocytosis;Lethargy;Cardiomegaly;Nausea;Seizure;Vomiting	interacts with gene_protein;gene/protein associated with phenotype;side effect	Prednisone;Tobacco Smoke Pollution	gene_protein;exposure	"Generated Cypher Statement is not valid
+{code: Neo.ClientError.Statement.SyntaxError} {message: Unexpected end of input: expected CYPHER, EXPLAIN, PROFILE or Query (line 0, column 0 (offset: 1))
+""""
+ ^}"	"Prednisone, a synthetic glucocorticoid hormone, has several potential side effects, some of which may be similar to those caused by exposure to tobacco smoke pollution. Here are some common side effects of prednisone and their possible connections to tobacco smoke pollution:
+
+1. Respiratory issues: Both prednisone and tobacco smoke pollution can cause or exacerbate respiratory problems, such as asthma, bronchitis, and chronic obstructive pulmonary disease (COPD). Prednisone may increase the risk of respiratory infections due to its immunosuppressive effects.
+
+2. Cardiovascular effects: Prednisone can cause high blood pressure, fluid retention, and increased heart rate, which are also associated with tobacco smoke exposure. Both factors can contribute to an increased risk of heart disease and stroke.
+
+3. Metabolic effects: Prednisone may lead to weight gain, increased appetite, and glucose intolerance, similar to the metabolic changes observed in individuals exposed to tobacco smoke pollution.
+
+4. Immune system suppression: Prednisone's immunosuppressive properties can increase susceptibility to infections, a common side effect of exposure to tobacco smoke pollution as well.
+
+5. Mood and behavioral changes: Both prednisone and tobacco smoke exposure have been linked to mood swings, irritability, and depression.
+
+6. Osteoporosis: Prednisone can cause bone loss and increase the risk of fractures, a concern that may be exacerbated by the negative effects of tobacco smoke on bone health.
+
+7. Skin changes: Prednisone use can lead to skin thinning, bruising, and acne, which may also occur in individuals exposed to tobacco smoke pollution.
+
+It is essential to discuss these potential side effects with a healthcare professional when considering the use of prednisone or managing exposure to tobacco smoke pollution. They can provide guidance on how to minimize risks and manage any adverse effects that may arise."			False
+3	What side effects does Dexamethasone have that also occur when a protein is expressed that is influenced by exposure to Tobacco Smoke Pollution?	Fever;Leukocytosis;Lethargy;Cardiomegaly;Nausea;Seizure;Vomiting	interacts with gene_protein;gene/protein associated with phenotype;side effect	Dexamethasone;Tobacco Smoke Pollution	gene_protein;exposure	"Generated Cypher Statement is not valid
+{code: Neo.ClientError.Statement.SyntaxError} {message: Unexpected end of input: expected CYPHER, EXPLAIN, PROFILE or Query (line 0, column 0 (offset: 1))
+""""
+ ^}"	"1. Immunosuppression: Both dexamethasone and tobacco smoke pollution can suppress the immune system, making individuals more susceptible to infections.
+
+2. Increased risk of infections: Dexamethasone, as a corticosteroid, can reduce the body's ability to fight off infections, similar to how exposure to tobacco smoke pollution increases the risk of respiratory infections and other illnesses.
+
+3. Adverse cardiovascular effects: Tobacco smoke pollution contributes to cardiovascular diseases, while dexamethasone can cause fluid retention and increased blood pressure, both of which can negatively impact heart health.
+
+4. Endocrine disruption: Dexamethasone can interfere with the normal functioning of hormones in the body, similar to how certain chemicals present in tobacco smoke pollution may disrupt endocrine systems.
+
+5. Respiratory issues: Both dexamethasone and tobacco smoke pollution can exacerbate respiratory conditions such as asthma or chronic obstructive pulmonary disease (COPD).
+
+6. Metabolic effects: Dexamethasone can cause metabolic changes, including increased appetite and weight gain, similar to how exposure to tobacco smoke pollution may lead to weight gain and metabolic syndrome.
+
+7. Cognitive impairment: Prolonged use of dexamethasone has been associated with cognitive decline, while exposure to tobacco smoke pollution can also negatively affect cognitive function, particularly in children.
+
+8. Skin changes: Dexamathasone use may cause skin changes such as thinning, bruising, or acne, similar to how tobacco smoke pollution can lead to premature skin aging and increased risk of skin cancer.
+
+It is important to note that the combination of dexamethasone use and exposure to tobacco smoke pollution could potentially exacerbate these side effects due to their synergistic negative impacts on various bodily systems."			False
+3	What drugs can I take that are indicated for a disease whose phenotype is associated with the gene POMC?	Eculizumab	gene/protein associated with phenotype;phenotype present in disease;indication	POMC	drug;disease;phenotype;gene_protein	"Generated Cypher Statement is not valid
+{code: Neo.ClientError.Statement.SyntaxError} {message: Unexpected end of input: expected CYPHER, EXPLAIN, PROFILE or Query (line 0, column 0 (offset: 1))
+""""
+ ^}"	"1. Naltrexone: This drug is used to treat opioid addiction and alcoholism, but it has also shown some promise in treating obesity by reducing food intake and body weight. It works by blocking the effects of endogenous opioids, including those derived from POMC-derived peptides like α-MSH.
+
+2. Metyrapone: This drug is used to treat adrenal hyperfunction disorders such as Cushing's disease and congenital adrenal hyperplasia. It inhibits the synthesis of cortisol and other adrenal steroids by blocking the enzyme 11-beta-hydroxylase, which is involved in the final step of cortisol biosynthesis from POMC-derived precursors.
+
+3. Somatostatin analogs: These drugs, such as octreotide and lanreotide, are used to treat various conditions involving excessive secretion of hormones, including acromegaly (excessive growth hormone) and certain types of neuroendocrine tumors. They work by inhibiting the release of several hormones, including those derived from POMC, such as ACTH.
+
+4. Mifepristone: This drug is an antagonist for the glucocorticoid receptor and is used to treat hypercortisolism conditions like Cushing's disease. It can also block the actions of corticotropin (ACTH), which is derived from POMC.
+
+5. Bromocriptine: This drug is a dopamine agonist used to treat Parkinson's disease and hyperprolactinemia. It has been reported to reduce appetite and body weight in some studies, possibly by modulating the release of POMC-derived peptides like α-MSH that are involved in appetite regulation.
+
+It is important to note that these drugs may have off-target effects and should be used under the supervision of a healthcare professional. Additionally, the efficacy of these drugs for treating conditions associated with POMC gene phenotypes may vary depending on the specific genetic mutation or underlying pathophysiology."			False
+3	What drugs can I take that are indicated for a disease whose phenotype is associated with the gene IFNG	Eculizumab	gene/protein associated with phenotype;phenotype present in disease;indication	IFNG	drug;disease;phenotype;gene_protein	"Generated Cypher Statement is not valid
+{code: Neo.ClientError.Statement.SyntaxError} {message: Unexpected end of input: expected CYPHER, EXPLAIN, PROFILE or Query (line 0, column 0 (offset: 1))
+""""
+ ^}"	"1. Interferon alpha (IFN-α): Interferon alpha is a type of interferon, a group of signaling proteins produced and released by host cells in response to the presence of various pathogens, such as viruses, bacteria, parasites, or tumor cells. IFN-α has been used to treat chronic hepatitis B and C, hairy cell leukemia, Kaposi's sarcoma, and certain types of lymphomas and myelomas.
+
+2. Interferon beta (IFN-β): Interferon beta is another type of interferon that has been used to treat multiple sclerosis, a disease in which the immune system attacks the protective covering of nerve fibers, leading to communication problems between the brain and the rest of the body.
+
+3. Pegylated interferon alfa-2a (PEG-IFNα-2a) and pegylated interferon alfa-2b (PEG-IFNα-2b): These are modified forms of interferon alpha that have been designed to stay in the bloodstream longer, allowing for less frequent dosing. They are used to treat chronic hepatitis B and C, as well as certain types of cancers like melanoma and kidney cancer.
+
+4. Interferon gamma (IFN-γ): Interferon gamma is a type of interferon that plays a crucial role in the immune system's response to intracellular pathogens, such as Mycobacterium tuberculosis and certain fungi. It has been used to treat chronic granulomatous disease, a rare genetic disorder that affects the immune system, and some types of leukemia and lymphoma.
+
+It is important to note that the use of interferon-based therapies may have significant side effects, and their efficacy varies depending on the specific disease being treated. Always consult with a healthcare professional before starting any new treatment regimen."			False
+3	What drugs can I take that are approved for off-label-use for a disease that I got because exposure to Tobacco Smoke Pollution interacts with a protein relevant to that disease?	Methylprednisolone;Prednisone;Prednisolone;Hydrocortisone;Cortisone acetate;Dexamethasone;Betamethasone;Triamcinolone	off_label_use;gene/protein associated with disease;interacts with gene_protein	Tobacco Smoke Pollution	drug;disease;exposure	"Generated Cypher Statement is not valid
+{code: Neo.ClientError.Statement.SyntaxError} {message: Unexpected end of input: expected CYPHER, EXPLAIN, PROFILE or Query (line 0, column 0 (offset: 1))
+""""
+ ^}"	"1. Antioxidants: Exposure to tobacco smoke pollution generates free radicals, which can cause oxidative stress and damage cells. Antioxidants such as Vitamin C, Vitamin E, and N-acetylcysteine (NAC) can help neutralize these harmful substances and protect the body from their damaging effects.
+
+2. Beta-carotene: This is a powerful antioxidant that can help counteract the harmful effects of free radicals generated by tobacco smoke exposure. It's important to note that some studies have shown mixed results regarding its effectiveness, and it should be used with caution in individuals with lung conditions like emphysema or chronic bronchitis.
+
+3. Quit-smoking medications: Nicotine replacement therapy (NRT) such as nicotine gum, patches, lozenges, and inhalers can help reduce withdrawal symptoms and cravings when quitting smoking. Additionally, medications like bupropion and varenicline can be prescribed by healthcare providers to aid in smoking cessation efforts.
+
+4. Bronchodilators: These medications, such as albuterol and ipratropium, help relax the muscles around the airways, making it easier to breathe for individuals with respiratory conditions exacerbated by tobacco smoke exposure.
+
+5. Corticosteroids: Inhaled corticosteroids like beclomethasone and budesonide can reduce inflammation in the lungs and airways, which may be beneficial for those with asthma or COPD caused or worsened by tobacco smoke exposure.
+
+6. Antihistamines: These medications can help alleviate allergy symptoms that may be exacerbated by tobacco smoke pollution. Examples include cetirizine and fexofenadine.
+
+7. Anti-inflammatory drugs: Nonsteroidal anti-inflammatory drugs (NSAIDs) like ibuprofen and naproxen can help reduce inflammation in the body, which may be beneficial for individuals with conditions exacerbated by tobacco smoke exposure.
+
+It's crucial to consult a healthcare professional before starting any new medications or treatments, as they can provide personalized advice based on your specific medical history and needs. Remember that the best way to avoid the harmful effects of tobacco smoke pollution is to avoid exposure in the first place, either by not smoking or avoiding areas with secondhand smoke."			False
+3	What drugs can I take that are approved for off-label-use for a disease that I got because exposure to Particulate Matter interacts with a protein relevant to that disease?	Methylprednisolone;Prednisone;Prednisolone;Hydrocortisone;Cortisone acetate;Dexamethasone;Betamethasone;Triamcinolone	off_label_use;gene/protein associated with disease;interacts with gene_protein	Particulate Matter	drug;disease;exposure	"Generated Cypher Statement is not valid
+{code: Neo.ClientError.Statement.SyntaxError} {message: Unexpected end of input: expected CYPHER, EXPLAIN, PROFILE or Query (line 0, column 0 (offset: 1))
+""""
+ ^}"	"1. Consult your doctor: Always consult with your healthcare provider before starting any new treatment or medication, especially when considering off-label use of drugs. They can provide personalized advice based on your medical history and current condition.
+
+2. Antioxidants: Some antioxidant supplements, such as N-acetylcysteine (NAC) and coenzyme Q10, have been studied for their potential protective effects against oxidative stress caused by air pollution. However, more research is needed to confirm their effectiveness in preventing or treating diseases related to particulate matter exposure.
+
+3. Anti-inflammatory medications: Drugs like ibuprofen and other nonsteroidal anti-inflammatory drugs (NSAIDs) may help reduce inflammation caused by air pollution, but long-term use can have side effects, so consult your doctor before using them regularly.
+
+4. Bronchodilators: For individuals with asthma or chronic obstructive pulmonary disease (COPD), bronchodilators like albuterol and ipratropium bromide may help manage symptoms exacerbated by particulate matter exposure.
+
+5. Corticosteroids: Inhaled corticosteroids, such as beclomethasone and budesonide, can help reduce inflammation in the airways for individuals with asthma or COPD. However, long-term use may have side effects, so consult your doctor before using them regularly.
+
+6. Air purifiers: Using an air purifier with a HEPA filter can help reduce indoor exposure to particulate matter and improve overall air quality. This may not be a drug but is an essential tool in managing the impact of pollution on health.
+
+Remember, it's crucial to discuss any potential treatments or interventions with your healthcare provider, as they will consider your specific medical history and circumstances before recommending any course of action."			False

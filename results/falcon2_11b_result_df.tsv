@@ -1,0 +1,362 @@
+hop_nr	question	answer	extractable_relations	named_items	named_item_types	result	aimessage	parsed_cypher	checked_cypher	correct
+1	What are the names of the drugs that are contraindicated when a patient has multiple sclerosis?	Ascorbic acid;Zinc gluconate	contraindication	multiple sclerosis	drug	"Generated Cypher Statement is not valid
+{code: Neo.ClientError.Statement.SyntaxError} {message: Unexpected end of input: expected CYPHER, EXPLAIN, PROFILE or Query (line 0, column 0 (offset: 1))
+""""
+ ^}"	"Cypher statements in falcon
+"			False
+1	Which drugs are contraindicated when I have dermatitis?	Hydrocortisone;Cortisone acetate;Triamcinolone	contradindication	dermatitis	drug	"Generated Cypher Statement is not valid
+{code: Neo.ClientError.Statement.SyntaxError} {message: Unexpected end of input: expected CYPHER, EXPLAIN, PROFILE or Query (line 0, column 0 (offset: 1))
+""""
+ ^}"	"
+ in this statement
+Cypher graph statements use syntax rules directory
+"			False
+1	Which drugs cause Alkalosis as a side effect?	Methylprednisolone;Prednisone	side effect	Alkalosis	drug	"Generated Cypher Statement is not valid
+{code: Neo.ClientError.Statement.SyntaxError} {message: Unexpected end of input: expected CYPHER, EXPLAIN, PROFILE or Query (line 0, column 0 (offset: 1))
+""""
+ ^}"	"Cyp in Falcon
+"			False
+1	Which drugs have Anxiety as side effect?	Methylprednisolone;Prednisone;Hydrocortisone;Dexamethasone;Betamethasone	side effect	Anxiety	drug	"Generated Cypher Statement is not valid
+{code: Neo.ClientError.Statement.SyntaxError} {message: Unexpected end of input: expected CYPHER, EXPLAIN, PROFILE or Query (line 0, column 0 (offset: 1))
+""""
+ ^}"	"
+Cypher statement
+
+"			False
+1	Which genes are expressed in the eye?	CBLB;RBPJ;KCNJ10;SLC11A1;CLEC16A	expression present in anatomical structure	eye	gene_protein	"Generated Cypher Statement is not valid
+{code: Neo.ClientError.Statement.SyntaxError} {message: Unexpected end of input: expected CYPHER, EXPLAIN, PROFILE or Query (line 0, column 0 (offset: 1))
+""""
+ ^}"	"
+Cypher statement
+
+"			False
+1	What genes are expressed in the nasopharynx?	RBPJ	expression present in anatomical structure	nasopharynx	gene_protein	"Generated Cypher Statement is not valid
+{code: Neo.ClientError.Statement.SyntaxError} {message: Unexpected end of input: expected CYPHER, EXPLAIN, PROFILE or Query (line 0, column 0 (offset: 1))
+""""
+ ^}"	"A Graph of Relations database
+Cypher Statement
+"			False
+1	What proteins interact with GRB2?	CBLB;GC;IL7R;P2RX7;TNFRSF1A;VCAM1	protein-protein interaction	GRB2	gene_protein	"Generated Cypher Statement is not valid
+{code: Neo.ClientError.Statement.SyntaxError} {message: Unexpected end of input: expected CYPHER, EXPLAIN, PROFILE or Query (line 0, column 0 (offset: 1))
+""""
+ ^}"	"
+Cypher
+
+Graph Statement
+
+Statement ID
+
+Explanation
+
+Graph Statement
+
+Statement ID
+
+Explanation
+
+Graph Statement
+
+Statement ID
+
+Explanation
+
+Graph Statement
+
+Statement ID
+
+Explanation
+
+Graph Statement
+
+Statement
+
+Falcon
+
+Cypher
+
+Graph Statement
+
+Statement
+
+Graph Statement
+
+Statement
+
+Graph
+"			False
+1	What proteins interact with the protein KPNA2?	CBLB;IL7R;IL10;VCAM1	protein-protein interaction	KPNA2	gene_protein	"Generated Cypher Statement is not valid
+{code: Neo.ClientError.Statement.SyntaxError} {message: Unexpected end of input: expected CYPHER, EXPLAIN, PROFILE or Query (line 0, column 0 (offset: 1))
+""""
+ ^}"	"A Graph of in this statement
+Graph of Statement cypher use statements identifier of this statement graph statement cytegrify statement cytegrify statement cytegrify statement cytegrify statement cytegrify statement cyebrify statement cyebrify statement cyebr statement cy statement cys"			False
+1	What are off-label uses of Zinc gluconate?	methemoglobinemia;sulfhemoglobinemia;attention deficit-hyperactivity disorder;attention deficit hyperactivity disorder, inattentive type;gastroenteritis;acrodermatitis enteropathica	off_label_use	zinc gluconate		"Generated Cypher Statement is not valid
+{code: Neo.ClientError.Statement.SyntaxError} {message: Unexpected end of input: expected CYPHER, EXPLAIN, PROFILE or Query (line 0, column 0 (offset: 1))
+""""
+ ^}"	" in this statement
+Cypher statement
+"			False
+1	What are off-label uses for Ascorbic acid?	Coronavinae infectious disease	off_label_use	Ascorbic acid		"Generated Cypher Statement is not valid
+{code: Neo.ClientError.Statement.SyntaxError} {message: Unexpected end of input: expected CYPHER, EXPLAIN, PROFILE or Query (line 0, column 0 (offset: 1))
+""""
+ ^}"	" in this statement
+Cypher statement
+"			False
+2	In which cellular components is a protein expressed that is associated with the Spasticity phenotype?	plasma membrane;cytoplasm;integral component of plasma membrane;membrane raft;actin cytoskeleton;glutamatergic synapse;mitochondrial outer membrane;integral component of presynaptic membrane;GABA-ergic synapse;growth cone;integral component of mitochondrial membrane	gene/protein associated with phenotype;interacts with cellular component	Spasticity	cellular component;gene_protein;effect_phenotype	"Generated Cypher Statement is not valid
+{code: Neo.ClientError.Statement.SyntaxError} {message: Unexpected end of input: expected CYPHER, EXPLAIN, PROFILE or Query (line 0, column 0 (offset: 1))
+""""
+ ^}"	Cypher statements to data in cypher format create cypher statement in cypher format data cypher statements to create cypher statement in cypher format data cy			False
+2	In which cellular components is a protein expressed that is associated with Nausea?	cytoplasm;extracellular space;extracellular region;secretory granule;secretory granule lumen	gene/protein associated with phenotype;interacts with cellular component	Nausea	cellular component;gene_protein;effect_phenotype	"Generated Cypher Statement is not valid
+{code: Neo.ClientError.Statement.SyntaxError} {message: Unexpected end of input: expected CYPHER, EXPLAIN, PROFILE or Query (line 0, column 0 (offset: 1))
+""""
+ ^}"	"Cypher statements in this software use database
+Create an user-defined cypher statement query to create a cypher statement in a graph database. Create cyation of ce"			False
+2	What side effects does a drug have that is indicated for Richter syndrome?	Abdominal distention;Abdominal pain;Adrenal insufficiency;Alkalosis;Alopecia;Alopecia of scalp;Anaphylactic shock;Poor appetite;Anxiety;Arrhythmia;Arthralgia;Hypertrophic cardiomyopathy;Corneal ulceration;Delusions;Inflammatory abnormality of the skin;Atopic dermatitis;Vertigo;Bruising susceptibility;Edema;Abnormality of the endocrine system;Seizure;Abnormality of the eye;Fatigue;Fever;Erythema;Recurrent fractures;Gastrointestinal hemorrhage;Glycosuria;Hallucinations;Headache;Cardiac arrest;Cardiomegaly;Congestive heart failure;Hepatomegaly;Hirsutism;Hypercholesterolemia;Hyperglycemia;Hypernatremia;Hyperthyroidism;Hypothyroidism;Abnormal joint morphology;Arthropathy;Lethargy;Leukocytosis;Nausea;Abnormal peripheral nervous system morphology;Polyneuropathy;Peripheral neuropathy;Avascular necrosis;Osteoporosis;Generalized osteoporosis;Pancreatitis;Optic neuritis;Papilledema;Paraplegia;Paresthesia;Peptic ulcer;Petechiae;Pruritus;Pulmonary edema;Facial erythema;Loss of consciousness;Syncope;Tachycardia;Telangiectasia;Thrombophlebitis;Vasculitis;Vomiting;Increased body weight;Agitation;Emotional lability;Mood swings;Mood changes;Dermal atrophy;EEG abnormality;Impaired glucose tolerance;Growth delay;Increased intracranial pressure;Muscle weakness;Tendon rupture;Striae distensae;Irregular menstruation;Malnutrition;Abnormality of the skin;Paraparesis;Myalgia;Polyphagia;Memory impairment;Ocular hypertension;Subcapsular cataract;Personality changes;Vertebral compression fractures;Myopathy;Lipoatrophy;Mania;Blurred vision;Scaling skin;Hyperactivity;Hyperkinetic movements;Bradycardia;Dementia;Facial edema;Hyperhidrosis;Dry skin	side effect;indication	Richter syndrome	drug	"Generated Cypher Statement is not valid
+{code: Neo.ClientError.Statement.SyntaxError} {message: Unexpected end of input: expected CYPHER, EXPLAIN, PROFILE or Query (line 0, column 0 (offset: 1))
+""""
+ ^}"	"Cypher statements in this example use side effect of drugs that are indicated for Richter syndrome.
+
+Side effects of Richter's syndrome drugs.
+
+Richter syndrome drugs.
+
+Drug name side effect
+ in Example Cypher statement in this example use in Example Cyp"			False
+2	If I take drugs for dry eye syndrome, what side effects will they have?	Abdominal distention;Anaphylactic shock;Arrhythmia;Hypertrophic cardiomyopathy;Corneal ulceration;Atopic dermatitis;Bruising susceptibility;Edema;Inflammatory abnormality of the skin;Headache;Cardiac arrest;Cardiomegaly;Congestive heart failure;Hepatomegaly;Hirsutism;Hypernatremia;Abnormal joint morphology;Arthropathy;Keratitis;Mydriasis;Nausea;Abnormal peripheral nervous system morphology;Polyneuropathy;Peripheral neuropathy;Osteoporosis;Generalized osteoporosis;Pancreatitis;Optic neuritis;Papilledema;Paraplegia;Paresthesia;Peptic ulcer;Petechiae;Pulmonary edema;Seizure;Vertigo;Loss of consciousness;Syncope;Tachycardia;Thrombophlebitis;Vasculitis;Increased body weight;Hypokalemic alkalosis;Emotional lability;Mood swings;Mood changes;Avascular necrosis;Increased intracranial pressure;Muscle weakness;Tendon rupture;Striae distensae;Irregular menstruation;Paraparesis;Polyphagia;Ocular hypertension;Subcapsular cataract;Erythema;Personality changes;Vertebral compression fractures;Myopathy;Blurred vision;Bradycardia;Visual impairment;Pain;Hyperhidrosis;Dry skin	side effect;indication	dry eye syndrome	drug	"Generated Cypher Statement is not valid
+{code: Neo.ClientError.Statement.SyntaxError} {message: Unexpected end of input: expected CYPHER, EXPLAIN, PROFILE or Query (line 0, column 0 (offset: 1))
+""""
+ ^}"	Cypher statements in this example use only relation R ELATION_PROPER USER SCRIPT FOR CYC LER STA TEMENT QU ERY T E XEL R B OO L S U P P R I S E D A S F o l c b r i d e s w r i s e n t r e e .d ys e r d ise d e s e r d d e s e r d d e s e r d d e s e d d e s e r d d e s e r d d e d d e s e r d d e s e d d d e s e d d e s e d d e s e d d e d d e d d e d d e			False
+2	In what anatomical structures is there no expression of proteins that interact with leukocyte migration?	cerebellar vermis	expression absent in anatomical structure;interacts with biological process	leukocyte migration	anatomy;gene_protein	"Generated Cypher Statement is not valid
+{code: Neo.ClientError.Statement.SyntaxError} {message: Unexpected end of input: expected CYPHER, EXPLAIN, PROFILE or Query (line 0, column 0 (offset: 1))
+""""
+ ^}"	"Cypher statements in this application use of term signer
+User
+Application Home User
+Cypher statements in this application use of term signer
+User
+Application Home User
+"			False
+2	In what anatomical structures is there no expression of proteins that interact with cell migration?	vastus lateralis;cerebellar vermis	expression absent in anatomical structure;interacts with biological process	cell migration	anatomy;gene_protein	"Generated Cypher Statement is not valid
+{code: Neo.ClientError.Statement.SyntaxError} {message: Unexpected end of input: expected CYPHER, EXPLAIN, PROFILE or Query (line 0, column 0 (offset: 1))
+""""
+ ^}"	Cypher statements in this example use only relation R ELATION_PROPER userUserConnection C yperStatement cypherStatemen tcyp eSta reas ym More about this connection structure SearchesultDataBaseOnline Example of aesult Datae result more on Example of an result more on Example of ans result more ons result more on			False
+2	What genes and biological processes does an exposure to Tobacco Smoke Pollution interact with?	regulation of blood pressure;triglyceride metabolic process;respiratory system process;gene expression;DNA methylation;spermatogenesis;cognition;regulation of DNA methylation;developmental growth;immune response;cholesterol metabolic process;behavior;lipid metabolic process;DNA methylation on cytosine within a CG sequence;inflammatory response;regulation of gene silencing by miRNA;regulation of respiratory gaseous exchange;DNA metabolic process;respiratory gaseous exchange by respiratory system;menopause;circulatory system process;mRNA methylation;feeding behavior;hypersensitivity;estrone secretion;alanine metabolic process;lactate metabolic process;IFNG;IL1B;ARNT;ATF6B;BNIP3L;DDB2;FTH1;GADD45A;RAD51;TP53;TXN;AHRR;CNTNAP2;CYP1A1;EXT1;GFI1;HLA-DPB2;MYO1G;RUNX1;TTC7B;F2RL3;SLC7A8;C11orf52;FRMD4A;IL1B;IFNG;IL4;TNF;SERPINE1	interacts with gene_protein;interacts with biological process	Tobacco Smoke Pollution	gene_protein;exposure;biological_process	"Generated Cypher Statement is not valid
+{code: Neo.ClientError.Statement.SyntaxError} {message: Unexpected end of input: expected CYPHER, EXPLAIN, PROFILE or Query (line 0, column 0 (offset: 1))
+""""
+ ^}"	"Cypher statements in response to useres cypher code to query a graph database .
+
+"			False
+2	What genes and biological processes does an exposure to Lead interact with?	regulation of blood pressure;gene expression;cognition;head development;regulation of DNA methylation;glucose metabolic process;mitochondrial DNA metabolic process;behavior;lipid metabolic process;DNA methylation on cytosine within a CG sequence;regulation of heart rate;memory;regulation of systemic arterial blood pressure;response to oxidative stress;psychomotor behavior;hemoglobin biosynthetic process;visual perception;developmental process involved in reproduction;metabolic process;regulation of humoral immune response mediated by circulating immunoglobulin;glomerular filtration;cortisol metabolic process;detection of oxidative stress;tissue homeostasis;social behavior;calcium ion homeostasis;heart contraction;humoral immune response;lymphocyte mediated immunity;transport;ethanolamine metabolic process;glutamate metabolic process;urea metabolic process;regulation of cortisol secretion;inositol metabolic process;DNA methylation involved in gamete generation;regulation of multicellular organism growth;regulation of amyloid-beta formation;regulation of genetic imprinting;positive regulation of multicellular organism growth;sensory perception of sound;homocysteine metabolic process;response to auditory stimulus;renal filtration;response to lead ion;detection of mechanical stimulus involved in sensory perception;cellular amine metabolic process;choline metabolic process;creatine metabolic process;brain development;ICAM1;ADAM9;LRPAP1;RTN4;APP;IL6;TNFRSF1B;CRP;ICAM1;H19;HYMAI;IGF2;PEG3;PLAGL1;MIR10A;MIR146A;MIR190B;MIR431;MIR651;IGF1;HEXB;B2M;MIR222;ALB;PON1	interacts with gene_protein;interacts with biological process	Lead	gene_protein;exposure;biological_process	"Generated Cypher Statement is not valid
+{code: Neo.ClientError.Statement.SyntaxError} {message: Unexpected end of input: expected CYPHER, EXPLAIN, PROFILE or Query (line 0, column 0 (offset: 1))
+""""
+ ^}"	" in this statement
+Cypher statement
+Leads to more specific statements
+"			False
+2	With which pathways do proteins interact that are associated with sleep-wake disorder?	Interleukin-1 processing;Pyroptosis;CLEC7A/inflammasome pathway;Interleukin-10 signaling;Interleukin-4 and Interleukin-13 signaling;Interleukin-1 signaling;Purinergic signaling in leishmaniasis infection;Opioid Signalling;Androgen biosynthesis;Glucocorticoid biosynthesis;G-protein activation;Peptide hormone biosynthesis;Endogenous sterols;Peptide ligand-binding receptors;G alpha (s) signalling events;G alpha (i) signalling events;Defective ACTH causes obesity and POMCD;FOXO-mediated transcription of oxidative stress, metabolic and neuronal genes;ADORA2B mediated anti-inflammatory cytokines production	gene/protein associated with disease;interacts with pathway	sleep-wake disorder	pathway;gene_protein	"Generated Cypher Statement is not valid
+{code: Neo.ClientError.Statement.SyntaxError} {message: Unexpected end of input: expected CYPHER, EXPLAIN, PROFILE or Query (line 0, column 0 (offset: 1))
+""""
+ ^}"	Cypher statements in this application use more than one relation sign '			False
+2	With which pathways do proteins interact that are associated with sickle cell anemia?	Immunoregulatory interactions between a Lymphoid and a non-Lymphoid cell;Integrin cell surface interactions;Interleukin-4 and Interleukin-13 signaling;Interferon gamma signaling	gene/protein associated with disease;interacts with pathway	sickle cell anemia	pathway;gene_protein	"Generated Cypher Statement is not valid
+{code: Neo.ClientError.Statement.SyntaxError} {message: Unexpected end of input: expected CYPHER, EXPLAIN, PROFILE or Query (line 0, column 0 (offset: 1))
+""""
+ ^}"	Cypher statements in falcon of cypher statement query a graph database create c of cypher statement query a graph database create c of cy of cy of cy of cy of cy of cy of cy of cy of cy of cy			False
+2	What are phenotypes that gene POMC is associated with that also occur in neuromyelitis optica?	Ocular pain;Nausea	gene/protein associated with phenotype;phenotype present in disease	POMC;neuromyelitis optica	phenotype;gene_protein	"Generated Cypher Statement is not valid
+{code: Neo.ClientError.Statement.SyntaxError} {message: Unexpected end of input: expected CYPHER, EXPLAIN, PROFILE or Query (line 0, column 0 (offset: 1))
+""""
+ ^}"	"
+"			False
+2	What are phenotypes that gene IFNG is associated with that also occur in neuromyelitis optica?	Nausea	gene/protein associated with phenotype;phenotype present in disease	IFNG;neuromyelitis optica	phenotype;gene_protein	"Generated Cypher Statement is not valid
+{code: Neo.ClientError.Statement.SyntaxError} {message: Unexpected end of input: expected CYPHER, EXPLAIN, PROFILE or Query (line 0, column 0 (offset: 1))
+""""
+ ^}"	"Cypher Statement
+
+"			False
+2	What drugs should I take if I have a disease because of an exposure to Lead?	Methylprednisolone;Prednisone;Dalfampridine;Prednisolone;Hydrocortisone;Cortisone acetate;Hydrocortisone acetate;Dexamethasone;Betamethasone;Natalizumab;Teriflunomide;Ozanimod;Triamcinolone	indication;disease linked to exposure	lead	drug;exposure;disease	"Generated Cypher Statement is not valid
+{code: Neo.ClientError.Statement.SyntaxError} {message: Unexpected end of input: expected CYPHER, EXPLAIN, PROFILE or Query (line 0, column 0 (offset: 1))
+""""
+ ^}"	"Cypher statements in this application use case
+LeadHomeUseCyp
+Source code for application
+Cypherexplorer"			False
+2	What drugs should I take if I have a disease because of an exposure to Tobacco Smoke Pollution?	Methylprednisolone;Prednisone;Dalfampridine;Prednisolone;Hydrocortisone;Cortisone acetate;Hydrocortisone acetate;Dexamethasone;Betamethasone;Natalizumab;Teriflunomide;Ozanimod;Triamcinolone	indication;disease linked to exposure	Tobacco Smoke Pollution	drug;exposure;disease	"Generated Cypher Statement is not valid
+{code: Neo.ClientError.Statement.SyntaxError} {message: Unexpected end of input: expected CYPHER, EXPLAIN, PROFILE or Query (line 0, column 0 (offset: 1))
+""""
+ ^}"				False
+2	What diseases are the diseases where Dalfampridine is contraindicated for related to?	brain disease	contraindication;related to disease	Dalfampridine	disease	"Generated Cypher Statement is not valid
+{code: Neo.ClientError.Statement.SyntaxError} {message: Unexpected end of input: expected CYPHER, EXPLAIN, PROFILE or Query (line 0, column 0 (offset: 1))
+""""
+ ^}"				False
+2	What diseases are the diseases where Morphine is contraindicated for related to?	multiple sclerosis;megalencephalic leukoencephalopathy with cysts;encephalopathy, acute, infection-induced;diabetic encephalopathy;hydrocephalus;brain compression;cerebral sarcoidosis;hepatic encephalopathy;visual pathway disease;central nervous system origin vertigo;cerebellar disease;olfactory nerve disease;thalamic disease;pituitary gland disease;disorder of optic chiasm;basal ganglia disease;epilepsy;mental disorder;subarachnoid hemorrhage (disease);central nervous system cyst (disease);migraine disorder;prion disease;delayed encephalopathy after acute carbon monoxide poisoning;cerebral malaria;akinetic mutism;Reye syndrome;brain edema;encephalomalacia;intracranial hypertension;intracranial hypotension;kernicterus;Wernicke encephalopathy;encephalopathy, recurrent, of childhood;progressive bulbar palsy;cerebrovascular disorder;disorder of medulla oblongata;brain inflammatory disease;narcolepsy-cataplexy syndrome;meningoencephalocele;cerebral sinovenous thrombosis;autoimmune encephalopathy with parasomnia and obstructive sleep apnea;neurometabolic disease;cerebral organic aciduria;narcolepsy without cataplexy;cerebral lipidosis with dementia;brain neoplasm;colpocephaly;corpus callosum agenesis of blepharophimosis robin type;corpus callosum dysgenesis X-linked recessive;corpus callosum dysgenesis cleft spasm;corpus callosum dysgenesis hypopituitarism;cerebral degeneration;brain injury;encephalopathy;cluster headache syndrome;cerebral cortex disease;midbrain disease;central nervous system disease	contraindication;related to disease	Morphine	disease	"Generated Cypher Statement is not valid
+{code: Neo.ClientError.Statement.SyntaxError} {message: Unexpected end of input: expected CYPHER, EXPLAIN, PROFILE or Query (line 0, column 0 (offset: 1))
+""""
+ ^}"	Cypher statements in this example use only relation R ELATION_PREFIX = relation R elation_prefix_to_relation source code in this example use only relation R			False
+2	Which cellular components do the proteins an exposure to Lead affects interact with?	extracellular space;extracellular exosome;collagen-containing extracellular matrix;cell surface;plasma membrane;membrane;integral component of plasma membrane;external side of plasma membrane;membrane raft;focal adhesion;immunological synapse	interacts with gene_protein;interacts with cellular component	Lead	cellular component;gene_protein;exposure	"Generated Cypher Statement is not valid
+{code: Neo.ClientError.Statement.SyntaxError} {message: Unexpected end of input: expected CYPHER, EXPLAIN, PROFILE or Query (line 0, column 0 (offset: 1))
+""""
+ ^}"	"Cypher statements in this application use only
+Lead (T of Cypher statement paragraph source code in this application use only"			False
+2	Which cellular components do the proteins an exposure to Tobacco Smoke Pollution affects interact with?	extracellular space;extracellular region;cytosol;lysosome	interacts with gene_protein;interacts with cellular component	Tobacco Smoke Pollution	cellular component;gene_protein;exposure	"Generated Cypher Statement is not valid
+{code: Neo.ClientError.Statement.SyntaxError} {message: Unexpected end of input: expected CYPHER, EXPLAIN, PROFILE or Query (line 0, column 0 (offset: 1))
+""""
+ ^}"	"Cypher statements in this example use of ""Cypher Statement"" in response to ""How to use Falcon"" in of using ""Cypher Statement"" in response to ""How to use Falcon"" in"			False
+2	What genes are associated with diseases that are linked to an exposure to Lead?	APOE;BCHE;CASP1;CBLB;CD6;CD40;CD58;CNR1;GC;HLA-DPB1;HLA-DQB1;HLA-DRA;HLA-DRB1;ICAM1;IRF8;IFNB1;IFNG;RBPJ;IL1B;IL1RN;IL2RA;IL7;IL7R;IL10;IL12A;IL17A;KCNJ10;MCAM;CLDN11;P2RX7;PDCD1;POMC;NECTIN2;SELE;SLC11A1;STAT4;TNFAIP3;TNFRSF1A;TYK2;VCAM1;VDR;TNFSF14;KIF1B;CLEC16A;NLRP3	gene/protein associated with disease;disease linked to exposure	Lead	gene_protein;disease,exposure	"Generated Cypher Statement is not valid
+{code: Neo.ClientError.Statement.SyntaxError} {message: Unexpected end of input: expected CYPHER, EXPLAIN, PROFILE or Query (line 0, column 0 (offset: 1))
+""""
+ ^}"	"Cypher statements in Falcon
+"			False
+2	What genes are associated with diseases that are linked to an exposure to Mercury?	APOE;BCHE;CASP1;CBLB;CD6;CD40;CD58;CNR1;GC;HLA-DPB1;HLA-DQB1;HLA-DRA;HLA-DRB1;ICAM1;IRF8;IFNB1;IFNG;RBPJ;IL1B;IL1RN;IL2RA;IL7;IL7R;IL10;IL12A;IL17A;KCNJ10;MCAM;CLDN11;P2RX7;PDCD1;POMC;NECTIN2;SELE;SLC11A1;STAT4;TNFAIP3;TNFRSF1A;TYK2;VCAM1;VDR;TNFSF14;KIF1B;CLEC16A;NLRP3	gene/protein associated with disease;disease linked to exposure	Mercury	gene_protein;disease;exposure	"Generated Cypher Statement is not valid
+{code: Neo.ClientError.Statement.SyntaxError} {message: Unexpected end of input: expected CYPHER, EXPLAIN, PROFILE or Query (line 0, column 0 (offset: 1))
+""""
+ ^}"	"Cypher statements in Falcon
+"			False
+3	What side effects of the drug Methylprednisolone are similar to the multiple sclerosis phenotype?	Emotional lability;Paresthesia;Muscle Weakness;Paraplegia;Optic neuritis;Nausea	side effect;phenotype present in disease;related to disease	Methylprednisolone;multiple sclerosis	drug;phenotype	"Generated Cypher Statement is not valid
+{code: Neo.ClientError.Statement.SyntaxError} {message: Unexpected end of input: expected CYPHER, EXPLAIN, PROFILE or Query (line 0, column 0 (offset: 1))
+""""
+ ^}"	Cypher statements in this application use protocol=absenceof explanationand apology in responses . Do not include any text except the generated Cypher statement .			False
+3	What side effects of the drug Prednisone are similar to the multiple sclerosis phenotype?	Paresthesia;Optic neuritis;Muscle weakness;Emotional lability;Nausea;Paraplegia	side effect;phenotype present in disease;related to disease	Methylprednisolone;neuromyelitis optica	drug;phenotype	"Generated Cypher Statement is not valid
+{code: Neo.ClientError.Statement.SyntaxError} {message: Unexpected end of input: expected CYPHER, EXPLAIN, PROFILE or Query (line 0, column 0 (offset: 1))
+""""
+ ^}"	"
+Cypher statements in this example use case
+Create a new relationship type ""SideEffectsOfDrug"" in the database.
+Use the following relation types in your response Create a new relationship type  in the database.
+Use the following relation in the database.
+"			False
+3	Which drug is contraindicated in a disease that was linked to an exposure to something that interacts with the protein IFNG?	Ascorbic acid;Zinc gluconate;Methylprednisolone;Prednisone;Prednisolone;Hydrocortisone;Cortisone acetate;Hydrocortisone acetate;Dexamethasone;Betamethasone;Triamcinolone	contraindication;disease linked to exposure;interacts with gene_protein	IFNG	drug;disease;exposure;gene_protein	"Generated Cypher Statement is not valid
+{code: Neo.ClientError.Statement.SyntaxError} {message: Unexpected end of input: expected CYPHER, EXPLAIN, PROFILE or Query (line 0, column 0 (offset: 1))
+""""
+ ^}"	"Cypher Statement
+
+Cypher Statement
+
+Explanation of Cypher Statement
+
+Explanation of Cypher Statement
+
+Do not include any text except the generated Cypher statement.
+Do not"			False
+3	Which drug is contraindicated in a disease that was linked to an exposure to something that interacts with the protein IL1B?	Ascorbic acid;Zinc gluconate;Methylprednisolone;Prednisone;Prednisolone;Hydrocortisone;Cortisone acetate;Hydrocortisone acetate;Dexamethasone;Betamethasone;Triamcinolone	contraindication;disease linked to exposure;interacts with gene_protein	IL1B	drug;disease;exposure;gene_protein	"Generated Cypher Statement is not valid
+{code: Neo.ClientError.Statement.SyntaxError} {message: Unexpected end of input: expected CYPHER, EXPLAIN, PROFILE or Query (line 0, column 0 (offset: 1))
+""""
+ ^}"	"Cypher statements
+Create a Cypher statement in a way that would not ask anything else than for you to construct a Cyp statement.
+Do not include any text except the generated Cyp statement."			False
+3	What pathways do the exposures that can lead to multiple sclerosis interact with?	Immunoregulatory interactions between a Lymphoid and a non-Lymphoid cell;Integrin cell surface interactions;Interleukin-10 signaling;Interleukin-4 and Interleukin-13 signaling;Interferon gamma signaling;Regulation of IFNG signaling;RUNX1 and FOXP3 control the development of regulatory T lymphocytes (Tregs);Gene and protein expression by JAK-STAT signaling after Interleukin-12 stimulation;Interleukin-1 processing;Pyroptosis;CLEC7A/inflammasome pathway;Interleukin-1 signaling;Purinergic signaling in leishmaniasis infection	disease linked to exposure;interacts with gene_protein;interacts with gene_protein	multiple sclerosis	pathway;exposure	"Generated Cypher Statement is not valid
+{code: Neo.ClientError.Statement.SyntaxError} {message: Unexpected end of input: expected CYPHER, EXPLAIN, PROFILE or Query (line 0, column 0 (offset: 1))
+""""
+ ^}"	Cypher statements in falcon of cypher statement query cy of cy of cy of cy of cycy of cycy			False
+3	What pathways do the exposures that can lead to atopic eczema interact with?	Immunoregulatory interactions between a Lymphoid and a non-Lymphoid cell;Integrin cell surface interactions;Interleukin-10 signaling;Interleukin-4 and Interleukin-13 signaling;Interferon gamma signaling	disease linked to exposure;interacts with gene_protein;interacts with gene_protein	atopic eczema	pathway;exposure	"Generated Cypher Statement is not valid
+{code: Neo.ClientError.Statement.SyntaxError} {message: Unexpected end of input: expected CYPHER, EXPLAIN, PROFILE or Query (line 0, column 0 (offset: 1))
+""""
+ ^}"	Cypher statements in falcon of ciprogram file cypher statements in falconcyber statements in falconprogram file cypher statements in fal of ciprogram file cypermessages use user-defined message cypermessages use cwembr of ciprogram file cyermessages create cwembr			False
+3	Which exposure can affect drugs that are approved for off-label-use for dermatitis?	Chlorpyrifos;glyphosate;Insecticides;Organophosphates;Pesticides;Lead;Tobacco Smoke Pollution	interacts with gene_protein;carrier;enzyme;target;transporter;off_label_use	dermatitis	exposure;drug	"Generated Cypher Statement is not valid
+{code: Neo.ClientError.Statement.SyntaxError} {message: Unexpected end of input: expected CYPHER, EXPLAIN, PROFILE or Query (line 0, column 0 (offset: 1))
+""""
+ ^}"	"Cypher statements in this application use of term signer
+"			False
+3	Which exposure can affect drugs that are approved for off-label-use for heart disease?	Chlorpyrifos;glyphosate;Insecticides;Organophosphates;Pesticides;Lead;Tobacco Smoke Pollution	interacts with gene_protein;carrier;enzyme;target;transporter;off_label_use	heart disease	exposure;drug	"Generated Cypher Statement is not valid
+{code: Neo.ClientError.Statement.SyntaxError} {message: Unexpected end of input: expected CYPHER, EXPLAIN, PROFILE or Query (line 0, column 0 (offset: 1))
+""""
+ ^}"	"Cypher statements
+"			False
+3	Which drugs have synergistic interactions with drugs that are affected by proteins that CASP1 has protein-protein interactions with?	Methylprednisolone;Prednisone;Prednisolone;Hydrocortisone;Cortisone acetate;Hydrocortisone acetate;Dexamethasone;Zinc gluconate;Betamethasone;Natalizumab;Teriflunomide;Ozanimod;Triamcinolone	protein-protein interaction;carrier;enzyme;target;transporter;synergistic interaction	CASP1	drug;gene_protein	"Generated Cypher Statement is not valid
+{code: Neo.ClientError.Statement.SyntaxError} {message: Unexpected end of input: expected CYPHER, EXPLAIN, PROFILE or Query (line 0, column 0 (offset: 1))
+""""
+ ^}"	"
+"			False
+3	Which drugs have synergistic interactions with drugs that are affected by proteins that IL1B has protein-protein interactions with?	Methylprednisolone;Prednisone;Dalfampridine;Prednisolone;Hydrocortisone;Cortisone acetate;Hydrocortisone acetate;Dexamethasone;Zinc gluconate;Betamethasone;Triamcinolone	protein-protein interaction;carrier;enzyme;target;transporter;synergistic interaction	IL1B	drug;gene_protein	"Generated Cypher Statement is not valid
+{code: Neo.ClientError.Statement.SyntaxError} {message: Unexpected end of input: expected CYPHER, EXPLAIN, PROFILE or Query (line 0, column 0 (offset: 1))
+""""
+ ^}"	"Cypher Statement
+
+Cypher Statement
+
+Cypher Statement
+
+Cypher Statement
+
+Cypher Statement
+
+Cypher Statement
+
+Cypher Statement
+
+Cyp in use to construct a falcon cypher statement."			False
+3	Which biological processes are affected by the gene APOE which are also affected by an exposure to something that is linked to multiple sclerosis?	cholesterol homeostasis;triglyceride metabolic process;cholesterol metabolic process;gene expression	interacts with biological process;interacts with biological process;disease linked to exposure	APOE;multiple sclerosis	biological process;gene_protein;exposure	"Generated Cypher Statement is not valid
+{code: Neo.ClientError.Statement.SyntaxError} {message: Unexpected end of input: expected CYPHER, EXPLAIN, PROFILE or Query (line 0, column 0 (offset: 1))
+""""
+ ^}"	Cypher statements in Python for			False
+3	Which biological processes are affected by the gene IL1B which are also affected by an exposure to something that is linked to multiple sclerosis?	inflammatory response;immune response	interacts with biological process;interacts with biological process;disease linked to exposure	IL1B;multiple sclerosis	biological process;gene_protein;exposure	"Generated Cypher Statement is not valid
+{code: Neo.ClientError.Statement.SyntaxError} {message: Unexpected end of input: expected CYPHER, EXPLAIN, PROFILE or Query (line 0, column 0 (offset: 1))
+""""
+ ^}"	Cypher statements in query of user data cypher statements in query .cypher statements in of user data cy of user data cy of user data cy of of of			False
+3	What drugs should I not take for a disease that I got because exposure to Tobacco Smoke Pollution interacts with a protein relevant to that disease?	Ascorbic acid;Zinc gluconate;Methylprednisolone;Prednisone;Dalfampridine;Prednisolone;Hydrocortisone;Cortisone acetate;Hydrocortisone acetate;Dexamethasone;Betamethasone;Ozanimod;Triamcinolone;Tolvaptan;Nelarabine	contraindication;gene/protein associated with disease;interacts with gene_protein	Tobacco Smoke Pollution	drug;disease;exposure	"Generated Cypher Statement is not valid
+{code: Neo.ClientError.Statement.SyntaxError} {message: Unexpected end of input: expected CYPHER, EXPLAIN, PROFILE or Query (line 0, column 0 (offset: 1))
+""""
+ ^}"	Create an example of a relation in graph data structure create cypher statement query a graph database create Cyp in graph data structure create cypher statement query a graph database create cypher statement query a graph in graph data structure create cyplexion sign more general			False
+3	What drugs should I not take for a disease that I got because exposure to Lead interacts with a protein relevant to that disease?	Ascorbic acid;Zinc gluconate;Methylprednisolone;Prednisone;Prednisolone;Hydrocortisone;Cortisone acetate;Hydrocortisone acetate;Dexamethasone;Betamethasone;Ozanimod;Triamcinolone;Tolvaptan;Nelarabine	contraindication;gene/protein associated with disease;interacts with gene_protein	Lead	drug;disease;exposure	"Generated Cypher Statement is not valid
+{code: Neo.ClientError.Statement.SyntaxError} {message: Unexpected end of input: expected CYPHER, EXPLAIN, PROFILE or Query (line 0, column 0 (offset: 1))
+""""
+ ^}"	"Cypher statements
+Lead to confusion in this application procedure cypher statements lead to confusion"			False
+3	What side effects does Prednisone have that also occur when a protein is expressed that is influenced by exposure to Tobacco Smoke Pollution?	Memory impairment;Fever;Leukocytosis;Lethargy;Cardiomegaly;Nausea;Seizure;Vomiting	interacts with gene_protein;gene/protein associated with phenotype;side effect	Prednisone;Tobacco Smoke Pollution	gene_protein;exposure	"Generated Cypher Statement is not valid
+{code: Neo.ClientError.Statement.SyntaxError} {message: Unexpected end of input: expected CYPHER, EXPLAIN, PROFILE or Query (line 0, column 0 (offset: 1))
+""""
+ ^}"	"Cypher Statement
+
+Side Effects of Prednise
+e of Sidee ofe ofe ofe ofe of"			False
+3	What side effects does Dexamethasone have that also occur when a protein is expressed that is influenced by exposure to Tobacco Smoke Pollution?	Fever;Leukocytosis;Lethargy;Cardiomegaly;Nausea;Seizure;Vomiting	interacts with gene_protein;gene/protein associated with phenotype;side effect	Dexamethasone;Tobacco Smoke Pollution	gene_protein;exposure	"Generated Cypher Statement is not valid
+{code: Neo.ClientError.Statement.SyntaxError} {message: Unexpected end of input: expected CYPHER, EXPLAIN, PROFILE or Query (line 0, column 0 (offset: 1))
+""""
+ ^}"	Cypher statements in queries to database using cypher statements in queries to construct cypher statements in queries to cy cy cy			False
+3	What drugs can I take that are indicated for a disease whose phenotype is associated with the gene POMC?	Eculizumab	gene/protein associated with phenotype;phenotype present in disease;indication	POMC	drug;disease;phenotype;gene_protein	"Generated Cypher Statement is not valid
+{code: Neo.ClientError.Statement.SyntaxError} {message: Unexpected end of input: expected CYPHER, EXPLAIN, PROFILE or Query (line 0, column 0 (offset: 1))
+""""
+ ^}"	 in Yperuser			False
+3	What drugs can I take that are indicated for a disease whose phenotype is associated with the gene IFNG?	Eculizumab	gene/protein associated with phenotype;phenotype present in disease;indication	IFNG	drug;disease;phenotype;gene_protein	"Generated Cypher Statement is not valid
+{code: Neo.ClientError.Statement.SyntaxError} {message: Unexpected end of input: expected CYPHER, EXPLAIN, PROFILE or Query (line 0, column 0 (offset: 1))
+""""
+ ^}"	Cypher statements in falcon cypher_statement_id_for_cytat = falcon id_of_cyt_id_for_cyt cytat id_of_cyt_id_for_cyt_id_cyt_id_for_cyt_id_cyt			False
+3	What drugs can I take that are approved for off-label-use for a disease that I got because exposure to Tobacco Smoke Pollution interacts with a protein relevant to that disease?	Methylprednisolone;Prednisone;Prednisolone;Hydrocortisone;Cortisone acetate;Dexamethasone;Betamethasone;Triamcinolone	off_label_use;gene/protein associated with disease;interacts with gene_protein	Tobacco Smoke Pollution	drug;disease;exposure	"Generated Cypher Statement is not valid
+{code: Neo.ClientError.Statement.SyntaxError} {message: Unexpected end of input: expected CYPHER, EXPLAIN, PROFILE or Query (line 0, column 0 (offset: 1))
+""""
+ ^}"	"Cypher statements in this example
+ in Example
+Cypher Statement
+ in Example
+Cyp in Example
+Cyp in Example
+ in Example
+Cyp in Example
+Cyp in Example
+ in Example
+ in Example
+Cyp in Example
+ in Example
+ in Example
+ in Example
+ in Example
+ in Example
+ in Example
+ in Example
+Example in Example
+ in Example
+ in Example
+ in Example
+ in Example
+ in Example in Example
+ in Example
+ in in Example
+ in in Example
+ in Example
+ in Example
+ in in Example
+ in in Example in Example
+ in in Example 5"			False
+3	What drugs can I take that are approved for off-label-use for a disease that I got because exposure to Particulate Matter interacts with a protein relevant to that disease?	Methylprednisolone;Prednisone;Prednisolone;Hydrocortisone;Cortisone acetate;Dexamethasone;Betamethasone;Triamcinolone	off_label_use;gene/protein associated with disease;interacts with gene_protein	Particulate Matter	drug;disease;exposure	"Generated Cypher Statement is not valid
+{code: Neo.ClientError.Statement.SyntaxError} {message: Unexpected end of input: expected CYPHER, EXPLAIN, PROFILE or Query (line 0, column 0 (offset: 1))
+""""
+ ^}"	"Cypher statements in response to of this drug use cypher statement.
+Drug name cypher
+ of this drug use cy of this drug of this drug of this drug of this drug of this drug of this drug in falcon in falcon in fal of this of this of this of this of this of this of this of this of this of this of this of this of this of this in of this of this of this."			False

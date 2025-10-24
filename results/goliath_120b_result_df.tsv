@@ -1,0 +1,777 @@
+hop_nr	question	answer	extractable_relations	named_items	named_item_types	result	aimessage	parsed_cypher	checked_cypher	correct
+1	What are the names of the drugs that are contraindicated when a patient has multiple sclerosis?	Ascorbic acid;Zinc gluconate	contraindication	multiple sclerosis	drug	['Zinc gluconate', 'Ascorbic acid']	" MATCH (drug:drug)-[r:contraindication]->(ms:disease)
+WHERE ms.name = ""multiple sclerosis""
+RETURN drug.name AS Drug_Name;"	" MATCH (drug:drug)-[r:contraindication]->(ms:disease)
+WHERE ms.name = ""multiple sclerosis""
+RETURN drug.name AS Drug_Name;"	" MATCH (drug:drug)-[r:contraindication]->(ms:disease)
+WHERE ms.name = ""multiple sclerosis""
+RETURN drug.name AS Drug_Name;"	True
+1	Which drugs are contraindicated when I have dermatitis?	Hydrocortisone;Cortisone acetate;Triamcinolone	contradindication	dermatitis	drug	['Cortisone acetate', 'Triamcinolone', 'Hydrocortisone']	" MATCH (drug:drug)-[r:contraindication]->(disease:disease)
+WHERE disease.name = 'dermatitis'
+RETURN drug"	" MATCH (drug:drug)-[r:contraindication]->(disease:disease)
+WHERE disease.name = 'dermatitis'
+RETURN drug"	" MATCH (drug:drug)-[r:contraindication]->(disease:disease)
+WHERE disease.name = 'dermatitis'
+RETURN drug.name"	True
+1	Which drugs cause Alkalosis as a side effect?	Methylprednisolone;Prednisone	side effect	Alkalosis	drug	['Methylprednisolone', 'Prednisone']	" MATCH (drug:drug)-[drug_effect:drug_effect]->(side_effect:effect_phenotype)
+WHERE side_effect.name = 'Alkalosis'
+RETURN drug"	" MATCH (drug:drug)-[drug_effect:drug_effect]->(side_effect:effect_phenotype)
+WHERE side_effect.name = 'Alkalosis'
+RETURN drug"	" MATCH (drug:drug)-[drug_effect:drug_effect]->(side_effect:effect_phenotype)
+WHERE side_effect.name = 'Alkalosis'
+RETURN drug.name"	True
+1	Which drugs have Anxiety as side effect?	Methylprednisolone;Prednisone;Hydrocortisone;Dexamethasone;Betamethasone	side effect	Anxiety	drug	['Betamethasone', 'Dexamethasone', 'Hydrocortisone', 'Methylprednisolone', 'Prednisone']	" MATCH (drug:drug)-[drug_effect:drug_effect]->(side_effect:effect_phenotype)
+WHERE side_effect.name = 'Anxiety'
+RETURN drug"	" MATCH (drug:drug)-[drug_effect:drug_effect]->(side_effect:effect_phenotype)
+WHERE side_effect.name = 'Anxiety'
+RETURN drug"	" MATCH (drug:drug)-[drug_effect:drug_effect]->(side_effect:effect_phenotype)
+WHERE side_effect.name = 'Anxiety'
+RETURN drug.name"	True
+1	Which genes are expressed in the eye?	CBLB;RBPJ;KCNJ10;SLC11A1;CLEC16A	expression present in anatomical structure	eye	gene_protein	['SLC11A1', 'RBPJ', 'CBLB', 'CLEC16A', 'KCNJ10']	" MATCH (gene:gene_protein)-[r1:anatomy_protein_present]->(anat:anatomy)
+WHERE anat.name = 'eye'
+RETURN gene"	" MATCH (gene:gene_protein)-[r1:anatomy_protein_present]->(anat:anatomy)
+WHERE anat.name = 'eye'
+RETURN gene"	" MATCH (gene:gene_protein)-[r1:anatomy_protein_present]->(anat:anatomy)
+WHERE anat.name = 'eye'
+RETURN gene.name"	True
+1	What genes are expressed in the nasopharynx?	RBPJ	expression present in anatomical structure	nasopharynx	gene_protein	['RBPJ']	" MATCH (gene:gene_protein)-[r1:anatomy_protein_present]->(anat:anatomy)
+WHERE anat.name = 'nasopharynx'
+RETURN gene"	" MATCH (gene:gene_protein)-[r1:anatomy_protein_present]->(anat:anatomy)
+WHERE anat.name = 'nasopharynx'
+RETURN gene"	" MATCH (gene:gene_protein)-[r1:anatomy_protein_present]->(anat:anatomy)
+WHERE anat.name = 'nasopharynx'
+RETURN gene.name"	True
+1	What proteins interact with GRB2?	CBLB;GC;IL7R;P2RX7;TNFRSF1A;VCAM1	protein-protein interaction	GRB2	gene_protein	['TNFRSF1A', 'CBLB', 'GC', 'IL7R', 'P2RX7', 'VCAM1']	" MATCH (p:gene_protein)-[r:protein_protein]->(i:gene_protein)
+WHERE p.name = 'GRB2'
+RETURN i"	" MATCH (p:gene_protein)-[r:protein_protein]->(i:gene_protein)
+WHERE p.name = 'GRB2'
+RETURN i"	" MATCH (p:gene_protein)-[r:protein_protein]->(i:gene_protein)
+WHERE p.name = 'GRB2'
+RETURN i.name"	True
+1	What proteins interact with the protein KPNA2?	CBLB;IL7R;IL10;VCAM1	protein-protein interaction	KPNA2	gene_protein	['IL10', 'CBLB', 'VCAM1', 'IL7R']	" MATCH (p:gene_protein)-[r:protein_protein]->(k:gene_protein)
+WHERE p.name = 'KPNA2'
+RETURN k"	" MATCH (p:gene_protein)-[r:protein_protein]->(k:gene_protein)
+WHERE p.name = 'KPNA2'
+RETURN k"	" MATCH (p:gene_protein)-[r:protein_protein]->(k:gene_protein)
+WHERE p.name = 'KPNA2'
+RETURN k.name"	True
+1	What are off-label uses of Zinc gluconate?	methemoglobinemia;sulfhemoglobinemia;attention deficit-hyperactivity disorder;attention deficit hyperactivity disorder, inattentive type;gastroenteritis;acrodermatitis enteropathica	off_label_use	zinc gluconate		"{code: Neo.ClientError.Statement.TypeError} {message: Type mismatch: expected a map but was String(""off_label_use"")}"	" MATCH (drug:drug {name: ""Zinc gluconate""})-[r:off_label_use]->(disease:disease)
+RETURN r.display_relation, disease"	" MATCH (drug:drug {name: ""Zinc gluconate""})-[r:off_label_use]->(disease:disease)
+RETURN r.display_relation, disease"	" MATCH (drug:drug {name: ""Zinc gluconate""})-[r:off_label_use]->(disease:disease)
+RETURN r.display_relation.name, disease.name"	False
+1	What are off-label uses for Ascorbic acid?	Coronavinae infectious disease	off_label_use	Ascorbic acid		"{code: Neo.ClientError.Statement.TypeError} {message: Type mismatch: expected a map but was String(""off_label_use"")}"	" MATCH (drug:drug {name: ""Ascorbic acid""})-[r:off_label_use]->(disease)
+RETURN r.display_relation, disease.name"	" MATCH (drug:drug {name: ""Ascorbic acid""})-[r:off_label_use]->(disease)
+RETURN r.display_relation, disease.name"	" MATCH (drug:drug {name: ""Ascorbic acid""})-[r:off_label_use]->(disease)
+RETURN r.display_relation.name, disease.name"	False
+2	In which cellular components is a protein expressed that is associated with the Spasticity phenotype?	plasma membrane;cytoplasm;integral component of plasma membrane;membrane raft;actin cytoskeleton;glutamatergic synapse;mitochondrial outer membrane;integral component of presynaptic membrane;GABA-ergic synapse;growth cone;integral component of mitochondrial membrane	gene/protein associated with phenotype;interacts with cellular component	Spasticity	cellular component;gene_protein;effect_phenotype	['actin cytoskeleton', 'growth cone', 'GABA-ergic synapse', 'integral component of mitochondrial membrane', 'plasma membrane', 'integral component of plasma membrane', 'cytoplasm', 'integral component of presynaptic membrane', 'mitochondrial outer membrane', 'membrane raft', 'glutamatergic synapse']	" MATCH (p:gene_protein)-[r1:protein_phenotype]->(e:effect_phenotype)
+WHERE e.name = 'Spasticity'
+MATCH (p)-[r2:protein_cellcomp]->(cc:cellular_component)
+RETURN cc"	" MATCH (p:gene_protein)-[r1:protein_phenotype]->(e:effect_phenotype)
+WHERE e.name = 'Spasticity'
+MATCH (p)-[r2:protein_cellcomp]->(cc:cellular_component)
+RETURN cc"	" MATCH (p:gene_protein)-[r1:protein_phenotype]->(e:effect_phenotype)
+WHERE e.name = 'Spasticity'
+MATCH (p)-[r2:protein_cellcomp]->(cc:cellular_component)
+RETURN cc.name"	True
+2	In which cellular components is a protein expressed that is associated with Nausea?	cytoplasm;extracellular space;extracellular region;secretory granule;secretory granule lumen	gene/protein associated with phenotype;interacts with cellular component	Nausea	cellular component;gene_protein;effect_phenotype	[]	" MATCH (p:gene_protein)-[r1:anatomy_protein_present]->(a:anatomy)
+WHERE p.name = 'Nausea'
+RETURN DISTINCT a.name AS CellularComponent;"	" MATCH (p:gene_protein)-[r1:anatomy_protein_present]->(a:anatomy)
+WHERE p.name = 'Nausea'
+RETURN DISTINCT a.name AS CellularComponent;"	" MATCH (p:gene_protein)-[r1:anatomy_protein_present]->(a:anatomy)
+WHERE p.name = 'Nausea'
+RETURN DISTINCT a.name AS CellularComponent;"	False
+2	What side effects does a drug have that is indicated for Richter syndrome?	Abdominal distention;Abdominal pain;Adrenal insufficiency;Alkalosis;Alopecia;Alopecia of scalp;Anaphylactic shock;Poor appetite;Anxiety;Arrhythmia;Arthralgia;Hypertrophic cardiomyopathy;Corneal ulceration;Delusions;Inflammatory abnormality of the skin;Atopic dermatitis;Vertigo;Bruising susceptibility;Edema;Abnormality of the endocrine system;Seizure;Abnormality of the eye;Fatigue;Fever;Erythema;Recurrent fractures;Gastrointestinal hemorrhage;Glycosuria;Hallucinations;Headache;Cardiac arrest;Cardiomegaly;Congestive heart failure;Hepatomegaly;Hirsutism;Hypercholesterolemia;Hyperglycemia;Hypernatremia;Hyperthyroidism;Hypothyroidism;Abnormal joint morphology;Arthropathy;Lethargy;Leukocytosis;Nausea;Abnormal peripheral nervous system morphology;Polyneuropathy;Peripheral neuropathy;Avascular necrosis;Osteoporosis;Generalized osteoporosis;Pancreatitis;Optic neuritis;Papilledema;Paraplegia;Paresthesia;Peptic ulcer;Petechiae;Pruritus;Pulmonary edema;Facial erythema;Loss of consciousness;Syncope;Tachycardia;Telangiectasia;Thrombophlebitis;Vasculitis;Vomiting;Increased body weight;Agitation;Emotional lability;Mood swings;Mood changes;Dermal atrophy;EEG abnormality;Impaired glucose tolerance;Growth delay;Increased intracranial pressure;Muscle weakness;Tendon rupture;Striae distensae;Irregular menstruation;Malnutrition;Abnormality of the skin;Paraparesis;Myalgia;Polyphagia;Memory impairment;Ocular hypertension;Subcapsular cataract;Personality changes;Vertebral compression fractures;Myopathy;Lipoatrophy;Mania;Blurred vision;Scaling skin;Hyperactivity;Hyperkinetic movements;Bradycardia;Dementia;Facial edema;Hyperhidrosis;Dry skin	side effect;indication	Richter syndrome	drug	'NoneType' object has no attribute 'group'	" MATCH (drug:drug)-[indication:indication {display_relation: ""Indicated for""}]->(disease:disease {name: ""Richter syndrome""})-[drug_effect:drug_effect]->(side_effect:effect_phenotype)
+RETURN side_effect.name AS SideEffect"	" MATCH (drug:drug)-[indication:indication {display_relation: ""Indicated for""}]->(disease:disease {name: ""Richter syndrome""})-[drug_effect:drug_effect]->(side_effect:effect_phenotype)
+RETURN side_effect.name AS SideEffect"		False
+2	If I take drugs for dry eye syndrome, what side effects will they have?	Abdominal distention;Anaphylactic shock;Arrhythmia;Hypertrophic cardiomyopathy;Corneal ulceration;Atopic dermatitis;Bruising susceptibility;Edema;Inflammatory abnormality of the skin;Headache;Cardiac arrest;Cardiomegaly;Congestive heart failure;Hepatomegaly;Hirsutism;Hypernatremia;Abnormal joint morphology;Arthropathy;Keratitis;Mydriasis;Nausea;Abnormal peripheral nervous system morphology;Polyneuropathy;Peripheral neuropathy;Osteoporosis;Generalized osteoporosis;Pancreatitis;Optic neuritis;Papilledema;Paraplegia;Paresthesia;Peptic ulcer;Petechiae;Pulmonary edema;Seizure;Vertigo;Loss of consciousness;Syncope;Tachycardia;Thrombophlebitis;Vasculitis;Increased body weight;Hypokalemic alkalosis;Emotional lability;Mood swings;Mood changes;Avascular necrosis;Increased intracranial pressure;Muscle weakness;Tendon rupture;Striae distensae;Irregular menstruation;Paraparesis;Polyphagia;Ocular hypertension;Subcapsular cataract;Erythema;Personality changes;Vertebral compression fractures;Myopathy;Blurred vision;Bradycardia;Visual impairment;Pain;Hyperhidrosis;Dry skin	side effect;indication	dry eye syndrome	drug	[]	" MATCH (drug:drug)-[indication:indication]->(disease:disease)
+WHERE disease.name = ""dry_eye_syndrome""
+WITH drug
+MATCH (drug)-[drug_effect:drug_effect]->(side_effect:effect_phenotype)
+RETURN side_effect.name AS SideEffect"	" MATCH (drug:drug)-[indication:indication]->(disease:disease)
+WHERE disease.name = ""dry_eye_syndrome""
+WITH drug
+MATCH (drug)-[drug_effect:drug_effect]->(side_effect:effect_phenotype)
+RETURN side_effect.name AS SideEffect"	" MATCH (drug:drug)-[indication:indication]->(disease:disease)
+WHERE disease.name = ""dry_eye_syndrome""
+WITH drug
+MATCH (drug)-[drug_effect:drug_effect]->(side_effect:effect_phenotype)
+RETURN side_effect.name AS SideEffect"	False
+2	In what anatomical structures is there no expression of proteins that interact with leukocyte migration?	cerebellar vermis	expression absent in anatomical structure;interacts with biological process	leukocyte migration	anatomy;gene_protein	'NoneType' object has no attribute 'group'	" MATCH (p:gene_protein)-[ap:anatomy_protein_absent]-(a:anatomy)
+WHERE p.name IN (
+  MATCH (p2:gene_protein)-[pp:protein_protein]->(p3:gene_protein)
+  WHERE p3.name = 'leukocyte migration'
+  WITH DISTINCT p2.name AS protein_names
+  UNWIND split(protein_names, ',') AS protein_name
+  MATCH (p4:gene_protein {name: protein_name})
+  RETURN p4.name
+)
+RETURN a.name"	" MATCH (p:gene_protein)-[ap:anatomy_protein_absent]-(a:anatomy)
+WHERE p.name IN (
+  MATCH (p2:gene_protein)-[pp:protein_protein]->(p3:gene_protein)
+  WHERE p3.name = 'leukocyte migration'
+  WITH DISTINCT p2.name AS protein_names
+  UNWIND split(protein_names, ',') AS protein_name
+  MATCH (p4:gene_protein {name: protein_name})
+  RETURN p4.name"		False
+2	In what anatomical structures is there no expression of proteins that interact with cell migration?	vastus lateralis;cerebellar vermis	expression absent in anatomical structure;interacts with biological process	cell migration	anatomy;gene_protein	[]	" MATCH (p:gene_protein)-[ap:anatomy_protein_absent]-(a:anatomy)
+WHERE ap.display_relation = 'Anatomy_Protein_Absent'
+WITH p, a
+MATCH (p)-[pp:protein_protein]->(i:gene_protein)
+WITH p, a, i
+MATCH (i)-[ip:protein_disease]->(d:disease)
+WHERE ip.display_relation = 'Protein_Disease'
+WITH p, a, i, d
+MATCH (d)-[de:disease_phenotype_positive]->(e:effect_phenotype)
+WHERE de.display_relation = 'Disease_Phenotype_Positive'
+WITH p, a, i, d, e
+MATCH (i)-[ipm:protein_molfunc]->(m:molecular_function)
+WHERE ipm.display_relation = 'Protein_MOLFUNC'
+WITH p, a, i, d, e, m
+MATCH (m)-[mr:molfunc_bioprocess]->(b:biological_process)
+WHERE mr.display_relation = 'MOLFUNC_BIOPROCESS'
+RETURN DISTINCT a.name AS Anatomy"	" MATCH (p:gene_protein)-[ap:anatomy_protein_absent]-(a:anatomy)
+WHERE ap.display_relation = 'Anatomy_Protein_Absent'
+WITH p, a
+MATCH (p)-[pp:protein_protein]->(i:gene_protein)
+WITH p, a, i
+MATCH (i)-[ip:protein_disease]->(d:disease)
+WHERE ip.display_relation = 'Protein_Disease'
+WITH p, a, i, d
+MATCH (d)-[de:disease_phenotype_positive]->(e:effect_phenotype)
+WHERE de.display_relation = 'Disease_Phenotype_Positive'
+WITH p, a, i, d, e
+MATCH (i)-[ipm:protein_molfunc]->(m:molecular_function)
+WHERE ipm.display_relation = 'Protein_MOLFUNC'
+WITH p, a, i, d, e, m
+MATCH (m)-[mr:molfunc_bioprocess]->(b:biological_process)
+WHERE mr.display_relation = 'MOLFUNC_BIOPROCESS'
+RETURN DISTINCT a.name AS Anatomy"	" MATCH (p:gene_protein)-[ap:anatomy_protein_absent]-(a:anatomy)
+WHERE ap.display_relation = 'Anatomy_Protein_Absent'
+WITH p, a
+MATCH (p)-[pp:protein_protein]->(i:gene_protein)
+WITH p, a, i
+MATCH (i)-[ip:protein_disease]->(d:disease)
+WHERE ip.display_relation = 'Protein_Disease'
+WITH p, a, i, d
+MATCH (d)-[de:disease_phenotype_positive]->(e:effect_phenotype)
+WHERE de.display_relation = 'Disease_Phenotype_Positive'
+WITH p, a, i, d, e
+MATCH (i)-[ipm:protein_molfunc]->(m:molecular_function)
+WHERE ipm.display_relation = 'Protein_MOLFUNC'
+WITH p, a, i, d, e, m
+MATCH (m)-[mr:molfunc_bioprocess]->(b:biological_process)
+WHERE mr.display_relation = 'MOLFUNC_BIOPROCESS'
+RETURN DISTINCT a.name AS Anatomy"	False
+2	What genes and biological processes does an exposure to Tobacco Smoke Pollution interact with?	regulation of blood pressure;triglyceride metabolic process;respiratory system process;gene expression;DNA methylation;spermatogenesis;cognition;regulation of DNA methylation;developmental growth;immune response;cholesterol metabolic process;behavior;lipid metabolic process;DNA methylation on cytosine within a CG sequence;inflammatory response;regulation of gene silencing by miRNA;regulation of respiratory gaseous exchange;DNA metabolic process;respiratory gaseous exchange by respiratory system;menopause;circulatory system process;mRNA methylation;feeding behavior;hypersensitivity;estrone secretion;alanine metabolic process;lactate metabolic process;IFNG;IL1B;ARNT;ATF6B;BNIP3L;DDB2;FTH1;GADD45A;RAD51;TP53;TXN;AHRR;CNTNAP2;CYP1A1;EXT1;GFI1;HLA-DPB2;MYO1G;RUNX1;TTC7B;F2RL3;SLC7A8;C11orf52;FRMD4A;IL1B;IFNG;IL4;TNF;SERPINE1	interacts with gene_protein;interacts with biological process	Tobacco Smoke Pollution	gene_protein;exposure;biological_process	['positive regulation of angiogenesis', 'smooth muscle adaptation', 'positive regulation of interleukin-23 production', 'positive regulation of osteoclast differentiation', 'positive regulation of interleukin-1 beta production', 'positive regulation of vascular endothelial growth factor production', 'positive regulation of granulocyte macrophage colony-stimulating factor production', 'positive regulation of histone acetylation', 'regulation of nitric-oxide synthase activity', 'activation of MAPK activity', 'positive regulation of T cell proliferation', 'response to lipopolysaccharide', 'negative regulation of smooth muscle cell proliferation', 'positive regulation of gene expression', 'cell-cell signaling', 'positive regulation of nitrogen compound metabolic process', 'extrinsic apoptotic signaling pathway', 'sequestering of triglyceride', 'cytokine-mediated signaling pathway', 'negative regulation of neurogenesis', 'cellular response to mechanical stimulus', 'positive regulation of prostaglandin secretion', 'positive regulation of glycolytic process', 'positive regulation of interferon-gamma production', 'vascular endothelial growth factor production', 'positive regulation of neurogenesis', 'positive regulation of neuron death', 'cellular response to drug', 'positive regulation of epithelial cell migration', 'interleukin-1-mediated signaling pathway', 'regulation of growth', 'regulation of interferon-gamma-mediated signaling pathway', 'purinergic nucleotide receptor signaling pathway', 'positive regulation of interleukin-12 production', 'positive regulation of epithelial to mesenchymal transition', 'positive regulation of heterotypic cell-cell adhesion', 'MAPK cascade', 'immune response', 'defense response to virus', 'macrophage activation involved in immune response', 'negative regulation of lipid catabolic process', 'negative regulation of synaptic transmission', 'negative regulation of glucose transmembrane transport', 'receptor signaling pathway via JAK-STAT', 'positive regulation of tyrosine phosphorylation of STAT protein', 'interleukin-12-mediated signaling pathway', 'embryo implantation', 'negative regulation of transcription by RNA polymerase II', 'IL1B', 'IFNG', 'lipopolysaccharide-mediated signaling pathway', 'response to virus', 'positive regulation of signaling receptor activity', 'positive regulation of peptidyl-serine phosphorylation of STAT protein', 'fever generation', 'regulation of I-kappaB kinase/NF-kappaB signaling', 'negative regulation of insulin receptor signaling pathway', 'positive regulation of prostaglandin biosynthetic process', 'positive regulation of glial cell proliferation', 'positive regulation of protein-containing complex assembly', 'negative regulation of MAP kinase activity', 'positive regulation of lipid catabolic process', 'positive regulation of smooth muscle cell apoptotic process', 'positive regulation of monocyte chemotactic protein-1 production', 'positive regulation of interleukin-2 production', 'positive regulation of RNA biosynthetic process', 'positive regulation of fever generation', 'positive regulation of killing of cells of other organism', 'regulation of regulatory T cell differentiation', 'cellular response to lipopolysaccharide', 'positive regulation of inflammatory response', 'negative regulation of epithelial cell differentiation', 'positive regulation of iron ion import across plasma membrane', 'negative regulation of transcription, DNA-templated', 'positive regulation of histone phosphorylation', 'positive regulation of CD4-positive, CD25-positive, alpha-beta regulatory T cell differentiation involved in immune response', 'positive regulation of chemokine production', 'positive regulation of nitric-oxide synthase biosynthetic process', 'positive regulation of cell migration', 'negative regulation of lipid metabolic process', 'positive regulation of cell adhesion molecule production', 'cellular response to organic substance', 'apoptotic process', 'positive regulation of fructose 1,6-bisphosphate 1-phosphatase activity', 'positive regulation of tumor necrosis factor (ligand) superfamily member 11 production', 'positive regulation of cell division', 'negative regulation of gap junction assembly', 'positive regulation of neuroinflammatory response', 'neuroinflammatory response', 'positive regulation of protein deacetylation', 'negative regulation of cell population proliferation', 'negative regulation of adiponectin secretion', 'regulation of neurogenesis', 'positive regulation of nitric oxide biosynthetic process', 'positive regulation of protein export from nucleus', 'positive regulation of mitotic nuclear division', 'positive regulation of NMDA glutamate receptor activity', 'positive regulation of NIK/NF-kappaB signaling', 'positive regulation of complement activation', 'positive regulation of cell population proliferation', 'cellular response to organic cyclic compound', 'positive regulation of interleukin-6 production', 'macrophage differentiation', 'regulation of establishment of endothelial barrier', 'hyaluronan biosynthetic process', 'positive regulation of vascular endothelial growth factor receptor signaling pathway', 'positive regulation of interleukin-8 production', 'positive regulation of calcidiol 1-monooxygenase activity', 'adaptive immune response', 'interferon-gamma-mediated signaling pathway', 'response to interleukin-1', 'positive regulation of vitamin D biosynthetic process', 'regulation of cell cycle', 'positive regulation of DNA-binding transcription factor activity', 'positive regulation of phagocytosis', 'positive regulation of membrane protein ectodomain proteolysis', 'regulation of ERK1 and ERK2 cascade', 'positive regulation of cellular respiration', 'positive regulation of protein serine/threonine kinase activity', 'negative regulation of gene expression', 'positive regulation of protein import into nucleus', 'positive regulation of MHC class II biosynthetic process', 'negative regulation of amyloid-beta clearance', 'positive regulation of immature T cell proliferation in thymus', 'positive regulation of protein localization to plasma membrane', 'positive regulation of core promoter binding', 'signal transduction', 'positive regulation of transcription, DNA-templated', 'positive regulation of NF-kappaB transcription factor activity', 'monocyte aggregation', 'humoral immune response', 'astrocyte activation', 'positive regulation of JNK cascade', 'negative regulation of extrinsic apoptotic signaling pathway in absence of ligand', 'positive regulation of tumor necrosis factor production', 'negative regulation of interleukin-17 production', 'regulation of insulin secretion', 'cell surface receptor signaling pathway', 'negative regulation of tau-protein kinase activity', 'microglial cell activation', 'regulation of protein ADP-ribosylation', 'positive regulation of protein phosphorylation', 'positive regulation of exosomal secretion', 'positive regulation of p38MAPK cascade', 'positive regulation of autophagy', 'positive regulation of myosin light chain kinase activity', 'positive regulation of fructose 1,6-bisphosphate metabolic process', 'protein kinase B signaling', 'positive regulation of T-helper 1 cell cytokine production', 'positive regulation of T cell mediated immunity', 'inflammatory response', 'positive regulation of amyloid-beta formation', 'positive regulation of cytokine production']	" MATCH (e:exposure {name: ""Tobacco Smoke Pollution""})-[r1:exposure_protein]->(p:gene_protein)
+MATCH (p)-[r2:protein_bioprocess]->(b:biological_process)
+RETURN DISTINCT p.name, b.name"	" MATCH (e:exposure {name: ""Tobacco Smoke Pollution""})-[r1:exposure_protein]->(p:gene_protein)
+MATCH (p)-[r2:protein_bioprocess]->(b:biological_process)
+RETURN DISTINCT p.name, b.name"	" MATCH (e:exposure {name: ""Tobacco Smoke Pollution""})-[r1:exposure_protein]->(p:gene_protein)
+MATCH (p)-[r2:protein_bioprocess]->(b:biological_process)
+RETURN DISTINCT p.name, b.name"	True
+2	What genes and biological processes does an exposure to Lead interact with?	regulation of blood pressure;gene expression;cognition;head development;regulation of DNA methylation;glucose metabolic process;mitochondrial DNA metabolic process;behavior;lipid metabolic process;DNA methylation on cytosine within a CG sequence;regulation of heart rate;memory;regulation of systemic arterial blood pressure;response to oxidative stress;psychomotor behavior;hemoglobin biosynthetic process;visual perception;developmental process involved in reproduction;metabolic process;regulation of humoral immune response mediated by circulating immunoglobulin;glomerular filtration;cortisol metabolic process;detection of oxidative stress;tissue homeostasis;social behavior;calcium ion homeostasis;heart contraction;humoral immune response;lymphocyte mediated immunity;transport;ethanolamine metabolic process;glutamate metabolic process;urea metabolic process;regulation of cortisol secretion;inositol metabolic process;DNA methylation involved in gamete generation;regulation of multicellular organism growth;regulation of amyloid-beta formation;regulation of genetic imprinting;positive regulation of multicellular organism growth;sensory perception of sound;homocysteine metabolic process;response to auditory stimulus;renal filtration;response to lead ion;detection of mechanical stimulus involved in sensory perception;cellular amine metabolic process;choline metabolic process;creatine metabolic process;brain development;ICAM1;ADAM9;LRPAP1;RTN4;APP;IL6;TNFRSF1B;CRP;ICAM1;H19;HYMAI;IGF2;PEG3;PLAGL1;MIR10A;MIR146A;MIR190B;MIR431;MIR651;IGF1;HEXB;B2M;MIR222;ALB;PON1	interacts with gene_protein;interacts with biological process	Lead	gene_protein;exposure;biological_process	['cellular response to alkaloid', 'establishment of Sertoli cell barrier', 'regulation of cell shape', 'T cell activation via T cell receptor contact with antigen bound to MHC molecule on antigen presenting cell', 'cellular response to lipopolysaccharide', 'receptor-mediated virion attachment to host cell', 'response to ethanol', 'response to amino acid', 'sensory perception of sound', 'negative regulation of endothelial cell apoptotic process', 'cell aging', 'ICAM1', 'response to gonadotropin', 'heterophilic cell-cell adhesion via plasma membrane cell adhesion molecules', 'acute inflammatory response to antigenic stimulus', 'cellular response to dexamethasone stimulus', 'ovarian follicle development', 'leukocyte cell-cell adhesion', 'cellular response to nutrient levels', 'cellular response to amyloid-beta', 'membrane to membrane docking', 'positive regulation of leukocyte adhesion to vascular endothelial cell', 'negative regulation of extrinsic apoptotic signaling pathway via death domain receptors', 'adhesion of symbiont to host', 'positive regulation of NF-kappaB transcription factor activity', 'cellular response to tumor necrosis factor', 'extracellular matrix organization', 'positive regulation of ERK1 and ERK2 cascade', 'establishment of endothelial intestinal barrier', 'positive regulation of actin filament polymerization', 'response to copper ion', 'positive regulation of vasoconstriction', 'cellular response to interleukin-1', 'cell adhesion', 'cytokine-mediated signaling pathway', 'positive regulation of GTPase activity', 'response to insulin', 'positive regulation of nitric oxide biosynthetic process', 'negative regulation of calcium ion transport', 'positive regulation of peptidyl-tyrosine phosphorylation', 'leukocyte migration', 'positive regulation of cellular extravasation', 'response to drug', 'regulation of ruffle assembly', 'cellular response to hypoxia', 'regulation of leukocyte mediated cytotoxicity', 'cellular response to glucose stimulus', 'cellular response to leukemia inhibitory factor', 'response to amphetamine', 'response to ionizing radiation', 'cellular response to interleukin-6', 'T cell extravasation', 'establishment of endothelial barrier', 'cell adhesion mediated by integrin', 'T cell antigen processing and presentation', 'regulation of immune response', 'response to sulfur dioxide', 'viral entry into host cell', 'interferon-gamma-mediated signaling pathway']	" MATCH (e:exposure {name: 'Lead'})-[r1:exposure_protein]->(p:gene_protein)
+MATCH (p)-[r2:protein_bioprocess]->(b:biological_process)
+RETURN DISTINCT p.name, b.name"	" MATCH (e:exposure {name: 'Lead'})-[r1:exposure_protein]->(p:gene_protein)
+MATCH (p)-[r2:protein_bioprocess]->(b:biological_process)
+RETURN DISTINCT p.name, b.name"	" MATCH (e:exposure {name: 'Lead'})-[r1:exposure_protein]->(p:gene_protein)
+MATCH (p)-[r2:protein_bioprocess]->(b:biological_process)
+RETURN DISTINCT p.name, b.name"	True
+2	With which pathways do proteins interact that are associated with sleep-wake disorder?	Interleukin-1 processing;Pyroptosis;CLEC7A/inflammasome pathway;Interleukin-10 signaling;Interleukin-4 and Interleukin-13 signaling;Interleukin-1 signaling;Purinergic signaling in leishmaniasis infection;Opioid Signalling;Androgen biosynthesis;Glucocorticoid biosynthesis;G-protein activation;Peptide hormone biosynthesis;Endogenous sterols;Peptide ligand-binding receptors;G alpha (s) signalling events;G alpha (i) signalling events;Defective ACTH causes obesity and POMCD;FOXO-mediated transcription of oxidative stress, metabolic and neuronal genes;ADORA2B mediated anti-inflammatory cytokines production	gene/protein associated with disease;interacts with pathway	sleep-wake disorder	pathway;gene_protein	['G alpha (i) signalling events', 'Interleukin-1 processing', 'Peptide ligand-binding receptors', 'Peptide hormone biosynthesis', 'G alpha (s) signalling events', 'Opioid Signalling', 'Purinergic signaling in leishmaniasis infection', 'Interleukin-10 signaling', 'Endogenous sterols', 'Interleukin-4 and Interleukin-13 signaling', 'ADORA2B mediated anti-inflammatory cytokines production', 'Pyroptosis', 'FOXO-mediated transcription of oxidative stress, metabolic and neuronal genes', 'G-protein activation', 'Glucocorticoid biosynthesis', 'Interleukin-1 signaling', 'Defective ACTH causes obesity and POMCD', 'CLEC7A/inflammasome pathway', 'Androgen biosynthesis']	" MATCH (p:gene_protein)-[r1:protein_disease]->(d:disease)
+WHERE d.name = 'sleep-wake disorder'
+MATCH (p)-[r2:protein_pathway]->(pw:pathway)
+RETURN pw"	" MATCH (p:gene_protein)-[r1:protein_disease]->(d:disease)
+WHERE d.name = 'sleep-wake disorder'
+MATCH (p)-[r2:protein_pathway]->(pw:pathway)
+RETURN pw"	" MATCH (p:gene_protein)-[r1:protein_disease]->(d:disease)
+WHERE d.name = 'sleep-wake disorder'
+MATCH (p)-[r2:protein_pathway]->(pw:pathway)
+RETURN pw.name"	True
+2	With which pathways do proteins interact that are associated with sickle cell anemia?	Immunoregulatory interactions between a Lymphoid and a non-Lymphoid cell;Integrin cell surface interactions;Interleukin-4 and Interleukin-13 signaling;Interferon gamma signaling	gene/protein associated with disease;interacts with pathway	sickle cell anemia	pathway;gene_protein	['Immunoregulatory interactions between a Lymphoid and a non-Lymphoid cell', 'Interferon gamma signaling', 'Integrin cell surface interactions', 'Interleukin-4 and Interleukin-13 signaling']	" MATCH (p:gene_protein)-[r1:protein_disease]->(d:disease)
+WHERE d.name = 'sickle cell anemia'
+MATCH (p)-[r2:protein_pathway]->(pw:pathway)
+RETURN pw"	" MATCH (p:gene_protein)-[r1:protein_disease]->(d:disease)
+WHERE d.name = 'sickle cell anemia'
+MATCH (p)-[r2:protein_pathway]->(pw:pathway)
+RETURN pw"	" MATCH (p:gene_protein)-[r1:protein_disease]->(d:disease)
+WHERE d.name = 'sickle cell anemia'
+MATCH (p)-[r2:protein_pathway]->(pw:pathway)
+RETURN pw.name"	True
+2	What are phenotypes that gene POMC is associated with that also occur in neuromyelitis optica?	Ocular pain;Nausea	gene/protein associated with phenotype;phenotype present in disease	POMC;neuromyelitis optica	phenotype;gene_protein	[]	" MATCH (p:gene_protein {name: 'POMC'})-[pp:protein_phenotype]->(ph1)
+MATCH (d:disease {name: 'neuromyelitis optica'})-[dp:disease_phenotype_positive]->(ph2)
+WHERE ph1 = ph2
+RETURN DISTINCT ph1.name AS shared_phenotype"	" MATCH (p:gene_protein {name: 'POMC'})-[pp:protein_phenotype]->(ph1)
+MATCH (d:disease {name: 'neuromyelitis optica'})-[dp:disease_phenotype_positive]->(ph2)
+WHERE ph1 = ph2
+RETURN DISTINCT ph1.name AS shared_phenotype"	" MATCH (p:gene_protein {name: 'POMC'})-[pp:protein_phenotype]->(ph1)
+MATCH (d:disease {name: 'neuromyelitis optica'})-[dp:disease_phenotype_positive]->(ph2)
+WHERE ph1 = ph2
+RETURN DISTINCT ph1.name AS shared_phenotype"	False
+2	What are phenotypes that gene IFNG is associated with that also occur in neuromyelitis optica?	Nausea	gene/protein associated with phenotype;phenotype present in disease	IFNG;neuromyelitis optica	phenotype;gene_protein	[]	" MATCH (gene:gene_protein {name: 'IFNG'})-[r1:protein_phenotype]->(pheno)
+MATCH (disease:disease {name: 'neuromyelitis optica'})-[r2:disease_phenotype_positive]->(pheno)
+WHERE r1.display_relation = r2.display_relation
+RETURN DISTINCT pheno.name AS shared_phenotype;"	" MATCH (gene:gene_protein {name: 'IFNG'})-[r1:protein_phenotype]->(pheno)
+MATCH (disease:disease {name: 'neuromyelitis optica'})-[r2:disease_phenotype_positive]->(pheno)
+WHERE r1.display_relation = r2.display_relation
+RETURN DISTINCT pheno.name AS shared_phenotype;"	" MATCH (gene:gene_protein {name: 'IFNG'})-[r1:protein_phenotype]->(pheno)
+MATCH (disease:disease {name: 'neuromyelitis optica'})-[r2:disease_phenotype_positive]->(pheno)
+WHERE r1.display_relation = r2.display_relation
+RETURN DISTINCT pheno.name AS shared_phenotype;"	False
+2	What drugs should I take if I have a disease because of an exposure to Lead?	Methylprednisolone;Prednisone;Dalfampridine;Prednisolone;Hydrocortisone;Cortisone acetate;Hydrocortisone acetate;Dexamethasone;Betamethasone;Natalizumab;Teriflunomide;Ozanimod;Triamcinolone	indication;disease linked to exposure	lead	drug;exposure;disease	"Generated Cypher Statement is not valid
+{code: Neo.ClientError.Statement.SyntaxError} {message: PatternExpressions are not allowed to introduce new variables: 'r4'. (line 7, column 19 (offset: 207))
+""WHERE NOT (drug)-[r4:contraindication]->(d)""
+                   ^}"	" MATCH (d:disease)-[r1:disease_exposure]->(e:exposure)
+WHERE e.name = 'Lead'
+WITH d, r1
+MATCH (p:gene_protein)-[r2:protein_disease]->(d)
+WITH p, r2
+MATCH (drug:drug)-[r3:protein_drug]->(p)
+WHERE NOT (drug)-[r4:contraindication]->(d)
+RETURN drug.name AS Drug"	" MATCH (d:disease)-[r1:disease_exposure]->(e:exposure)
+WHERE e.name = 'Lead'
+WITH d, r1
+MATCH (p:gene_protein)-[r2:protein_disease]->(d)
+WITH p, r2
+MATCH (drug:drug)-[r3:protein_drug]->(p)
+WHERE NOT (drug)-[r4:contraindication]->(d)
+RETURN drug.name AS Drug"	" MATCH (d:disease)-[r1:disease_exposure]->(e:exposure)
+WHERE e.name = 'Lead'
+WITH d, r1
+MATCH (p:gene_protein)-[r2:protein_disease]->(d)
+WITH p, r2
+MATCH (drug:drug)-[r3:protein_drug]->(p)
+WHERE NOT (drug)-[r4:contraindication]->(d)
+RETURN drug.name AS Drug"	False
+2	What drugs should I take if I have a disease because of an exposure to Tobacco Smoke Pollution?	Methylprednisolone;Prednisone;Dalfampridine;Prednisolone;Hydrocortisone;Cortisone acetate;Hydrocortisone acetate;Dexamethasone;Betamethasone;Natalizumab;Teriflunomide;Ozanimod;Triamcinolone	indication;disease linked to exposure	Tobacco Smoke Pollution	drug;exposure;disease	[]	" MATCH (d:disease)-[r1:disease_exposure]->(e:exposure {name: ""Tobacco Smoke Pollution""})-[r2:exposure_protein]->(p:gene_protein)
+MATCH (d)<-[r3:protein_drug]-(drug:drug)
+RETURN drug"	" MATCH (d:disease)-[r1:disease_exposure]->(e:exposure {name: ""Tobacco Smoke Pollution""})-[r2:exposure_protein]->(p:gene_protein)
+MATCH (d)<-[r3:protein_drug]-(drug:drug)
+RETURN drug"	" MATCH (d:disease)-[r1:disease_exposure]->(e:exposure {name: ""Tobacco Smoke Pollution""})-[r2:exposure_protein]->(p:gene_protein)
+MATCH (d)<-[r3:protein_drug]-(drug:drug)
+RETURN drug.name"	False
+2	What diseases are the diseases where Dalfampridine is contraindicated for related to?	brain disease	contraindication;related to disease	Dalfampridine	disease	['IFNB1', 'IL1B', 'BCHE', 'Betamethasone', 'Dexamethasone', 'Hydrocortisone', 'POMC', 'Prednisolone', 'Cortisone acetate', 'Methylprednisolone', 'Ascorbic acid', 'CNR1', 'Triamcinolone', 'APOE', 'Hydrocortisone acetate', 'brain disease', 'Prednisone']	" MATCH (d:drug {name: ""Dalfampridine""})-[c:contraindication]->(disease)<-[r]-(related_disease)
+RETURN DISTINCT related_disease.name AS Related_Diseases;"	" MATCH (d:drug {name: ""Dalfampridine""})-[c:contraindication]->(disease)<-[r]-(related_disease)
+RETURN DISTINCT related_disease.name AS Related_Diseases;"	" MATCH (d:drug {name: ""Dalfampridine""})-[c:contraindication]->(disease)<-[r]-(related_disease)
+RETURN DISTINCT related_disease.name AS Related_Diseases;"	False
+2	What diseases are the diseases where Morphine is contraindicated for related to?	multiple sclerosis;megalencephalic leukoencephalopathy with cysts;encephalopathy, acute, infection-induced;diabetic encephalopathy;hydrocephalus;brain compression;cerebral sarcoidosis;hepatic encephalopathy;visual pathway disease;central nervous system origin vertigo;cerebellar disease;olfactory nerve disease;thalamic disease;pituitary gland disease;disorder of optic chiasm;basal ganglia disease;epilepsy;mental disorder;subarachnoid hemorrhage (disease);central nervous system cyst (disease);migraine disorder;prion disease;delayed encephalopathy after acute carbon monoxide poisoning;cerebral malaria;akinetic mutism;Reye syndrome;brain edema;encephalomalacia;intracranial hypertension;intracranial hypotension;kernicterus;Wernicke encephalopathy;encephalopathy, recurrent, of childhood;progressive bulbar palsy;cerebrovascular disorder;disorder of medulla oblongata;brain inflammatory disease;narcolepsy-cataplexy syndrome;meningoencephalocele;cerebral sinovenous thrombosis;autoimmune encephalopathy with parasomnia and obstructive sleep apnea;neurometabolic disease;cerebral organic aciduria;narcolepsy without cataplexy;cerebral lipidosis with dementia;brain neoplasm;colpocephaly;corpus callosum agenesis of blepharophimosis robin type;corpus callosum dysgenesis X-linked recessive;corpus callosum dysgenesis cleft spasm;corpus callosum dysgenesis hypopituitarism;cerebral degeneration;brain injury;encephalopathy;cluster headache syndrome;cerebral cortex disease;midbrain disease;central nervous system disease	contraindication;related to disease	Morphine	disease	'r'	" MATCH (m:drug {name: 'Morphine'})-[c:contraindication]->(d:disease)<-[r]-(related_disease:disease)
+RETURN DISTINCT related_disease.name"	" MATCH (m:drug {name: 'Morphine'})-[c:contraindication]->(d:disease)<-[r]-(related_disease:disease)
+RETURN DISTINCT related_disease.name"		False
+2	Which cellular components do the proteins an exposure to Lead affects interact with?	extracellular space;extracellular exosome;collagen-containing extracellular matrix;cell surface;plasma membrane;membrane;integral component of plasma membrane;external side of plasma membrane;membrane raft;focal adhesion;immunological synapse	interacts with gene_protein;interacts with cellular component	Lead	cellular component;gene_protein;exposure	['extracellular exosome', 'cell surface', 'collagen-containing extracellular matrix', 'integral component of plasma membrane', 'focal adhesion', 'membrane raft', 'external side of plasma membrane', 'immunological synapse', 'plasma membrane', 'extracellular space', 'membrane']	" MATCH (e:exposure {name: 'Lead'})-[r1:exposure_protein]->(p:gene_protein)
+MATCH (p)-[r2:protein_cellcomp]->(cc:cellular_component)
+RETURN DISTINCT cc.name"	" MATCH (e:exposure {name: 'Lead'})-[r1:exposure_protein]->(p:gene_protein)
+MATCH (p)-[r2:protein_cellcomp]->(cc:cellular_component)
+RETURN DISTINCT cc.name"	" MATCH (e:exposure {name: 'Lead'})-[r1:exposure_protein]->(p:gene_protein)
+MATCH (p)-[r2:protein_cellcomp]->(cc:cellular_component)
+RETURN DISTINCT cc.name"	True
+2	Which cellular components do the proteins an exposure to Tobacco Smoke Pollution affects interact with?	extracellular space;extracellular region;cytosol;lysosome	interacts with gene_protein;interacts with cellular component	Tobacco Smoke Pollution	cellular component;gene_protein;exposure	['extracellular region', 'cytosol', 'extracellular space', 'lysosome']	" MATCH (e:exposure {name: ""Tobacco Smoke Pollution""})-[r1:exposure_protein]->(p:gene_protein)
+MATCH (p)-[r2:protein_cellcomp]->(cc:cellular_component)
+RETURN DISTINCT cc.name AS CellularComponent"	" MATCH (e:exposure {name: ""Tobacco Smoke Pollution""})-[r1:exposure_protein]->(p:gene_protein)
+MATCH (p)-[r2:protein_cellcomp]->(cc:cellular_component)
+RETURN DISTINCT cc.name AS CellularComponent"	" MATCH (e:exposure {name: ""Tobacco Smoke Pollution""})-[r1:exposure_protein]->(p:gene_protein)
+MATCH (p)-[r2:protein_cellcomp]->(cc:cellular_component)
+RETURN DISTINCT cc.name AS CellularComponent"	True
+2	What genes are associated with diseases that are linked to an exposure to Lead?	APOE;BCHE;CASP1;CBLB;CD6;CD40;CD58;CNR1;GC;HLA-DPB1;HLA-DQB1;HLA-DRA;HLA-DRB1;ICAM1;IRF8;IFNB1;IFNG;RBPJ;IL1B;IL1RN;IL2RA;IL7;IL7R;IL10;IL12A;IL17A;KCNJ10;MCAM;CLDN11;P2RX7;PDCD1;POMC;NECTIN2;SELE;SLC11A1;STAT4;TNFAIP3;TNFRSF1A;TYK2;VCAM1;VDR;TNFSF14;KIF1B;CLEC16A;NLRP3	gene/protein associated with disease;disease linked to exposure	Lead	gene_protein;disease,exposure	['BCHE', 'SLC11A1', 'PDCD1', 'POMC', 'SELE', 'TNFSF14', 'TYK2', 'CD6', 'CD58', 'CNR1', 'STAT4', 'APOE', 'ICAM1', 'IL7R', 'KCNJ10', 'IL17A', 'IFNB1', 'IL12A', 'HLA-DRA', 'NLRP3', 'KIF1B', 'CLDN11', 'GC', 'CLEC16A', 'P2RX7', 'IL2RA', 'RBPJ', 'IL1B', 'NECTIN2', 'IFNG', 'IL1RN', 'TNFAIP3', 'HLA-DPB1', 'TNFRSF1A', 'IL10', 'IRF8', 'VDR', 'HLA-DRB1', 'CD40', 'HLA-DQB1', 'CASP1', 'IL7', 'CBLB', 'MCAM', 'VCAM1']	" MATCH (gene:gene_protein)-[p1:protein_disease]->(disease)<-[p2:disease_exposure]-(exposure:exposure {name: ""Lead""})
+RETURN gene.name"	" MATCH (gene:gene_protein)-[p1:protein_disease]->(disease)<-[p2:disease_exposure]-(exposure:exposure {name: ""Lead""})
+RETURN gene.name"	" MATCH (gene:gene_protein)-[p1:protein_disease]->(disease)-[p2:disease_exposure]->(exposure:exposure {name: ""Lead""})
+RETURN gene.name"	True
+2	What genes are associated with diseases that are linked to an exposure to Mercury?	APOE;BCHE;CASP1;CBLB;CD6;CD40;CD58;CNR1;GC;HLA-DPB1;HLA-DQB1;HLA-DRA;HLA-DRB1;ICAM1;IRF8;IFNB1;IFNG;RBPJ;IL1B;IL1RN;IL2RA;IL7;IL7R;IL10;IL12A;IL17A;KCNJ10;MCAM;CLDN11;P2RX7;PDCD1;POMC;NECTIN2;SELE;SLC11A1;STAT4;TNFAIP3;TNFRSF1A;TYK2;VCAM1;VDR;TNFSF14;KIF1B;CLEC16A;NLRP3	gene/protein associated with disease;disease linked to exposure	Mercury	gene_protein;disease;exposure	['BCHE', 'SLC11A1', 'PDCD1', 'POMC', 'SELE', 'TNFSF14', 'TYK2', 'CD6', 'CD58', 'CNR1', 'STAT4', 'APOE', 'IL7R', 'ICAM1', 'KCNJ10', 'IL17A', 'IFNB1', 'IL12A', 'HLA-DRA', 'NLRP3', 'KIF1B', 'CLDN11', 'GC', 'CLEC16A', 'P2RX7', 'IL2RA', 'RBPJ', 'IL1B', 'NECTIN2', 'IFNG', 'IL1RN', 'TNFAIP3', 'HLA-DPB1', 'TNFRSF1A', 'IL10', 'IRF8', 'VDR', 'HLA-DRB1', 'CD40', 'HLA-DQB1', 'CASP1', 'IL7', 'CBLB', 'MCAM', 'VCAM1']	" MATCH (gene:gene_protein)-[p1:protein_disease]->(disease)<-[p2:disease_exposure]-(exp:exposure)
+WHERE exp.name = 'Mercury'
+RETURN gene"	" MATCH (gene:gene_protein)-[p1:protein_disease]->(disease)<-[p2:disease_exposure]-(exp:exposure)
+WHERE exp.name = 'Mercury'
+RETURN gene"	" MATCH (gene:gene_protein)-[p1:protein_disease]->(disease)-[p2:disease_exposure]->(exp:exposure)
+WHERE exp.name = 'Mercury'
+RETURN gene.name"	True
+3	What side effects of the drug Methylprednisolone are similar to the multiple sclerosis phenotype?	Emotional lability;Paresthesia;Muscle Weakness;Paraplegia;Optic neuritis;Nausea	side effect;phenotype present in disease;related to disease	Methylprednisolone;multiple sclerosis	drug;phenotype	"Generated Cypher Statement is not valid
+{code: Neo.ClientError.Statement.SyntaxError} {message: Invalid input '{': expected
+  ""!=""
+  ""%""
+  "")""
+  ""*""
+  ""+""
+  "",""
+  ""-""
+  ""/""
+  ""::""
+  ""<""
+  ""<=""
+  ""<>""
+  ""=""
+  ""=~""
+  "">""
+  "">=""
+  ""AND""
+  ""CONTAINS""
+  ""ENDS""
+  ""IN""
+  ""IS""
+  ""OR""
+  ""STARTS""
+  ""XOR""
+  ""^"" (line 5, column 18 (offset: 186))
+""  MATCH (m2:drug {name: 'Methylprednisolone'})-[i2:indication]->(d2:disease)<-[e2:disease_phenotype_positive]-(ep:effect_phenotype)""
+                  ^}"	"
+```cypher
+MATCH (m:drug {name: 'Methylprednisolone'})-[i:indication]->(d:disease)
+WITH m, d
+MATCH (e:effect_phenotype)-[p:protein_phenotype]->(gp:gene_protein)
+WHERE gp.name IN (
+  MATCH (m2:drug {name: 'Methylprednisolone'})-[i2:indication]->(d2:disease)-[e2:disease_phenotype_positive]->(ep:effect_phenotype)
+  RETURN ep.name AS name
+)
+WITH e, p, gp
+MATCH (gp)-[pp:protein_protein]->(gp2:gene_protein)
+WHERE gp2.name IN (
+  MATCH (m3:drug {name: 'Methylprednisolone'})-[i3:indication]->(d3:disease)-[e3:disease_exposure]->(ep2:effect_phenotype)
+  MATCH (ep2)-[p2:protein_phenotype]->(gp3:gene_protein)
+  RETURN gp3.name AS name
+)
+WITH e, p, gp, gp2
+MATCH (gp2)-[pp2:protein_disease]->(d4:disease)
+WHERE d4.name IN (
+  MATCH (m4:drug {name: 'Methylprednisolone'})-[i4:indication]->(d5:disease)-[e4:disease_disease]->(d6:disease)
+  RETURN d6.name AS name
+)
+WITH e, p, gp, gp2, d4
+MATCH (gp2)-[pp3:protein_molfunc]->(mpf:molecular_function)
+WHERE mpf.name IN (
+  MATCH (m5:drug {name: 'Methylprednisolone'})-[i5:indication]->(d7:disease)-[e5:disease_exposure]->(ep3:effect_phenotype)
+  MATCH (ep3)-[p3:protein_phenotype]->(gp4:gene_protein)
+  MATCH (gp4)-[pp4:protein_molfunc]->(mpf2:molecular_function)
+  RETURN mpf2.name AS name
+)
+WITH e, p, gp, gp2, d4, mpf
+MATCH (gp2)-[pp4:protein_cellcomp]->(cc:cellular_component)
+WHERE cc.name IN (
+  MATCH (m6:drug {name: 'Methylprednisolone'})-[i6:indication]->(d8:disease)-[e6:disease_exposure]->(ep4:effect_phenotype)
+  MATCH (ep4)-[p4:proteaphenotype]->(gp5:gene_protein)
+  MATCH (gp5)-[pp5:protein_cellcomp]->(cc2:cellular_component)
+  RETURN cc2.name AS name
+)
+WITH e, p, gp, gp2, d4, mpf, cc
+MATCH (gp2)-[pp5:protein_bioprocess]->(bp:biological_process)
+WHERE bp.name IN (
+  MATCH (m7:drug {name: 'Methylprednisolone'})-[i7:indication]->(d9:disease)-[e7:disease_exposure]->(ep5:effect_phenotype)
+  MATCH (ep5)-[p5:protein_phenotype]->(gp6:gene_protein)
+  MATCH (gp6)-[pp6:protein_bioprocess]->(bp2:biological_process)
+  RETURN bp2.name AS name
+)
+WITH e, p, gp, gp2, d4, mpf, cc, bp
+MATCH (gp2)-[pp6:protein_pathway]->(pa:pathway)
+WHERE pa.name IN (
+  MATCH (m8:drug {name: 'Methylprednisolone'})-[i8:indication]->(d10:disease)-[e8:disease_exposure]->(ep6:effect_phenotype)
+  MATCH (ep6)-[p6:protein_phenotype]->(gp7:gene_protein)
+  MATCH (gp7)-[pp7:protein_pathway]->(pa2:pathway)
+  RETURN pa2.name AS name
+)
+RETURN e.name AS side_effect, p.display_relation AS protein_interaction, gp.name AS gene_protein, d4.name AS disease_similarity, mpf.name AS molecular_function, cc.name AS cellular_component, bp.name AS biological_process, pa.name AS pathway
+```"	"MATCH (m:drug {name: 'Methylprednisolone'})-[i:indication]->(d:disease)
+WITH m, d
+MATCH (e:effect_phenotype)-[p:protein_phenotype]->(gp:gene_protein)
+WHERE gp.name IN (
+  MATCH (m2:drug {name: 'Methylprednisolone'})-[i2:indication]->(d2:disease)-[e2:disease_phenotype_positive]->(ep:effect_phenotype)
+  RETURN ep.name AS name"	"MATCH (m:drug {name: 'Methylprednisolone'})-[i:indication]->(d:disease)
+WITH m, d
+MATCH (e:effect_phenotype)<-[p:protein_phenotype]-(gp:gene_protein)
+WHERE gp.name IN (
+  MATCH (m2:drug {name: 'Methylprednisolone'})-[i2:indication]->(d2:disease)<-[e2:disease_phenotype_positive]-(ep:effect_phenotype)
+  RETURN ep.name AS name"	False
+3	What side effects of the drug Prednisone are similar to the multiple sclerosis phenotype?	Paresthesia;Optic neuritis;Muscle weakness;Emotional lability;Nausea;Paraplegia	side effect;phenotype present in disease;related to disease	Methylprednisolone;neuromyelitis optica	drug;phenotype	"Generated Cypher Statement is not valid
+{code: Neo.ClientError.Statement.SyntaxError} {message: Invalid input '.': expected ""*"", ""DISTINCT"" or an expression (line 5, column 8 (offset: 344))
+""RETURN .namep.name..namen.namea.namem.namee.name .nameA.nameS.name .named.namer.nameu.nameg.name,.name .namep.namer.namee.named.namen.namei.names.nameo.namen.namee.name_.names.namei.named.namee.name_.namee.namef.namef.namee.namec.namet.names.name..namen.namea.namem.namee.name,.name .namem.names.name..namen.namea.namem.namee.name .nameA.nameS.name .named.namei.names.namee.namea.names.namee.name,.name .namem.names.name_.namep.nameh.namee.namen.nameo.namet.namey.namep.namee.names.name..namen.namea.namem.namee.name,.name""
+        ^}"	" MATCH (p:drug {name: 'Prednisone'})-[i:indication]->(d:disease)<-[e:disease_phenotype_positive]-(pe:effect_phenotype)
+WITH p, collect(distinct pe.name) as prednisone_side_effects
+MATCH (ms:disease {name: 'Multiple Sclerosis'})-[e2:disease_phenotype_positive]->(mse:effect_phenotype)
+WITH ms, collect(distinct mse.name) as ms_phenotypes
+RETURN p.name AS drug, prednisone_side_effects, ms.name AS disease, ms_phenotypes,
+FILTER (prednisone_side_effects) -- ms_phenotypes AS side_effects_only_in_drug,
+FILTER (ms_phenotypes) -- prednisone_side_effects AS phenotype_only_in_disease,
+FILTER (prednisone_side_effects) -- side_effects_only_in_drug -- phenotype_only_in_disease AS similar_side_effects_phenotypes
+"	" MATCH (p:drug {name: 'Prednisone'})-[i:indication]->(d:disease)<-[e:disease_phenotype_positive]-(pe:effect_phenotype)
+WITH p, collect(distinct pe.name) as prednisone_side_effects
+MATCH (ms:disease {name: 'Multiple Sclerosis'})-[e2:disease_phenotype_positive]->(mse:effect_phenotype)
+WITH ms, collect(distinct mse.name) as ms_phenotypes
+RETURN p.name AS drug, prednisone_side_effects, ms.name AS disease, ms_phenotypes,"	" MATCH (p:drug {name: 'Prednisone'})-[i:indication]->(d:disease)<-[e:disease_phenotype_positive]-(pe:effect_phenotype)
+WITH p, collect(distinct pe.name) as prednisone_side_effects
+MATCH (ms:disease {name: 'Multiple Sclerosis'})<-[e2:disease_phenotype_positive]-(mse:effect_phenotype)
+WITH ms, collect(distinct mse.name) as ms_phenotypes
+RETURN .namep.name..namen.namea.namem.namee.name .nameA.nameS.name .named.namer.nameu.nameg.name,.name .namep.namer.namee.named.namen.namei.names.nameo.namen.namee.name_.names.namei.named.namee.name_.namee.namef.namef.namee.namec.namet.names.name..namen.namea.namem.namee.name,.name .namem.names.name..namen.namea.namem.namee.name .nameA.nameS.name .named.namei.names.namee.namea.names.namee.name,.name .namem.names.name_.namep.nameh.namee.namen.nameo.namet.namey.namep.namee.names.name..namen.namea.namem.namee.name,.name"	False
+3	Which drug is contraindicated in a disease that was linked to an exposure to something that interacts with the protein IFNG?	Ascorbic acid;Zinc gluconate;Methylprednisolone;Prednisone;Prednisolone;Hydrocortisone;Cortisone acetate;Hydrocortisone acetate;Dexamethasone;Betamethasone;Triamcinolone	contraindication;disease linked to exposure;interacts with gene_protein	IFNG	drug;disease;exposure;gene_protein	['Betamethasone', 'Dexamethasone', 'Hydrocortisone', 'Cortisone acetate', 'Methylprednisolone', 'Ascorbic acid', 'Triamcinolone', 'Zinc gluconate', 'Prednisolone', 'Hydrocortisone acetate', 'Prednisone']	" MATCH (drug:drug)-[ci:contraindication]->(disease:disease)<-[de:disease_exposure]-(exp:exposure)<-[ep:exposure_protein]-(ifng:gene_protein {name: ""IFNG""})
+RETURN distinct(drug.name)"	" MATCH (drug:drug)-[ci:contraindication]->(disease:disease)<-[de:disease_exposure]-(exp:exposure)<-[ep:exposure_protein]-(ifng:gene_protein {name: ""IFNG""})
+RETURN distinct(drug.name)"	" MATCH (drug:drug)-[ci:contraindication]->(disease:disease)-[de:disease_exposure]->(exp:exposure)-[ep:exposure_protein]->(ifng:gene_protein {name: ""IFNG""})
+RETURN distinct(drug.name)"	True
+3	Which drug is contraindicated in a disease that was linked to an exposure to something that interacts with the protein IL1B?	Ascorbic acid;Zinc gluconate;Methylprednisolone;Prednisone;Prednisolone;Hydrocortisone;Cortisone acetate;Hydrocortisone acetate;Dexamethasone;Betamethasone;Triamcinolone	contraindication;disease linked to exposure;interacts with gene_protein	IL1B	drug;disease;exposure;gene_protein	['Betamethasone', 'Dexamethasone', 'Hydrocortisone', 'Cortisone acetate', 'Methylprednisolone', 'Ascorbic acid', 'Triamcinolone', 'Zinc gluconate', 'Prednisolone', 'Hydrocortisone acetate', 'Prednisone']	" MATCH (drug:drug)-[ci:contraindication]->(disease:disease)<-[de:disease_exposure]-(exp:exposure)<-[ep:exposure_protein]-(gp:gene_protein {name: ""IL1B""})
+RETURN drug"	" MATCH (drug:drug)-[ci:contraindication]->(disease:disease)<-[de:disease_exposure]-(exp:exposure)<-[ep:exposure_protein]-(gp:gene_protein {name: ""IL1B""})
+RETURN drug"	" MATCH (drug:drug)-[ci:contraindication]->(disease:disease)-[de:disease_exposure]->(exp:exposure)-[ep:exposure_protein]->(gp:gene_protein {name: ""IL1B""})
+RETURN drug.name"	True
+3	What pathways do the exposures that can lead to multiple sclerosis interact with?	Immunoregulatory interactions between a Lymphoid and a non-Lymphoid cell;Integrin cell surface interactions;Interleukin-10 signaling;Interleukin-4 and Interleukin-13 signaling;Interferon gamma signaling;Regulation of IFNG signaling;RUNX1 and FOXP3 control the development of regulatory T lymphocytes (Tregs);Gene and protein expression by JAK-STAT signaling after Interleukin-12 stimulation;Interleukin-1 processing;Pyroptosis;CLEC7A/inflammasome pathway;Interleukin-1 signaling;Purinergic signaling in leishmaniasis infection	disease linked to exposure;interacts with gene_protein;interacts with gene_protein	multiple sclerosis	pathway;exposure	'exposure_disease'	" MATCH (e:exposure)-[r1:exposure_disease]->(d:disease)
+WHERE d.name = 'multiple sclerosis'
+WITH e, collect(distinct r1.display_relation) as exposure_disease_relationships
+MATCH (e)-[r2:exposure_protein]->(p:gene_protein)
+WHERE p.name IN [x | x in LOWER(apoc.text.split(r, '|')) | r in exposure_disease_relationships]
+WITH e, collect(distinct r2.display_relation) as exposure_protein_relationships
+MATCH (p)-[r3:protein_pathway]->(pw:pathway)
+WHERE p.name IN [x | x in LOWER(apoc.text.split(r, '|')) | r in exposure_protein_relationships]
+RETURN DISTINCT pw.name as Pathway"	" MATCH (e:exposure)-[r1:exposure_disease]->(d:disease)
+WHERE d.name = 'multiple sclerosis'
+WITH e, collect(distinct r1.display_relation) as exposure_disease_relationships
+MATCH (e)-[r2:exposure_protein]->(p:gene_protein)
+WHERE p.name IN [x | x in LOWER(apoc.text.split(r, '|')) | r in exposure_disease_relationships]
+WITH e, collect(distinct r2.display_relation) as exposure_protein_relationships
+MATCH (p)-[r3:protein_pathway]->(pw:pathway)
+WHERE p.name IN [x | x in LOWER(apoc.text.split(r, '|')) | r in exposure_protein_relationships]
+RETURN DISTINCT pw.name as Pathway"		False
+3	What pathways do the exposures that can lead to atopic eczema interact with?	Immunoregulatory interactions between a Lymphoid and a non-Lymphoid cell;Integrin cell surface interactions;Interleukin-10 signaling;Interleukin-4 and Interleukin-13 signaling;Interferon gamma signaling	disease linked to exposure;interacts with gene_protein;interacts with gene_protein	atopic eczema	pathway;exposure	'exposure_disease'	" MATCH (e:exposure)-[r1:exposure_disease]->(d:disease)
+WHERE d.name = 'atopic eczema'
+MATCH (p:gene_protein)-[r2:anatomy_protein_present|anatomy_protein_absent]->(a:anatomy)
+WHERE a.name IN ['skin', 'epidermis']
+MATCH (p)-[r3:exposure_protein]->(e)
+MATCH (p)-[r4:protein_pathway]->(pw:pathway)
+RETURN pw.name AS Pathways"	" MATCH (e:exposure)-[r1:exposure_disease]->(d:disease)
+WHERE d.name = 'atopic eczema'
+MATCH (p:gene_protein)-[r2:anatomy_protein_present|anatomy_protein_absent]->(a:anatomy)
+WHERE a.name IN ['skin', 'epidermis']
+MATCH (p)-[r3:exposure_protein]->(e)
+MATCH (p)-[r4:protein_pathway]->(pw:pathway)
+RETURN pw.name AS Pathways"		False
+3	Which exposure can affect drugs that are approved for off-label-use for dermatitis?	Chlorpyrifos;glyphosate;Insecticides;Organophosphates;Pesticides;Lead;Tobacco Smoke Pollution	interacts with gene_protein;carrier;enzyme;target;transporter;off_label_use	dermatitis	exposure;drug	[]	" MATCH (drug:drug)-[indication:indication]->(derm:disease)<-[off_label_use:off_label_use]-(other_drug:drug)
+MATCH (exposure:exposure)-[affects:exposure_drug]->(other_drug)
+RETURN distinct(exposure.name)"	" MATCH (drug:drug)-[indication:indication]->(derm:disease)<-[off_label_use:off_label_use]-(other_drug:drug)
+MATCH (exposure:exposure)-[affects:exposure_drug]->(other_drug)
+RETURN distinct(exposure.name)"	" MATCH (drug:drug)-[indication:indication]->(derm:disease)<-[off_label_use:off_label_use]-(other_drug:drug)
+MATCH (exposure:exposure)-[affects:exposure_drug]->(other_drug)
+RETURN distinct(exposure.name)"	False
+3	Which exposure can affect drugs that are approved for off-label-use for heart disease?	Chlorpyrifos;glyphosate;Insecticides;Organophosphates;Pesticides;Lead;Tobacco Smoke Pollution	interacts with gene_protein;carrier;enzyme;target;transporter;off_label_use	heart disease	exposure;drug	"Generated Cypher Statement is not valid
+{code: Neo.ClientError.Statement.SyntaxError} {message: Type mismatch: heart_disease_affecting_exposure defined with conflicting type Boolean, Float, Integer, Number, Point, String, Duration, Date, Time, LocalTime, LocalDateTime, DateTime, List<Boolean>, List<Float>, List<Integer>, List<Number>, List<Point>, List<String>, List<Duration>, List<Date>, List<Time>, List<LocalTime>, List<LocalDateTime> or List<DateTime> (expected Node) (line 6, column 57 (offset: 467))
+""MATCH (drug:drug)-[contraindication:contraindication]->(heart_disease_affecting_exposure)""
+                                                         ^}"	" MATCH (drug:drug)-[indication:indication]->(heart_disease:disease)<-[off_label_use:off_label_use]-(other_disease:disease)
+WITH distinct other_disease.name as off_label_use_disease
+MATCH (exposure:exposure)-[affects:drug_effect]->(effect:effect_phenotype)
+WHERE effect.name IN ['heart_disease', 'coronary_artery_disease', 'myocardial_infarction']
+WITH distinct exposure.name as heart_disease_affecting_exposure
+MATCH (drug:drug)-[contraindication:contraindication]->(heart_disease_affecting_exposure)
+RETURN DISTINCT heart_disease_affecting_exposure.name as Exposure"	" MATCH (drug:drug)-[indication:indication]->(heart_disease:disease)<-[off_label_use:off_label_use]-(other_disease:disease)
+WITH distinct other_disease.name as off_label_use_disease
+MATCH (exposure:exposure)-[affects:drug_effect]->(effect:effect_phenotype)
+WHERE effect.name IN ['heart_disease', 'coronary_artery_disease', 'myocardial_infarction']
+WITH distinct exposure.name as heart_disease_affecting_exposure
+MATCH (drug:drug)-[contraindication:contraindication]->(heart_disease_affecting_exposure)
+RETURN DISTINCT heart_disease_affecting_exposure.name as Exposure"	" MATCH (drug:drug)-[indication:indication]->(heart_disease:disease)-[off_label_use:off_label_use]->(other_disease:disease)
+WITH distinct other_disease.name as off_label_use_disease
+MATCH (exposure:exposure)<-[affects:drug_effect]-(effect:effect_phenotype)
+WHERE effect.name IN ['heart_disease', 'coronary_artery_disease', 'myocardial_infarction']
+WITH distinct exposure.name as heart_disease_affecting_exposure
+MATCH (drug:drug)-[contraindication:contraindication]->(heart_disease_affecting_exposure)
+RETURN DISTINCT heart_disease_affecting_exposure.name as Exposure"	False
+3	Which drugs have synergistic interactions with drugs that are affected by proteins that CASP1 has protein-protein interactions with?	Methylprednisolone;Prednisone;Prednisolone;Hydrocortisone;Cortisone acetate;Hydrocortisone acetate;Dexamethasone;Zinc gluconate;Betamethasone;Natalizumab;Teriflunomide;Ozanimod;Triamcinolone	protein-protein interaction;carrier;enzyme;target;transporter;synergistic interaction	CASP1	drug;gene_protein	"Generated Cypher Statement is not valid
+{code: Neo.ClientError.Statement.SyntaxError} {message: PatternExpressions are not allowed to introduce new variables: 'protein_protein'. (line 5, column 24 (offset: 155))
+""WHERE (gene_protein1)-[protein_protein]->(gene_protein2)""
+                        ^}"	" MATCH (drug1)-[drug_drug]->(drug2)
+WHERE (drug2)-[:indication]->()
+WITH drug1, drug2
+MATCH (gene_protein1)-[protein_drug]->(drug3)
+WHERE (gene_protein1)-[protein_protein]->(gene_protein2)
+WITH distinct drug1, drug2, drug3
+MATCH (gene_protein2)-[anatomy_protein_present]->()
+WITH distinct drug1, drug2, drug3
+RETURN drug1.name AS Drug1, drug2.name AS Drug2, drug3.name AS Drug3"	" MATCH (drug1)-[drug_drug]->(drug2)
+WHERE (drug2)-[:indication]->()
+WITH drug1, drug2
+MATCH (gene_protein1)-[protein_drug]->(drug3)
+WHERE (gene_protein1)-[protein_protein]->(gene_protein2)
+WITH distinct drug1, drug2, drug3
+MATCH (gene_protein2)-[anatomy_protein_present]->()
+WITH distinct drug1, drug2, drug3
+RETURN drug1.name AS Drug1, drug2.name AS Drug2, drug3.name AS Drug3"	" MATCH (drug1)-[drug_drug]->(drug2)
+WHERE (drug2)-[:indication]->()
+WITH drug1, drug2
+MATCH (gene_protein1)-[protein_drug]->(drug3)
+WHERE (gene_protein1)-[protein_protein]->(gene_protein2)
+WITH distinct drug1, drug2, drug3
+MATCH (gene_protein2)-[anatomy_protein_present]->()
+WITH distinct drug1, drug2, drug3
+RETURN drug1.name AS Drug1, drug2.name AS Drug2, drug3.name AS Drug3"	False
+3	Which drugs have synergistic interactions with drugs that are affected by proteins that IL1B has protein-protein interactions with?	Methylprednisolone;Prednisone;Dalfampridine;Prednisolone;Hydrocortisone;Cortisone acetate;Hydrocortisone acetate;Dexamethasone;Zinc gluconate;Betamethasone;Triamcinolone	protein-protein interaction;carrier;enzyme;target;transporter;synergistic interaction	IL1B	drug;gene_protein	[]	" MATCH (drug1:drug)-[r1:drug_drug]->(drug2:drug)
+WHERE r1.display_relation = 'synergistic'
+MATCH (gene_protein1:gene_protein)-[r2:protein_drug]->(drug3:drug)
+MATCH (gene_protein2:gene_protein)-[r3:protein_protein]->(gene_protein1)
+WHERE gene_protein2.name = 'IL1B'
+RETURN distinct drug1.name, drug2.name"	" MATCH (drug1:drug)-[r1:drug_drug]->(drug2:drug)
+WHERE r1.display_relation = 'synergistic'
+MATCH (gene_protein1:gene_protein)-[r2:protein_drug]->(drug3:drug)
+MATCH (gene_protein2:gene_protein)-[r3:protein_protein]->(gene_protein1)
+WHERE gene_protein2.name = 'IL1B'
+RETURN distinct drug1.name, drug2.name"	" MATCH (drug1:drug)-[r1:drug_drug]->(drug2:drug)
+WHERE r1.display_relation = 'synergistic'
+MATCH (gene_protein1:gene_protein)-[r2:protein_drug]->(drug3:drug)
+MATCH (gene_protein2:gene_protein)-[r3:protein_protein]->(gene_protein1)
+WHERE gene_protein2.name = 'IL1B'
+RETURN distinct drug1.name, drug2.name"	False
+3	Which biological processes are affected by the gene APOE which are also affected by an exposure to something that is linked to multiple sclerosis?	cholesterol homeostasis;triglyceride metabolic process;cholesterol metabolic process;gene expression	interacts with biological process;interacts with biological process;disease linked to exposure	APOE;multiple sclerosis	biological process;gene_protein;exposure	"Generated Cypher Statement is not valid
+{code: Neo.ClientError.Statement.SyntaxError} {message: Unknown function 'apo_enrichment_ms' (line 3, column 8 (offset: 169))
+""WHERE (apo_enrichment_ms(e))""
+        ^}"	" MATCH (apoe:gene_protein {name: 'APOE'})-[p1:protein_bioprocess]->(bp1:biological_process)
+MATCH (e:exposure)-[e2:exposure_bioprocess]->(bp2:biological_process)
+WHERE (apo_enrichment_ms(e))
+WITH bp1, bp2
+MATCH (bp1)-[r:protein_bioprocess]->(bp2)
+RETURN r"	" MATCH (apoe:gene_protein {name: 'APOE'})-[p1:protein_bioprocess]->(bp1:biological_process)
+MATCH (e:exposure)-[e2:exposure_bioprocess]->(bp2:biological_process)
+WHERE (apo_enrichment_ms(e))
+WITH bp1, bp2
+MATCH (bp1)-[r:protein_bioprocess]->(bp2)
+RETURN r"	" MATCH (apoe:gene_protein {name: 'APOE'})-[p1:protein_bioprocess]->(bp1:biological_process)
+MATCH (e:exposure)-[e2:exposure_bioprocess]->(bp2:biological_process)
+WHERE (apo_enrichment_ms(e))
+WITH bp1, bp2
+MATCH (bp1)-[r:protein_bioprocess]->(bp2)
+RETURN r.name"	False
+3	Which biological processes are affected by the gene IL1B which are also affected by an exposure to something that is linked to multiple sclerosis?	inflammatory response;immune response	interacts with biological process;interacts with biological process;disease linked to exposure	IL1B;multiple sclerosis	biological process;gene_protein;exposure	"Generated Cypher Statement is not valid
+{code: Neo.ClientError.Statement.SyntaxError} {message: Invalid input ')': expected
+  ""!=""
+  ""%""
+  ""*""
+  ""+""
+  ""-""
+  ""/""
+  ""::""
+  ""<""
+  ""<=""
+  ""<>""
+  ""=""
+  ""=~""
+  "">""
+  "">=""
+  ""AND""
+  ""CALL""
+  ""CONTAINS""
+  ""CREATE""
+  ""DELETE""
+  ""DETACH""
+  ""ENDS""
+  ""FOREACH""
+  ""IN""
+  ""IS""
+  ""LOAD""
+  ""MATCH""
+  ""MERGE""
+  ""OPTIONAL""
+  ""OR""
+  ""REMOVE""
+  ""RETURN""
+  ""SET""
+  ""STARTS""
+  ""UNION""
+  ""UNWIND""
+  ""USE""
+  ""WITH""
+  ""XOR""
+  ""^""
+  <EOF> (line 3, column 112 (offset: 252))
+""WHERE (e)-[:disease_phenotype_positive]->(:disease)<-[:disease_disease]-(:disease {name: 'multiple sclerosis'}))""
+                                                                                                                ^}"	" MATCH (gene:gene_protein {name: 'IL1B'})-[p1:protein_bioprocess]->(bp:biological_process)
+MATCH (e:exposure)-[e2:exposure_bioprocess]->(bp)
+WHERE (e)-[:disease_phenotype_positive]->(:disease)<-[:disease_disease]-(:disease {name: 'multiple sclerosis'}))
+RETURN DISTINCT bp.name"	" MATCH (gene:gene_protein {name: 'IL1B'})-[p1:protein_bioprocess]->(bp:biological_process)
+MATCH (e:exposure)-[e2:exposure_bioprocess]->(bp)
+WHERE (e)-[:disease_phenotype_positive]->(:disease)<-[:disease_disease]-(:disease {name: 'multiple sclerosis'}))
+RETURN DISTINCT bp.name"	" MATCH (gene:gene_protein {name: 'IL1B'})-[p1:protein_bioprocess]->(bp:biological_process)
+MATCH (e:exposure)-[e2:exposure_bioprocess]->(bp)
+WHERE (e)-[:disease_phenotype_positive]->(:disease)<-[:disease_disease]-(:disease {name: 'multiple sclerosis'}))
+RETURN DISTINCT bp.name"	False
+3	What drugs should I not take for a disease that I got because exposure to Tobacco Smoke Pollution interacts with a protein relevant to that disease?	Ascorbic acid;Zinc gluconate;Methylprednisolone;Prednisone;Dalfampridine;Prednisolone;Hydrocortisone;Cortisone acetate;Hydrocortisone acetate;Dexamethasone;Betamethasone;Ozanimod;Triamcinolone;Tolvaptan;Nelarabine	contraindication;gene/protein associated with disease;interacts with gene_protein	Tobacco Smoke Pollution	drug;disease;exposure	[]	" MATCH (disease:disease)-[r1:disease_exposure]->(e:exposure {name: ""Tobacco Smoke Pollution""})-[r2:exposure_protein]->(p:gene_protein)
+MATCH (drug:drug)-[r3:contraindication]->(disease)
+WHERE r1.display_relation = ""Risk Factor"" AND r2.display_relation = ""Involved in"" AND r3.display_relation = ""Contraindicated for""
+RETURN drug"	" MATCH (disease:disease)-[r1:disease_exposure]->(e:exposure {name: ""Tobacco Smoke Pollution""})-[r2:exposure_protein]->(p:gene_protein)
+MATCH (drug:drug)-[r3:contraindication]->(disease)
+WHERE r1.display_relation = ""Risk Factor"" AND r2.display_relation = ""Involved in"" AND r3.display_relation = ""Contraindicated for""
+RETURN drug"	" MATCH (disease:disease)-[r1:disease_exposure]->(e:exposure {name: ""Tobacco Smoke Pollution""})-[r2:exposure_protein]->(p:gene_protein)
+MATCH (drug:drug)-[r3:contraindication]->(disease)
+WHERE r1.display_relation = ""Risk Factor"" AND r2.display_relation = ""Involved in"" AND r3.display_relation = ""Contraindicated for""
+RETURN drug.name"	False
+3	What drugs should I not take for a disease that I got because exposure to Lead interacts with a protein relevant to that disease?	Ascorbic acid;Zinc gluconate;Methylprednisolone;Prednisone;Prednisolone;Hydrocortisone;Cortisone acetate;Hydrocortisone acetate;Dexamethasone;Betamethasone;Ozanimod;Triamcinolone;Tolvaptan;Nelarabine	contraindication;gene/protein associated with disease;interacts with gene_protein	Lead	drug;disease;exposure	"Generated Cypher Statement is not valid
+{code: Neo.ClientError.Statement.SyntaxError} {message: Invalid input '(': expected ""+"" or ""-"" (line 2, column 49 (offset: 134))
+""WHERE e.display_relation = 'Lead' AND p.name IN (SELECT p2.name FROM (MATCH (d2)-[e2:disease_exposure]->(p2:gene_protein) WHERE d2.name = 'Disease Name') RETURN p2.name)""
+                                                 ^}"	" MATCH (d:disease)-[e:exposure_protein]->(p:gene_protein)<-[i:indication]-(drug:drug)
+WHERE e.display_relation = 'Lead' AND p.name IN (SELECT p2.name FROM (MATCH (d2)-[e2:disease_exposure]->(p2:gene_protein) WHERE d2.name = 'Disease Name') RETURN p2.name)
+RETURN DISTINCT drug"	" MATCH (d:disease)-[e:exposure_protein]->(p:gene_protein)<-[i:indication]-(drug:drug)
+WHERE e.display_relation = 'Lead' AND p.name IN (SELECT p2.name FROM (MATCH (d2)-[e2:disease_exposure]->(p2:gene_protein) WHERE d2.name = 'Disease Name') RETURN p2.name)"	" MATCH (d:disease)<-[e:exposure_protein]-(p:gene_protein)-[i:indication]->(drug:drug)
+WHERE e.display_relation = 'Lead' AND p.name IN (SELECT p2.name FROM (MATCH (d2)-[e2:disease_exposure]->(p2:gene_protein) WHERE d2.name = 'Disease Name') RETURN p2.name)"	False
+3	What side effects does Prednisone have that also occur when a protein is expressed that is influenced by exposure to Tobacco Smoke Pollution?	Memory impairment;Fever;Leukocytosis;Lethargy;Cardiomegaly;Nausea;Seizure;Vomiting	interacts with gene_protein;gene/protein associated with phenotype;side effect	Prednisone;Tobacco Smoke Pollution	gene_protein;exposure	"Generated Cypher Statement is not valid
+{code: Neo.ClientError.Statement.SyntaxError} {message: Variable `prednisone_side_effects` not defined (line 8, column 30 (offset: 427))
+""WHERE pp.display_relation IN prednisone_side_effects""
+                              ^}"	" MATCH (p:protein_drug)-[pd:protein_drug]->(d:drug)
+WHERE d.name = 'Prednisone'
+WITH p, collect(distinct(pd.display_relation)) as prednisone_side_effects
+MATCH (e:exposure)-[ep:exposure_protein]->(p2:gene_protein)
+WHERE e.name = 'Tobacco Smoke Pollution'
+WITH p2, collect(distinct(ep.display_relation)) as tobacco_smoke_effects
+MATCH (p3:gene_protein)-[pp:protein_phenotype]->(pe:effect_phenotype)
+WHERE pp.display_relation IN prednisone_side_effects
+WITH p3, pe
+MATCH (p4:gene_protein)-[tp:protein_disease]->(d2:disease)
+WHERE tp.display_relation IN tobacco_smoke_effects
+WITH p4, d2
+MATCH (p5:gene_protein)-[pp2:protein_phenotype]->(pe2:effect_phenotype)
+WHERE pp2.display_relation IN tp.display_relation
+WITH p5, pe2
+MATCH (p6:gene_protein)-[pp3:protein_drug]->(d3:drug)
+WHERE pp3.display_relation IN tobacco_smoke_effects
+WITH p6, d3
+MATCH (p7:gene_protein)-[pp4:protein_phenotype]->(pe3:effect_phenotype)
+WHERE pp4.display_relation IN pp3.display_relation
+WITH p7, pe3
+RETURN DISTINCT pe, pe2, pe3"	" MATCH (p:protein_drug)-[pd:protein_drug]->(d:drug)
+WHERE d.name = 'Prednisone'
+WITH p, collect(distinct(pd.display_relation)) as prednisone_side_effects
+MATCH (e:exposure)-[ep:exposure_protein]->(p2:gene_protein)
+WHERE e.name = 'Tobacco Smoke Pollution'
+WITH p2, collect(distinct(ep.display_relation)) as tobacco_smoke_effects
+MATCH (p3:gene_protein)-[pp:protein_phenotype]->(pe:effect_phenotype)
+WHERE pp.display_relation IN prednisone_side_effects
+WITH p3, pe
+MATCH (p4:gene_protein)-[tp:protein_disease]->(d2:disease)
+WHERE tp.display_relation IN tobacco_smoke_effects
+WITH p4, d2
+MATCH (p5:gene_protein)-[pp2:protein_phenotype]->(pe2:effect_phenotype)
+WHERE pp2.display_relation IN tp.display_relation
+WITH p5, pe2
+MATCH (p6:gene_protein)-[pp3:protein_drug]->(d3:drug)
+WHERE pp3.display_relation IN tobacco_smoke_effects
+WITH p6, d3
+MATCH (p7:gene_protein)-[pp4:protein_phenotype]->(pe3:effect_phenotype)
+WHERE pp4.display_relation IN pp3.display_relation
+WITH p7, pe3
+RETURN DISTINCT pe, pe2, pe3"	" MATCH (p:protein_drug)-[pd:protein_drug]->(d:drug)
+WHERE d.name = 'Prednisone'
+WITH p, collect(distinct(pd.display_relation)) as prednisone_side_effects
+MATCH (e:exposure)-[ep:exposure_protein]->(p2:gene_protein)
+WHERE e.name = 'Tobacco Smoke Pollution'
+WITH p2, collect(distinct(ep.display_relation)) as tobacco_smoke_effects
+MATCH (p3:gene_protein)-[pp:protein_phenotype]->(pe:effect_phenotype)
+WHERE pp.display_relation IN prednisone_side_effects
+WITH p3, pe
+MATCH (p4:gene_protein)-[tp:protein_disease]->(d2:disease)
+WHERE tp.display_relation IN tobacco_smoke_effects
+WITH p4, d2
+MATCH (p5:gene_protein)-[pp2:protein_phenotype]->(pe2:effect_phenotype)
+WHERE pp2.display_relation IN tp.display_relation
+WITH p5, pe2
+MATCH (p6:gene_protein)-[pp3:protein_drug]->(d3:drug)
+WHERE pp3.display_relation IN tobacco_smoke_effects
+WITH p6, d3
+MATCH (p7:gene_protein)-[pp4:protein_phenotype]->(pe3:effect_phenotype)
+WHERE pp4.display_relation IN pp3.display_relation
+WITH p7, pe3
+RETURN DISTINCT pe.name, pe2.name, pe3.name"	False
+3	What side effects does Dexamethasone have that also occur when a protein is expressed that is influenced by exposure to Tobacco Smoke Pollution?	Fever;Leukocytosis;Lethargy;Cardiomegaly;Nausea;Seizure;Vomiting	interacts with gene_protein;gene/protein associated with phenotype;side effect	Dexamethasone;Tobacco Smoke Pollution	gene_protein;exposure	'NoneType' object has no attribute 'group'	" MATCH (d:drug {name: ""Dexamethasone""})-[i:indication]->(e:effect_phenotype)
+MATCH (p:gene_protein)-[ep:exposure_protein {display_relation: ""Tobacco Smoke Pollution""}]->(e2:effect_phenotype)
+WHERE e.name = e2.name
+RETURN DISTINCT e.name AS side_effect"	" MATCH (d:drug {name: ""Dexamethasone""})-[i:indication]->(e:effect_phenotype)
+MATCH (p:gene_protein)-[ep:exposure_protein {display_relation: ""Tobacco Smoke Pollution""}]->(e2:effect_phenotype)
+WHERE e.name = e2.name
+RETURN DISTINCT e.name AS side_effect"		False
+3	What drugs can I take that are indicated for a disease whose phenotype is associated with the gene POMC?	Eculizumab	gene/protein associated with phenotype;phenotype present in disease;indication	POMC	drug;disease;phenotype;gene_protein	[]	" MATCH (d:drug)-[i:indication]->(do:disease)
+WHERE i.display_relation = ""indicated for""
+WITH d, do
+MATCH (p:gene_protein)-[pp:protein_phenotype]->(pe:effect_phenotype)
+WHERE pp.display_relation = ""associated with""
+WITH d, do, p, pe
+MATCH (do)-[dpe:disease_phenotype_positive]->(pe)
+WITH d, p
+RETURN d.name AS drug_name"	" MATCH (d:drug)-[i:indication]->(do:disease)
+WHERE i.display_relation = ""indicated for""
+WITH d, do
+MATCH (p:gene_protein)-[pp:protein_phenotype]->(pe:effect_phenotype)
+WHERE pp.display_relation = ""associated with""
+WITH d, do, p, pe
+MATCH (do)-[dpe:disease_phenotype_positive]->(pe)
+WITH d, p
+RETURN d.name AS drug_name"	" MATCH (d:drug)-[i:indication]->(do:disease)
+WHERE i.display_relation = ""indicated for""
+WITH d, do
+MATCH (p:gene_protein)-[pp:protein_phenotype]->(pe:effect_phenotype)
+WHERE pp.display_relation = ""associated with""
+WITH d, do, p, pe
+MATCH (do)-[dpe:disease_phenotype_positive]->(pe)
+WITH d, p
+RETURN d.name AS drug_name"	False
+3	What drugs can I take that are indicated for a disease whose phenotype is associated with the gene IFNG	Eculizumab	gene/protein associated with phenotype;phenotype present in disease;indication	IFNG	drug;disease;phenotype;gene_protein	"Generated Cypher Statement is not valid
+{code: Neo.ClientError.Statement.SyntaxError} {message: PatternExpressions are not allowed to introduce new variables: 'effect_phenotype'. (line 2, column 8 (offset: 69))
+""WHERE (effect_phenotype:effect_phenotype)<-[:protein_phenotype]-(gene_protein:gene_protein)""
+        ^}"	" MATCH (drug:drug)-[indication:indication]->(disease:disease)
+WHERE (effect_phenotype:effect_phenotype)-[:protein_phenotype]->(gene_protein:gene_protein)
+AND (gene_protein)-[:anatomy_protein_present]->(anatomy:anatomy)
+AND anatomy.name = ""IFNG""
+RETURN drug"	" MATCH (drug:drug)-[indication:indication]->(disease:disease)
+WHERE (effect_phenotype:effect_phenotype)-[:protein_phenotype]->(gene_protein:gene_protein)
+AND (gene_protein)-[:anatomy_protein_present]->(anatomy:anatomy)
+AND anatomy.name = ""IFNG""
+RETURN drug"	" MATCH (drug:drug)-[indication:indication]->(disease:disease)
+WHERE (effect_phenotype:effect_phenotype)<-[:protein_phenotype]-(gene_protein:gene_protein)
+AND (gene_protein)-[:anatomy_protein_present]->(anatomy:anatomy)
+AND anatomy.name = ""IFNG""
+RETURN drug.name"	False
+3	What drugs can I take that are approved for off-label-use for a disease that I got because exposure to Tobacco Smoke Pollution interacts with a protein relevant to that disease?	Methylprednisolone;Prednisone;Prednisolone;Hydrocortisone;Cortisone acetate;Dexamethasone;Betamethasone;Triamcinolone	off_label_use;gene/protein associated with disease;interacts with gene_protein	Tobacco Smoke Pollution	drug;disease;exposure	[]	" MATCH (drug:drug)-[indication:indication]->(disease1:disease)<-[disease_exposure:disease_exposure]-(exposure:exposure {name: ""Tobacco Smoke Pollution""})-[exposure_protein:exposure_protein]->(gene_protein:gene_protein)<-[protein_disease:protein_disease]-(disease2:disease),
+      (drug)-[off_label_use:off_label_use]->(disease3:disease)
+WHERE id(disease1) = id(disease2) AND id(disease1) = id(disease3)
+RETURN distinct(drug.name)"	" MATCH (drug:drug)-[indication:indication]->(disease1:disease)<-[disease_exposure:disease_exposure]-(exposure:exposure {name: ""Tobacco Smoke Pollution""})-[exposure_protein:exposure_protein]->(gene_protein:gene_protein)<-[protein_disease:protein_disease]-(disease2:disease),
+      (drug)-[off_label_use:off_label_use]->(disease3:disease)
+WHERE id(disease1) = id(disease2) AND id(disease1) = id(disease3)
+RETURN distinct(drug.name)"	" MATCH (drug:drug)-[indication:indication]->(disease1:disease)-[disease_exposure:disease_exposure]->(exposure:exposure {name: ""Tobacco Smoke Pollution""})-[exposure_protein:exposure_protein]->(gene_protein:gene_protein)-[protein_disease:protein_disease]->(disease2:disease),
+      (drug)-[off_label_use:off_label_use]->(disease3:disease)
+WHERE id(disease1) = id(disease2) AND id(disease1) = id(disease3)
+RETURN distinct(drug.name)"	False
+3	What drugs can I take that are approved for off-label-use for a disease that I got because exposure to Particulate Matter interacts with a protein relevant to that disease?	Methylprednisolone;Prednisone;Prednisolone;Hydrocortisone;Cortisone acetate;Dexamethasone;Betamethasone;Triamcinolone	off_label_use;gene/protein associated with disease;interacts with gene_protein	Particulate Matter	drug;disease;exposure	"Generated Cypher Statement is not valid
+{code: Neo.ClientError.Statement.SyntaxError} {message: PatternExpressions are not allowed to introduce new variables: 'contraindication'. (line 2, column 19 (offset: 79))
+""WHERE NOT (drug)-[contraindication:contraindication]->(disease)""
+                   ^}"	"
+```cypher
+MATCH (drug:drug)-[indication:indication]->(disease:disease)
+WHERE NOT (drug)-[contraindication:contraindication]->(disease)
+WITH drug, disease
+MATCH (drug)<-[off_label_use:off_label_use]-()
+WITH * WHERE off_label_use.display_relation = ""Approved""
+WITH drug, disease
+MATCH (exposure:exposure)-[exposure_protein:exposure_protein]->(protein:gene_protein)
+WHERE exposure.name = ""Particulate Matter""
+WITH * WHERE NOT (protein)<-[anatomy_protein_absent:anatomy_protein_absent]-()
+WITH drug, disease, protein
+MATCH (disease)-[disease_exposure:disease_exposure]->(exposure:exposure)
+WHERE exposure.name = ""Particulate Matter""
+WITH * WHERE NOT (protein)<-[protein_disease:protein_disease]-()
+WITH drug, protein
+MATCH (protein)-[protein_drug:protein_drug]->(drug)
+WHERE protein_drug.display_relation = ""Relevant""
+RETURN drug.name AS DrugName;
+```"	"MATCH (drug:drug)-[indication:indication]->(disease:disease)
+WHERE NOT (drug)-[contraindication:contraindication]->(disease)
+WITH drug, disease
+MATCH (drug)<-[off_label_use:off_label_use]-()
+WITH * WHERE off_label_use.display_relation = ""Approved""
+WITH drug, disease
+MATCH (exposure:exposure)-[exposure_protein:exposure_protein]->(protein:gene_protein)
+WHERE exposure.name = ""Particulate Matter""
+WITH * WHERE NOT (protein)<-[anatomy_protein_absent:anatomy_protein_absent]-()
+WITH drug, disease, protein
+MATCH (disease)-[disease_exposure:disease_exposure]->(exposure:exposure)
+WHERE exposure.name = ""Particulate Matter""
+WITH * WHERE NOT (protein)<-[protein_disease:protein_disease]-()
+WITH drug, protein
+MATCH (protein)-[protein_drug:protein_drug]->(drug)
+WHERE protein_drug.display_relation = ""Relevant""
+RETURN drug.name AS DrugName;"	"MATCH (drug:drug)-[indication:indication]->(disease:disease)
+WHERE NOT (drug)-[contraindication:contraindication]->(disease)
+WITH drug, disease
+MATCH (drug)<-[off_label_use:off_label_use]-()
+WITH * WHERE off_label_use.display_relation = ""Approved""
+WITH drug, disease
+MATCH (exposure:exposure)-[exposure_protein:exposure_protein]->(protein:gene_protein)
+WHERE exposure.name = ""Particulate Matter""
+WITH * WHERE NOT (protein)<-[anatomy_protein_absent:anatomy_protein_absent]-()
+WITH drug, disease, protein
+MATCH (disease)-[disease_exposure:disease_exposure]->(exposure:exposure)
+WHERE exposure.name = ""Particulate Matter""
+WITH * WHERE NOT (protein)<-[protein_disease:protein_disease]-()
+WITH drug, protein
+MATCH (protein)-[protein_drug:protein_drug]->(drug)
+WHERE protein_drug.display_relation = ""Relevant""
+RETURN drug.name AS DrugName;"	False

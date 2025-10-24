@@ -46,4 +46,4 @@ df_final['y_type'] = df_final['y_type'].str.replace('gene/protein','gene_protein
 df_final['x_type'] = df_final['x_type'].str.replace('effect/phenotype','effect_phenotype')
 df_final['y_type'] = df_final['y_type'].str.replace('effect/phenotype','effect_phenotype')
 
-df_final.to_csv(args.out_path + "two_hop_kg.csv")
+df_final.to_csv(args.out_dir + "two_hop_kg.csv")

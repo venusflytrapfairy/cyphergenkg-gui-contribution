@@ -1,0 +1,655 @@
+hop_nr	question	answer	extractable_relations	named_items	named_item_types	result	aimessage	parsed_cypher	checked_cypher	correct
+1	What are the names of the drugs that are contraindicated when a patient has multiple sclerosis?	Ascorbic acid;Zinc gluconate	contraindication	multiple sclerosis	drug	"Generated Cypher Statement is not valid
+{code: Neo.ClientError.Statement.SyntaxError} {message: Invalid input 'AND': expected
+  ""(""
+  "",""
+  ""CALL""
+  ""CREATE""
+  ""DELETE""
+  ""DETACH""
+  ""FOREACH""
+  ""LOAD""
+  ""MATCH""
+  ""MERGE""
+  ""OPTIONAL""
+  ""REMOVE""
+  ""RETURN""
+  ""SET""
+  ""UNION""
+  ""UNWIND""
+  ""USE""
+  ""USING""
+  ""WHERE""
+  ""WITH""
+  <EOF> (line 1, column 34 (offset: 33))
+""MATCH (drug)-[:INDICATION]->(ms) AND (drug)-[:CONTRADICATION]->(ms) RETURN drug.name;""
+                                  ^}"	"To answer this question, we need to query the graph database for drugs that have an indication relationship with multiple sclerosis and also have a contraindication relationship with multiple sclerosis. The resulting nodes will be the names of the drugs that are contraindicated in patients with multiple sclerosis.
+The generated Cypher statement is:
+MATCH (drug)-[:INDICATION]->(ms) AND (drug)-[:CONTRADICATION]->(ms) RETURN drug.name;"	MATCH (drug)-[:INDICATION]->(ms) AND (drug)-[:CONTRADICATION]->(ms) RETURN drug.name;	MATCH (drug)-[:INDICATION]->(ms) AND (drug)-[:CONTRADICATION]->(ms) RETURN drug.name;	False
+1	Which drugs are contraindicated when I have dermatitis?	Hydrocortisone;Cortisone acetate;Triamcinolone	contradindication	dermatitis	drug	'INDICATION'	"To answer this question, we need to find all drugs that are contraindicated for a patient with dermatitis. We can use the ""contraindication"" relationship in the schema to identify these drugs. Here is the Cypher statement:
+MATCH (drug)-[:INDICATION]->(disease) WHERE disease.name = 'dermatitis' AND (drug)-[:CONTRAINDICATION]->() RETURN drug.name
+The resulting nodes will be the names of drugs that are contraindicated for patients with dermatitis."	MATCH (drug)-[:INDICATION]->(disease) WHERE disease.name = 'dermatitis' AND (drug)-[:CONTRAINDICATION]->() RETURN drug.name		False
+1	Which drugs cause Alkalosis as a side effect?	Methylprednisolone;Prednisone	side effect	Alkalosis	drug	"Generated Cypher Statement is not valid
+{code: Neo.ClientError.Statement.SyntaxError} {message: Query cannot conclude with MATCH (must be a RETURN clause, an update clause, a unit subquery call, or a procedure call with no YIELD) (line 1, column 1 (offset: 0))
+""MATCH (drug)-[:INDICATION]->(Alkalosis)""
+ ^}"	"To answer this question, we need to find all drugs that have an indication relationship with Alkalosis. We can use the '[:indication]->' relation to do this. The resulting Cypher statement would look something like this:
+MATCH (drug)-[:INDICATION]->(Alkalosis)"	MATCH (drug)-[:INDICATION]->(Alkalosis)	MATCH (drug)-[:INDICATION]->(Alkalosis)	False
+1	Which drugs have Anxiety as side effect?	Methylprednisolone;Prednisone;Hydrocortisone;Dexamethasone;Betamethasone	side effect	Anxiety	drug	'INDICATION'	"To answer this question, we need to query the graph database using Cypher. The query should only return nodes that are specifically asked for in the question. We cannot use any other relationship types or properties than those provided in the schema. Here is the generated Cypher statement:
+MATCH (drug)-[:INDICATION]->(disease) WHERE disease.name = 'Anxiety' RETURN drug.name"	MATCH (drug)-[:INDICATION]->(disease) WHERE disease.name = 'Anxiety' RETURN drug.name		False
+1	Which genes are expressed in the eye?	CBLB;RBPJ;KCNJ10;SLC11A1;CLEC16A	expression present in anatomical structure	eye	gene_protein	'INDICATION'	"To answer this question, we need to find all nodes that have an ""anatomy"" property and are also connected to a node with a ""gene_protein"" property. The resulting Cypher statement would look something like this:
+MATCH (n:drug {name:""Drug A""})-[:INDICATION]->(d:disease) RETURN n.name, d.name
+This will return the name of the drug and the disease it is indicated for."	"MATCH (n:drug {name:""Drug A""})-[:INDICATION]->(d:disease) RETURN n.name, d.name"		False
+1	What genes are expressed in the nasopharynx?	RBPJ	expression present in anatomical structure	nasopharynx	gene_protein	[]	"To answer this question, we need to query the graph database using the appropriate relationship types and properties. The gene_protein node has a property called ""expression_location"" which can be used to filter nodes that have an expression location of ""nasopharynx"". Here is the Cypher statement:
+MATCH (gene_protein)-[:EXPRESSION_LOCATION]->(nasopharynx) RETURN gene_protein.name
+The resulting nodes will be those genes that are expressed in the nasopharynx."	MATCH (gene_protein)-[:EXPRESSION_LOCATION]->(nasopharynx) RETURN gene_protein.name	MATCH (gene_protein)-[:EXPRESSION_LOCATION]->(nasopharynx) RETURN gene_protein.name	False
+1	What proteins interact with GRB2?	CBLB;GC;IL7R;P2RX7;TNFRSF1A;VCAM1	protein-protein interaction	GRB2	gene_protein	[]	"To answer this question, we need to find nodes that are connected to GRB2 through an interaction relationship. We can use the following Cypher query:
+MATCH (grb2)-[:INTERACTS]->(protein) RETURN protein.name"	MATCH (grb2)-[:INTERACTS]->(protein) RETURN protein.name	MATCH (grb2)-[:INTERACTS]->(protein) RETURN protein.name	False
+1	What proteins interact with the protein KPNA2?	CBLB;IL7R;IL10;VCAM1	protein-protein interaction	KPNA2	gene_protein	'INTERACTS'	"To answer this question, we need to find all nodes in the graph that have a direct relationship with KPNA2. We can use the query ""MATCH (n:gene_protein)-[:INTERACTS]->(p:gene_protein) WHERE n.name = 'KPNA2'"". This will return all proteins that interact directly with KPNA2."	"To answer this question, we need to find all nodes in the graph that have a direct relationship with KPNA2. We can use the query ""MATCH (n:gene_protein)-[:INTERACTS]->(p:gene_protein) WHERE n.name = 'KPNA2'"". This will return all proteins that interact directly with KPNA2."		False
+1	What are off-label uses of Zinc gluconate?	methemoglobinemia;sulfhemoglobinemia;attention deficit-hyperactivity disorder;attention deficit hyperactivity disorder, inattentive type;gastroenteritis;acrodermatitis enteropathica	off_label_use	zinc gluconate		"Generated Cypher Statement is not valid
+{code: Neo.ClientError.Statement.SyntaxError} {message: Invalid input 'To': expected
+  ""ALTER""
+  ""CALL""
+  ""CREATE""
+  ""DEALLOCATE""
+  ""DELETE""
+  ""DENY""
+  ""DETACH""
+  ""DROP""
+  ""DRYRUN""
+  ""ENABLE""
+  ""FOREACH""
+  ""GRANT""
+  ""LOAD""
+  ""MATCH""
+  ""MERGE""
+  ""OPTIONAL""
+  ""REALLOCATE""
+  ""REMOVE""
+  ""RENAME""
+  ""RETURN""
+  ""REVOKE""
+  ""SET""
+  ""SHOW""
+  ""START""
+  ""STOP""
+  ""TERMINATE""
+  ""UNWIND""
+  ""USE""
+  ""USING""
+  ""WITH"" (line 1, column 1 (offset: 0))
+""To find off-label uses of Zinc gluconate, we can use the query ""MATCH (drug:Zinc gluconate)-[:INDICATION]->(disease)"". This will return all diseases that are indicated for Zinc gluconate.""
+ ^}"	"To find off-label uses of Zinc gluconate, we can use the query ""MATCH (drug:Zinc gluconate)-[:INDICATION]->(disease)"". This will return all diseases that are indicated for Zinc gluconate."	"To find off-label uses of Zinc gluconate, we can use the query ""MATCH (drug:Zinc gluconate)-[:INDICATION]->(disease)"". This will return all diseases that are indicated for Zinc gluconate."	"To find off-label uses of Zinc gluconate, we can use the query ""MATCH (drug:Zinc gluconate)-[:INDICATION]->(disease)"". This will return all diseases that are indicated for Zinc gluconate."	False
+1	What are off-label uses for Ascorbic acid?	Coronavinae infectious disease	off_label_use	Ascorbic acid		[]	"To answer this question, we need to find nodes that have an off-label use relationship with Ascorbic acid. The off-label use relationship is denoted by the display relation ""off_label_use"". We can then retrieve those nodes using Cypher. Here's the statement:
+MATCH (drug:AscorbicAcid)-[:OFF_LABEL_USE]->() RETURN drug"	MATCH (drug:AscorbicAcid)-[:OFF_LABEL_USE]->() RETURN drug	MATCH (drug:AscorbicAcid)-[:OFF_LABEL_USE]->() RETURN drug.name	False
+2	In which cellular components is a protein expressed that is associated with the Spasticity phenotype?	plasma membrane;cytoplasm;integral component of plasma membrane;membrane raft;actin cytoskeleton;glutamatergic synapse;mitochondrial outer membrane;integral component of presynaptic membrane;GABA-ergic synapse;growth cone;integral component of mitochondrial membrane	gene/protein associated with phenotype;interacts with cellular component	Spasticity	cellular component;gene_protein;effect_phenotype	"Generated Cypher Statement is not valid
+{code: Neo.ClientError.Statement.SyntaxError} {message: Unexpected end of input: expected CYPHER, EXPLAIN, PROFILE or Query (line 0, column 0 (offset: 1))
+""""
+ ^}"	To answer this question, we need to find all nodes in the graph that have an association with the Spasticity phenotype and then identify the cellular component where these nodes are located. The Cypher statement should only return the nodes that are specifically asked for in the question.			False
+2	In which cellular components is a protein expressed that is associated with Nausea?	cytoplasm;extracellular space;extracellular region;secretory granule;secretory granule lumen	gene/protein associated with phenotype;interacts with cellular component	Nausea	cellular component;gene_protein;effect_phenotype	"Generated Cypher Statement is not valid
+{code: Neo.ClientError.Statement.SyntaxError} {message: Variable `anatomy` not defined (line 1, column 79 (offset: 78))
+""MATCH (gene_protein)-[:ANATOMY_PROTEIN_PRESENT]->() RETURN gene_protein.name, anatomy.name;""
+                                                                               ^}"	"To answer this question, we need to find nodes in the graph database that have both ""gene_protein"" and ""anatomy_protein_present"". Then, we can use the relationship ""anatomy_protein_present"" to find the anatomical location of these proteins. Finally, we can use the relationship ""disease_phenotype_positive"" to identify the diseases associated with these proteins.
+The generated Cypher statement is:
+MATCH (gene_protein)-[:ANATOMY_PROTEIN_PRESENT]->() RETURN gene_protein.name, anatomy.name;"	MATCH (gene_protein)-[:ANATOMY_PROTEIN_PRESENT]->() RETURN gene_protein.name, anatomy.name;	MATCH (gene_protein)-[:ANATOMY_PROTEIN_PRESENT]->() RETURN gene_protein.name, anatomy.name;	False
+2	What side effects does a drug have that is indicated for Richter syndrome?	Abdominal distention;Abdominal pain;Adrenal insufficiency;Alkalosis;Alopecia;Alopecia of scalp;Anaphylactic shock;Poor appetite;Anxiety;Arrhythmia;Arthralgia;Hypertrophic cardiomyopathy;Corneal ulceration;Delusions;Inflammatory abnormality of the skin;Atopic dermatitis;Vertigo;Bruising susceptibility;Edema;Abnormality of the endocrine system;Seizure;Abnormality of the eye;Fatigue;Fever;Erythema;Recurrent fractures;Gastrointestinal hemorrhage;Glycosuria;Hallucinations;Headache;Cardiac arrest;Cardiomegaly;Congestive heart failure;Hepatomegaly;Hirsutism;Hypercholesterolemia;Hyperglycemia;Hypernatremia;Hyperthyroidism;Hypothyroidism;Abnormal joint morphology;Arthropathy;Lethargy;Leukocytosis;Nausea;Abnormal peripheral nervous system morphology;Polyneuropathy;Peripheral neuropathy;Avascular necrosis;Osteoporosis;Generalized osteoporosis;Pancreatitis;Optic neuritis;Papilledema;Paraplegia;Paresthesia;Peptic ulcer;Petechiae;Pruritus;Pulmonary edema;Facial erythema;Loss of consciousness;Syncope;Tachycardia;Telangiectasia;Thrombophlebitis;Vasculitis;Vomiting;Increased body weight;Agitation;Emotional lability;Mood swings;Mood changes;Dermal atrophy;EEG abnormality;Impaired glucose tolerance;Growth delay;Increased intracranial pressure;Muscle weakness;Tendon rupture;Striae distensae;Irregular menstruation;Malnutrition;Abnormality of the skin;Paraparesis;Myalgia;Polyphagia;Memory impairment;Ocular hypertension;Subcapsular cataract;Personality changes;Vertebral compression fractures;Myopathy;Lipoatrophy;Mania;Blurred vision;Scaling skin;Hyperactivity;Hyperkinetic movements;Bradycardia;Dementia;Facial edema;Hyperhidrosis;Dry skin	side effect;indication	Richter syndrome	drug	"Generated Cypher Statement is not valid
+{code: Neo.ClientError.Statement.SyntaxError} {message: Invalid input 'drug': expected
+  ""!=""
+  ""%""
+  ""*""
+  ""+""
+  ""-""
+  ""/""
+  ""::""
+  ""<""
+  ""<=""
+  ""<>""
+  ""=""
+  ""=~""
+  "">""
+  "">=""
+  ""AND""
+  ""CALL""
+  ""CONTAINS""
+  ""CREATE""
+  ""DELETE""
+  ""DETACH""
+  ""ENDS""
+  ""FOREACH""
+  ""IN""
+  ""IS""
+  ""LOAD""
+  ""MATCH""
+  ""MERGE""
+  ""OPTIONAL""
+  ""OR""
+  ""REMOVE""
+  ""RETURN""
+  ""SET""
+  ""STARTS""
+  ""UNION""
+  ""UNWIND""
+  ""USE""
+  ""WITH""
+  ""XOR""
+  ""^""
+  <EOF> (line 1, column 99 (offset: 98))
+""MATCH (drug:Drug)-[:INDICATION]->(disease:Disease) WHERE disease.name = 'Richter syndrome'.RETURN drug.name, disease.name, drug.side_effects.name""
+                                                                                                   ^}"	"To answer this question, we need to query the graph database with a Cypher statement that retrieves nodes and relationships related to the drug and Richter syndrome. The resulting nodes will be the side effects of the drug for Richter syndrome. Here's an example Cypher statement:
+MATCH (drug:Drug)-[:INDICATION]->(disease:Disease) WHERE disease.name = 'Richter syndrome'.RETURN drug.name, disease.name, drug.side_effects.name
+The resulting nodes will be the side effects of the drug for Richter syndrome."	MATCH (drug:Drug)-[:INDICATION]->(disease:Disease) WHERE disease.name = 'Richter syndrome'.RETURN drug.name, disease.name, drug.side_effects.name	MATCH (drug:Drug)-[:INDICATION]->(disease:Disease) WHERE disease.name = 'Richter syndrome'.RETURN drug.name, disease.name, drug.side_effects.name	False
+2	If I take drugs for dry eye syndrome, what side effects will they have?	Abdominal distention;Anaphylactic shock;Arrhythmia;Hypertrophic cardiomyopathy;Corneal ulceration;Atopic dermatitis;Bruising susceptibility;Edema;Inflammatory abnormality of the skin;Headache;Cardiac arrest;Cardiomegaly;Congestive heart failure;Hepatomegaly;Hirsutism;Hypernatremia;Abnormal joint morphology;Arthropathy;Keratitis;Mydriasis;Nausea;Abnormal peripheral nervous system morphology;Polyneuropathy;Peripheral neuropathy;Osteoporosis;Generalized osteoporosis;Pancreatitis;Optic neuritis;Papilledema;Paraplegia;Paresthesia;Peptic ulcer;Petechiae;Pulmonary edema;Seizure;Vertigo;Loss of consciousness;Syncope;Tachycardia;Thrombophlebitis;Vasculitis;Increased body weight;Hypokalemic alkalosis;Emotional lability;Mood swings;Mood changes;Avascular necrosis;Increased intracranial pressure;Muscle weakness;Tendon rupture;Striae distensae;Irregular menstruation;Paraparesis;Polyphagia;Ocular hypertension;Subcapsular cataract;Erythema;Personality changes;Vertebral compression fractures;Myopathy;Blurred vision;Bradycardia;Visual impairment;Pain;Hyperhidrosis;Dry skin	side effect;indication	dry eye syndrome	drug	"Generated Cypher Statement is not valid
+{code: Neo.ClientError.Statement.SyntaxError} {message: Invalid input 'disease': expected
+  ""!=""
+  ""%""
+  ""*""
+  ""+""
+  ""-""
+  ""/""
+  ""::""
+  ""<""
+  ""<=""
+  ""<>""
+  ""=""
+  ""=~""
+  "">""
+  "">=""
+  ""AND""
+  ""CALL""
+  ""CONTAINS""
+  ""CREATE""
+  ""DELETE""
+  ""DETACH""
+  ""ENDS""
+  ""FOREACH""
+  ""IN""
+  ""IS""
+  ""LOAD""
+  ""MATCH""
+  ""MERGE""
+  ""OPTIONAL""
+  ""OR""
+  ""REMOVE""
+  ""RETURN""
+  ""SET""
+  ""STARTS""
+  ""UNION""
+  ""UNWIND""
+  ""USE""
+  ""WITH""
+  ""XOR""
+  ""^""
+  <EOF> (line 1, column 135 (offset: 134))
+""MATCH (drug:Drug)-[:INDICATION]->(disease:Disease) WHERE drug.name = 'artificial tears' AND disease.name = 'dry eye syndrome'. RETURN disease.name, disease.description.name, drug.name, drug.description..name""
+                                                                                                                                       ^}"	"To answer this question, we need to query the graph database with a Cypher statement that retrieves nodes and relationships related to drug use and side effects. The statement should only return nodes that are specifically asked for in the question. Absolutely do not use the asterisk operator (*) in the cypher statement. It is a little star sign next to the relation. Do not use it!
+Here's an example of a Cypher statement that could answer this question:
+MATCH (drug:Drug)-[:INDICATION]->(disease:Disease) WHERE drug.name = 'artificial tears' AND disease.name = 'dry eye syndrome'. RETURN disease.name, disease.description, drug.name, drug.description."	MATCH (drug:Drug)-[:INDICATION]->(disease:Disease) WHERE drug.name = 'artificial tears' AND disease.name = 'dry eye syndrome'. RETURN disease.name, disease.description, drug.name, drug.description.	MATCH (drug:Drug)-[:INDICATION]->(disease:Disease) WHERE drug.name = 'artificial tears' AND disease.name = 'dry eye syndrome'. RETURN disease.name, disease.description.name, drug.name, drug.description..name	False
+2	In what anatomical structures is there no expression of proteins that interact with leukocyte migration?	cerebellar vermis	expression absent in anatomical structure;interacts with biological process	leukocyte migration	anatomy;gene_protein	"Generated Cypher Statement is not valid
+{code: Neo.ClientError.Statement.SyntaxError} {message: Invalid input 'To': expected
+  ""ALTER""
+  ""CALL""
+  ""CREATE""
+  ""DEALLOCATE""
+  ""DELETE""
+  ""DENY""
+  ""DETACH""
+  ""DROP""
+  ""DRYRUN""
+  ""ENABLE""
+  ""FOREACH""
+  ""GRANT""
+  ""LOAD""
+  ""MATCH""
+  ""MERGE""
+  ""OPTIONAL""
+  ""REALLOCATE""
+  ""REMOVE""
+  ""RENAME""
+  ""RETURN""
+  ""REVOKE""
+  ""SET""
+  ""SHOW""
+  ""START""
+  ""STOP""
+  ""TERMINATE""
+  ""UNWIND""
+  ""USE""
+  ""USING""
+  ""WITH"" (line 1, column 1 (offset: 0))
+""To answer this question, we need to find nodes in the graph that have no protein-protein interactions involving leukocyte migration. We can use the following Cypher statement: MATCH (n:Node)-[:INTERACTS]->(p:Protein) WHERE p.name IN (""leukocyte migration"") AND NOT EXISTS (n)-[:RELATED_TO]-(:Node) RETURN n.name.""
+ ^}"	"To answer this question, we need to find nodes in the graph that have no protein-protein interactions involving leukocyte migration. We can use the following Cypher statement: MATCH (n:Node)-[:INTERACTS]->(p:Protein) WHERE p.name IN (""leukocyte migration"") AND NOT EXISTS (n)-[:RELATED_TO]-(:Node) RETURN n.name.
+Explanation: The Cypher statement first matches nodes that interact with proteins involved in leukocyte migration using the IN statement. Then, it filters out those nodes that have a related node to them, which would indicate protein-protein interactions involving leukocyte migration. Finally, it returns only the names of the nodes that pass this filter."	"To answer this question, we need to find nodes in the graph that have no protein-protein interactions involving leukocyte migration. We can use the following Cypher statement: MATCH (n:Node)-[:INTERACTS]->(p:Protein) WHERE p.name IN (""leukocyte migration"") AND NOT EXISTS (n)-[:RELATED_TO]-(:Node) RETURN n.name."	"To answer this question, we need to find nodes in the graph that have no protein-protein interactions involving leukocyte migration. We can use the following Cypher statement: MATCH (n:Node)-[:INTERACTS]->(p:Protein) WHERE p.name IN (""leukocyte migration"") AND NOT EXISTS (n)-[:RELATED_TO]-(:Node) RETURN n.name."	False
+2	In what anatomical structures is there no expression of proteins that interact with cell migration?	vastus lateralis;cerebellar vermis	expression absent in anatomical structure;interacts with biological process	cell migration	anatomy;gene_protein	"Generated Cypher Statement is not valid
+{code: Neo.ClientError.Statement.SyntaxError} {message: Invalid input 'To': expected
+  ""ALTER""
+  ""CALL""
+  ""CREATE""
+  ""DEALLOCATE""
+  ""DELETE""
+  ""DENY""
+  ""DETACH""
+  ""DROP""
+  ""DRYRUN""
+  ""ENABLE""
+  ""FOREACH""
+  ""GRANT""
+  ""LOAD""
+  ""MATCH""
+  ""MERGE""
+  ""OPTIONAL""
+  ""REALLOCATE""
+  ""REMOVE""
+  ""RENAME""
+  ""RETURN""
+  ""REVOKE""
+  ""SET""
+  ""SHOW""
+  ""START""
+  ""STOP""
+  ""TERMINATE""
+  ""UNWIND""
+  ""USE""
+  ""USING""
+  ""WITH"" (line 1, column 1 (offset: 0))
+""To answer this question, we need to find nodes in the graph that have no protein-protein interactions related to cell migration. We can use the following Cypher statement: MATCH (n:gene_protein)-[:interacts]->(p:protein) WHERE n.name NOT IN [""cell migration""] RETURN n.name, p.name.""
+ ^}"	"To answer this question, we need to find nodes in the graph that have no protein-protein interactions related to cell migration. We can use the following Cypher statement: MATCH (n:gene_protein)-[:interacts]->(p:protein) WHERE n.name NOT IN [""cell migration""] RETURN n.name, p.name."	"To answer this question, we need to find nodes in the graph that have no protein-protein interactions related to cell migration. We can use the following Cypher statement: MATCH (n:gene_protein)-[:interacts]->(p:protein) WHERE n.name NOT IN [""cell migration""] RETURN n.name, p.name."	"To answer this question, we need to find nodes in the graph that have no protein-protein interactions related to cell migration. We can use the following Cypher statement: MATCH (n:gene_protein)-[:interacts]->(p:protein) WHERE n.name NOT IN [""cell migration""] RETURN n.name, p.name."	False
+2	What genes and biological processes does an exposure to Tobacco Smoke Pollution interact with?	regulation of blood pressure;triglyceride metabolic process;respiratory system process;gene expression;DNA methylation;spermatogenesis;cognition;regulation of DNA methylation;developmental growth;immune response;cholesterol metabolic process;behavior;lipid metabolic process;DNA methylation on cytosine within a CG sequence;inflammatory response;regulation of gene silencing by miRNA;regulation of respiratory gaseous exchange;DNA metabolic process;respiratory gaseous exchange by respiratory system;menopause;circulatory system process;mRNA methylation;feeding behavior;hypersensitivity;estrone secretion;alanine metabolic process;lactate metabolic process;IFNG;IL1B;ARNT;ATF6B;BNIP3L;DDB2;FTH1;GADD45A;RAD51;TP53;TXN;AHRR;CNTNAP2;CYP1A1;EXT1;GFI1;HLA-DPB2;MYO1G;RUNX1;TTC7B;F2RL3;SLC7A8;C11orf52;FRMD4A;IL1B;IFNG;IL4;TNF;SERPINE1	interacts with gene_protein;interacts with biological process	Tobacco Smoke Pollution	gene_protein;exposure;biological_process	"Generated Cypher Statement is not valid
+{code: Neo.ClientError.Statement.SyntaxError} {message: Invalid input 'OR': expected
+  ""(""
+  "",""
+  ""CALL""
+  ""CREATE""
+  ""DELETE""
+  ""DETACH""
+  ""FOREACH""
+  ""LOAD""
+  ""MATCH""
+  ""MERGE""
+  ""OPTIONAL""
+  ""REMOVE""
+  ""RETURN""
+  ""SET""
+  ""UNION""
+  ""UNWIND""
+  ""USE""
+  ""USING""
+  ""WHERE""
+  ""WITH""
+  <EOF> (line 1, column 56 (offset: 55))
+""MATCH (tsp:Tobacco_Smoke_Pollution)-[:EXPOSED]->(gene) OR MATCH (tsp:Tobacco_Smoke_Pollution)-[:EXPOSED]->(biological_process) RETURN gene.name, biological_process.name""
+                                                        ^}"	"To answer this question, we need to query the graph database for nodes that are related to ""Tobacco Smoke Pollution"" and have a relationship type of ""exposure"". The resulting nodes will be genes or biological processes that are affected by exposure to Tobacco Smoke Pollution.
+Here is an example Cypher statement:
+MATCH (tsp:Tobacco_Smoke_Pollution)-[:EXPOSED]->(gene) OR MATCH (tsp:Tobacco_Smoke_Pollution)-[:EXPOSED]->(biological_process) RETURN gene, biological_process
+The resulting nodes will be the genes and biological processes that are affected by exposure to Tobacco Smoke Pollution."	MATCH (tsp:Tobacco_Smoke_Pollution)-[:EXPOSED]->(gene) OR MATCH (tsp:Tobacco_Smoke_Pollution)-[:EXPOSED]->(biological_process) RETURN gene, biological_process	MATCH (tsp:Tobacco_Smoke_Pollution)-[:EXPOSED]->(gene) OR MATCH (tsp:Tobacco_Smoke_Pollution)-[:EXPOSED]->(biological_process) RETURN gene.name, biological_process.name	False
+2	What genes and biological processes does an exposure to Lead interact with?	regulation of blood pressure;gene expression;cognition;head development;regulation of DNA methylation;glucose metabolic process;mitochondrial DNA metabolic process;behavior;lipid metabolic process;DNA methylation on cytosine within a CG sequence;regulation of heart rate;memory;regulation of systemic arterial blood pressure;response to oxidative stress;psychomotor behavior;hemoglobin biosynthetic process;visual perception;developmental process involved in reproduction;metabolic process;regulation of humoral immune response mediated by circulating immunoglobulin;glomerular filtration;cortisol metabolic process;detection of oxidative stress;tissue homeostasis;social behavior;calcium ion homeostasis;heart contraction;humoral immune response;lymphocyte mediated immunity;transport;ethanolamine metabolic process;glutamate metabolic process;urea metabolic process;regulation of cortisol secretion;inositol metabolic process;DNA methylation involved in gamete generation;regulation of multicellular organism growth;regulation of amyloid-beta formation;regulation of genetic imprinting;positive regulation of multicellular organism growth;sensory perception of sound;homocysteine metabolic process;response to auditory stimulus;renal filtration;response to lead ion;detection of mechanical stimulus involved in sensory perception;cellular amine metabolic process;choline metabolic process;creatine metabolic process;brain development;ICAM1;ADAM9;LRPAP1;RTN4;APP;IL6;TNFRSF1B;CRP;ICAM1;H19;HYMAI;IGF2;PEG3;PLAGL1;MIR10A;MIR146A;MIR190B;MIR431;MIR651;IGF1;HEXB;B2M;MIR222;ALB;PON1	interacts with gene_protein;interacts with biological process	Lead	gene_protein;exposure;biological_process	'EXPOSURE'	"To answer this question, we need to query the graph database using the appropriate relationship types and properties. Based on the schema provided, we can generate a Cypher statement that will return nodes that are specifically asked for in the question. Here is the generated Cypher statement:
+MATCH (exposure)-[:EXPOSURE]->(gene_protein) WHERE (gene_protein)-[:ANATOMY_PROTEIN_PRESENT]->(anatomy) AND (gene_protein)-[:BIOLOGICAL_PROCESS]->(""biological process"") AND (exposure)-[:EXPOSURE_EXPOSURE]->(exposure) AND (exposure)-[:EXPOSURE_BIOPROCESS]->(biological_process)."	"MATCH (exposure)-[:EXPOSURE]->(gene_protein) WHERE (gene_protein)-[:ANATOMY_PROTEIN_PRESENT]->(anatomy) AND (gene_protein)-[:BIOLOGICAL_PROCESS]->(""biological process"") AND (exposure)-[:EXPOSURE_EXPOSURE]->(exposure) AND (exposure)-[:EXPOSURE_BIOPROCESS]->(biological_process)."		False
+2	With which pathways do proteins interact that are associated with sleep-wake disorder?	Interleukin-1 processing;Pyroptosis;CLEC7A/inflammasome pathway;Interleukin-10 signaling;Interleukin-4 and Interleukin-13 signaling;Interleukin-1 signaling;Purinergic signaling in leishmaniasis infection;Opioid Signalling;Androgen biosynthesis;Glucocorticoid biosynthesis;G-protein activation;Peptide hormone biosynthesis;Endogenous sterols;Peptide ligand-binding receptors;G alpha (s) signalling events;G alpha (i) signalling events;Defective ACTH causes obesity and POMCD;FOXO-mediated transcription of oxidative stress, metabolic and neuronal genes;ADORA2B mediated anti-inflammatory cytokines production	gene/protein associated with disease;interacts with pathway	sleep-wake disorder	pathway;gene_protein	"Generated Cypher Statement is not valid
+{code: Neo.ClientError.Statement.SyntaxError} {message: Unexpected end of input: expected CYPHER, EXPLAIN, PROFILE or Query (line 0, column 0 (offset: 1))
+""""
+ ^}"	Please provide the names of the proteins and their interactions, and I will generate a Cypher query to retrieve the desired information.			False
+2	With which pathways do proteins interact that are associated with sickle cell anemia?	Immunoregulatory interactions between a Lymphoid and a non-Lymphoid cell;Integrin cell surface interactions;Interleukin-4 and Interleukin-13 signaling;Interferon gamma signaling	gene/protein associated with disease;interacts with pathway	sickle cell anemia	pathway;gene_protein	"Generated Cypher Statement is not valid
+{code: Neo.ClientError.Statement.SyntaxError} {message: Variable `anatomy` not defined (line 1, column 78 (offset: 77))
+""MATCH (gene_protein)-[:ANATOMY_PROTEIN_ABSENT]->() RETURN gene_protein.name, anatomy.name""
+                                                                              ^}"	"To answer this question, we need to find nodes in the graph database that have both a gene_protein property and an anatomy_protein_absent property. We can use the following Cypher statement to achieve this:
+MATCH (gene_protein)-[:ANATOMY_PROTEIN_ABSENT]->() RETURN gene_protein.name, anatomy.name
+The resulting nodes will have both properties and thus be associated with sickle cell anemia."	MATCH (gene_protein)-[:ANATOMY_PROTEIN_ABSENT]->() RETURN gene_protein.name, anatomy.name	MATCH (gene_protein)-[:ANATOMY_PROTEIN_ABSENT]->() RETURN gene_protein.name, anatomy.name	False
+2	What are phenotypes that gene POMC is associated with that also occur in neuromyelitis optica?	Ocular pain;Nausea	gene/protein associated with phenotype;phenotype present in disease	POMC;neuromyelitis optica	phenotype;gene_protein	'Disease_Phenotype_Positive'	"To answer this question, we need to find nodes that have both ""gene_protein"" and ""disease_phenotype_positive"". We can use the following Cypher statement:
+MATCH (p:gene_protein)-[:Disease_Phenotype_Positive]->(d:disease) RETURN p.name, d.name"	MATCH (p:gene_protein)-[:Disease_Phenotype_Positive]->(d:disease) RETURN p.name, d.name		False
+2	What are phenotypes that gene IFNG is associated with that also occur in neuromyelitis optica?	Nausea	gene/protein associated with phenotype;phenotype present in disease	IFNG;neuromyelitis optica	phenotype;gene_protein	'Drug'	"To answer this question, we need to find nodes that have both ""gene_protein"" and ""disease_phenotype_positive"". We can use the following Cypher statement:
+MATCH (gene_protein)-[:Drug]->(disease) WHERE gene_protein.name = 'IFNG' AND disease.name IN ['neuromyelitis optica'] RETURN gene_protein.name, disease.name"	MATCH (gene_protein)-[:Drug]->(disease) WHERE gene_protein.name = 'IFNG' AND disease.name IN ['neuromyelitis optica'] RETURN gene_protein.name, disease.name		False
+2	What drugs should I take if I have a disease because of an exposure to Lead?	Methylprednisolone;Prednisone;Dalfampridine;Prednisolone;Hydrocortisone;Cortisone acetate;Hydrocortisone acetate;Dexamethasone;Betamethasone;Natalizumab;Teriflunomide;Ozanimod;Triamcinolone	indication;disease linked to exposure	lead	drug;exposure;disease	[]	"To answer this question, we need to find all drugs that are related to the exposure and disease. We can use the '[:indication]' relationship to find drugs that are indicated for the disease. Then, we can use the '[:contraindication]' relationship to find drugs that are contraindicated for the disease. Finally, we can use the '[:off_label_use]' relationship to find drugs that are off-label used for the disease.
+The generated Cypher statement is:
+MATCH (drug:Drug)-[:INDICATION]->(disease:Disease) RETURN drug.name, disease.name
+What do you think?"	MATCH (drug:Drug)-[:INDICATION]->(disease:Disease) RETURN drug.name, disease.name	MATCH (drug:Drug)-[:INDICATION]->(disease:Disease) RETURN drug.name, disease.name	False
+2	What drugs should I take if I have a disease because of an exposure to Tobacco Smoke Pollution?	Methylprednisolone;Prednisone;Dalfampridine;Prednisolone;Hydrocortisone;Cortisone acetate;Hydrocortisone acetate;Dexamethasone;Betamethasone;Natalizumab;Teriflunomide;Ozanimod;Triamcinolone	indication;disease linked to exposure	Tobacco Smoke Pollution	drug;exposure;disease	'EXPOSED'	"To answer this question, we need to find all nodes that are related to both ""disease"" and ""exposure"". Then, we can use the relationship ""off_label_use"" to find drugs that are related to both ""drug"" and ""off_label_use"". Finally, we can filter out any drug that is not a direct target of the query. The resulting Cypher statement should look something like this:
+MATCH (disease)-[:EXPOSED]->(exposure) AND (exposure)-[:OFF_LABEL_USE]->(drug) RETURN disease, exposure, drug
+The resulting nodes will be the diseases that are exposed to tobacco smoke pollution and can potentially be treated with off-label drugs."	MATCH (disease)-[:EXPOSED]->(exposure) AND (exposure)-[:OFF_LABEL_USE]->(drug) RETURN disease, exposure, drug		False
+2	What diseases are the diseases where Dalfampridine is contraindicated for related to?	brain disease	contraindication;related to disease	Dalfampridine	disease	"Generated Cypher Statement is not valid
+{code: Neo.ClientError.Statement.SyntaxError} {message: Invalid input 'To': expected
+  ""ALTER""
+  ""CALL""
+  ""CREATE""
+  ""DEALLOCATE""
+  ""DELETE""
+  ""DENY""
+  ""DETACH""
+  ""DROP""
+  ""DRYRUN""
+  ""ENABLE""
+  ""FOREACH""
+  ""GRANT""
+  ""LOAD""
+  ""MATCH""
+  ""MERGE""
+  ""OPTIONAL""
+  ""REALLOCATE""
+  ""REMOVE""
+  ""RENAME""
+  ""RETURN""
+  ""REVOKE""
+  ""SET""
+  ""SHOW""
+  ""START""
+  ""STOP""
+  ""TERMINATE""
+  ""UNWIND""
+  ""USE""
+  ""USING""
+  ""WITH"" (line 1, column 1 (offset: 0))
+""To answer this question, we need to find all the diseases that have a contraindication relationship with Dalfampridine. We can do this by using the query ""MATCH (drug:Dalfampridine)-[:CONTRAINDICATION]->(disease:Disease)."" This will return all the disease nodes that are related to Dalfampridine through a contraindication relationship.""
+ ^}"	"To answer this question, we need to find all the diseases that have a contraindication relationship with Dalfampridine. We can do this by using the query ""MATCH (drug:Dalfampridine)-[:CONTRAINDICATION]->(disease:Disease)."" This will return all the disease nodes that are related to Dalfampridine through a contraindication relationship."	"To answer this question, we need to find all the diseases that have a contraindication relationship with Dalfampridine. We can do this by using the query ""MATCH (drug:Dalfampridine)-[:CONTRAINDICATION]->(disease:Disease)."" This will return all the disease nodes that are related to Dalfampridine through a contraindication relationship."	"To answer this question, we need to find all the diseases that have a contraindication relationship with Dalfampridine. We can do this by using the query ""MATCH (drug:Dalfampridine)-[:CONTRAINDICATION]->(disease:Disease)."" This will return all the disease nodes that are related to Dalfampridine through a contraindication relationship."	False
+2	What diseases are the diseases where Morphine is contraindicated for related to?	multiple sclerosis;megalencephalic leukoencephalopathy with cysts;encephalopathy, acute, infection-induced;diabetic encephalopathy;hydrocephalus;brain compression;cerebral sarcoidosis;hepatic encephalopathy;visual pathway disease;central nervous system origin vertigo;cerebellar disease;olfactory nerve disease;thalamic disease;pituitary gland disease;disorder of optic chiasm;basal ganglia disease;epilepsy;mental disorder;subarachnoid hemorrhage (disease);central nervous system cyst (disease);migraine disorder;prion disease;delayed encephalopathy after acute carbon monoxide poisoning;cerebral malaria;akinetic mutism;Reye syndrome;brain edema;encephalomalacia;intracranial hypertension;intracranial hypotension;kernicterus;Wernicke encephalopathy;encephalopathy, recurrent, of childhood;progressive bulbar palsy;cerebrovascular disorder;disorder of medulla oblongata;brain inflammatory disease;narcolepsy-cataplexy syndrome;meningoencephalocele;cerebral sinovenous thrombosis;autoimmune encephalopathy with parasomnia and obstructive sleep apnea;neurometabolic disease;cerebral organic aciduria;narcolepsy without cataplexy;cerebral lipidosis with dementia;brain neoplasm;colpocephaly;corpus callosum agenesis of blepharophimosis robin type;corpus callosum dysgenesis X-linked recessive;corpus callosum dysgenesis cleft spasm;corpus callosum dysgenesis hypopituitarism;cerebral degeneration;brain injury;encephalopathy;cluster headache syndrome;cerebral cortex disease;midbrain disease;central nervous system disease	contraindication;related to disease	Morphine	disease	"Generated Cypher Statement is not valid
+{code: Neo.ClientError.Statement.SyntaxError} {message: Unexpected end of input: expected CYPHER, EXPLAIN, PROFILE or Query (line 0, column 0 (offset: 1))
+""""
+ ^}"	"To answer this question, we need to find all the diseases that have a contraindication relationship with Morphine. We can do this by using the query ""Morphine-[:contraindication]->(disease)"". This will return all the diseases that are contraindicated for Morphine."			False
+2	Which cellular components do the proteins an exposure to Lead affects interact with?	extracellular space;extracellular exosome;collagen-containing extracellular matrix;cell surface;plasma membrane;membrane;integral component of plasma membrane;external side of plasma membrane;membrane raft;focal adhesion;immunological synapse	interacts with gene_protein;interacts with cellular component	Lead	cellular component;gene_protein;exposure	'EXPOSED_TO'	"To answer this question, we need to find all nodes that are exposed to lead and then find the nodes that have a relationship with those nodes. In this case, we can use the relationship between exposure and cellular component to generate the Cypher statement. Here is an example of how to do it:
+MATCH (exposure)-[:EXPOSED_TO]->(cellular_component) RETURN cellular_component;"	MATCH (exposure)-[:EXPOSED_TO]->(cellular_component) RETURN cellular_component;		False
+2	Which cellular components do the proteins an exposure to Tobacco Smoke Pollution affects interact with?	extracellular space;extracellular region;cytosol;lysosome	interacts with gene_protein;interacts with cellular component	Tobacco Smoke Pollution	cellular component;gene_protein;exposure	[]	"To answer this question, we need to find nodes that are exposed to tobacco smoke pollution and have a relationship of interaction with a cellular component. We can use the following Cypher statement:
+MATCH (p:protein)-[:EXPOSED_TO]->(t:tobacco_smoke_pollution) RETURN p.name, t.name
+This will return all proteins that are exposed to tobacco smoke pollution and their interacting cellular components."	MATCH (p:protein)-[:EXPOSED_TO]->(t:tobacco_smoke_pollution) RETURN p.name, t.name	MATCH (p:protein)-[:EXPOSED_TO]->(t:tobacco_smoke_pollution) RETURN p.name, t.name	False
+2	What genes are associated with diseases that are linked to an exposure to Lead?	APOE;BCHE;CASP1;CBLB;CD6;CD40;CD58;CNR1;GC;HLA-DPB1;HLA-DQB1;HLA-DRA;HLA-DRB1;ICAM1;IRF8;IFNB1;IFNG;RBPJ;IL1B;IL1RN;IL2RA;IL7;IL7R;IL10;IL12A;IL17A;KCNJ10;MCAM;CLDN11;P2RX7;PDCD1;POMC;NECTIN2;SELE;SLC11A1;STAT4;TNFAIP3;TNFRSF1A;TYK2;VCAM1;VDR;TNFSF14;KIF1B;CLEC16A;NLRP3	gene/protein associated with disease;disease linked to exposure	Lead	gene_protein;disease,exposure	'EXPOSED'	"To answer this question, we need to find nodes in the graph database that have a relationship of ""exposure"" and also have a property of ""disease"". We can use the Cypher statement ""MATCH (n:exposure)-[:EXPOSED]->(d:disease) RETURN n.name, d.name"". This will return all nodes that are connected to a disease through an exposure relationship."	"To answer this question, we need to find nodes in the graph database that have a relationship of ""exposure"" and also have a property of ""disease"". We can use the Cypher statement ""MATCH (n:exposure)-[:EXPOSED]->(d:disease) RETURN n.name, d.name"". This will return all nodes that are connected to a disease through an exposure relationship."		False
+2	What genes are associated with diseases that are linked to an exposure to Mercury?	APOE;BCHE;CASP1;CBLB;CD6;CD40;CD58;CNR1;GC;HLA-DPB1;HLA-DQB1;HLA-DRA;HLA-DRB1;ICAM1;IRF8;IFNB1;IFNG;RBPJ;IL1B;IL1RN;IL2RA;IL7;IL7R;IL10;IL12A;IL17A;KCNJ10;MCAM;CLDN11;P2RX7;PDCD1;POMC;NECTIN2;SELE;SLC11A1;STAT4;TNFAIP3;TNFRSF1A;TYK2;VCAM1;VDR;TNFSF14;KIF1B;CLEC16A;NLRP3	gene/protein associated with disease;disease linked to exposure	Mercury	gene_protein;disease;exposure	"Generated Cypher Statement is not valid
+{code: Neo.ClientError.Statement.SyntaxError} {message: Invalid input 'To': expected
+  ""ALTER""
+  ""CALL""
+  ""CREATE""
+  ""DEALLOCATE""
+  ""DELETE""
+  ""DENY""
+  ""DETACH""
+  ""DROP""
+  ""DRYRUN""
+  ""ENABLE""
+  ""FOREACH""
+  ""GRANT""
+  ""LOAD""
+  ""MATCH""
+  ""MERGE""
+  ""OPTIONAL""
+  ""REALLOCATE""
+  ""REMOVE""
+  ""RENAME""
+  ""RETURN""
+  ""REVOKE""
+  ""SET""
+  ""SHOW""
+  ""START""
+  ""STOP""
+  ""TERMINATE""
+  ""UNWIND""
+  ""USE""
+  ""USING""
+  ""WITH"" (line 1, column 1 (offset: 0))
+""To answer this question, we need to find nodes that have both ""exposure"" and ""disease"" relationships. Then, we can use the ""IN"" operator to filter out the nodes that have a ""gene_protein"" property. Finally, we can use the ""MATCH"" operator to retrieve the gene names associated with each of these nodes. Here is the Cypher statement:""
+ ^}"	"To answer this question, we need to find nodes that have both ""exposure"" and ""disease"" relationships. Then, we can use the ""IN"" operator to filter out the nodes that have a ""gene_protein"" property. Finally, we can use the ""MATCH"" operator to retrieve the gene names associated with each of these nodes. Here is the Cypher statement:
+MATCH (n:exposure)-[:DISEASE]->(d) WHERE n.gene_protein IS NOT EMPTY RETURN d.name AS disease_name, n.name AS exposure_name, n.gene_protein.name AS gene_protein_name
+The resulting gene names will be the ones associated with diseases that are linked to an exposure to Mercury."	"To answer this question, we need to find nodes that have both ""exposure"" and ""disease"" relationships. Then, we can use the ""IN"" operator to filter out the nodes that have a ""gene_protein"" property. Finally, we can use the ""MATCH"" operator to retrieve the gene names associated with each of these nodes. Here is the Cypher statement:
+MATCH (n:exposure)-[:DISEASE]->(d) WHERE n.gene_protein IS NOT EMPTY RETURN d.name AS disease_name, n.name AS exposure_name, n.gene_protein.name AS gene_protein_name"	"To answer this question, we need to find nodes that have both ""exposure"" and ""disease"" relationships. Then, we can use the ""IN"" operator to filter out the nodes that have a ""gene_protein"" property. Finally, we can use the ""MATCH"" operator to retrieve the gene names associated with each of these nodes. Here is the Cypher statement:
+MATCH (n:exposure)-[:DISEASE]->(d) WHERE n.gene_protein IS NOT EMPTY RETURN d.name AS disease_name, n.name AS exposure_name, n.gene_protein.name AS gene_protein_name"	False
+3	What side effects of the drug Methylprednisolone are similar to the multiple sclerosis phenotype?	Emotional lability;Paresthesia;Muscle Weakness;Paraplegia;Optic neuritis;Nausea	side effect;phenotype present in disease;related to disease	Methylprednisolone;multiple sclerosis	drug;phenotype	'INDICATION'	"To answer this question, we need to find nodes that have a relationship with both Methylprednisolone and Multiple Sclerosis. We can use the query ""MATCH (drug)-[:INDICATION]->(disease) WHERE drug = 'Methylprednisolone' AND disease = 'Multiple Sclerosis'. Then, we need to find nodes that have a relationship with both the disease and the protein. We can use the query ""MATCH (disease)-[:Disease_Exposure]->(exposure) WHERE disease = 'Multiple Sclerosis' AND exposure = 'gene_protein'. Finally, we need to find nodes that have a relationship with both the gene and the protein. We can use the query ""MATCH (gene)-[:ANATOMY_PROTEIN_PRESENT]->(protein) WHERE gene = 'Multiple Sclerosis' AND protein = 'gene_protein'. The resulting nodes are the side effects of Methylprednisolone that are similar to Multiple Sclerosis."""	"To answer this question, we need to find nodes that have a relationship with both Methylprednisolone and Multiple Sclerosis. We can use the query ""MATCH (drug)-[:INDICATION]->(disease) WHERE drug = 'Methylprednisolone' AND disease = 'Multiple Sclerosis'. Then, we need to find nodes that have a relationship with both the disease and the protein. We can use the query ""MATCH (disease)-[:Disease_Exposure]->(exposure) WHERE disease = 'Multiple Sclerosis' AND exposure = 'gene_protein'. Finally, we need to find nodes that have a relationship with both the gene and the protein. We can use the query ""MATCH (gene)-[:ANATOMY_PROTEIN_PRESENT]->(protein) WHERE gene = 'Multiple Sclerosis' AND protein = 'gene_protein'. The resulting nodes are the side effects of Methylprednisolone that are similar to Multiple Sclerosis."""		False
+3	What side effects of the drug Prednisone are similar to the multiple sclerosis phenotype?	Paresthesia;Optic neuritis;Muscle weakness;Emotional lability;Nausea;Paraplegia	side effect;phenotype present in disease;related to disease	Methylprednisolone;neuromyelitis optica	drug;phenotype	"Generated Cypher Statement is not valid
+{code: Neo.ClientError.Statement.SyntaxError} {message: Invalid input 'disease': expected
+  ""!=""
+  ""%""
+  ""*""
+  ""+""
+  ""-""
+  ""/""
+  ""::""
+  ""<""
+  ""<=""
+  ""<>""
+  ""=""
+  ""=~""
+  "">""
+  "">=""
+  ""AND""
+  ""CALL""
+  ""CONTAINS""
+  ""CREATE""
+  ""DELETE""
+  ""DETACH""
+  ""ENDS""
+  ""FOREACH""
+  ""IN""
+  ""IS""
+  ""LOAD""
+  ""MATCH""
+  ""MERGE""
+  ""OPTIONAL""
+  ""OR""
+  ""REMOVE""
+  ""RETURN""
+  ""SET""
+  ""STARTS""
+  ""UNION""
+  ""UNWIND""
+  ""USE""
+  ""WITH""
+  ""XOR""
+  ""^""
+  <EOF> (line 1, column 131 (offset: 130))
+""MATCH (drug:Drug)-[:INDICATION]->(disease:Disease) WHERE disease.name = 'Multiple Sclerosis' AND drug.name = 'Prednisone'. RETURN disease.name, drug.name.""
+                                                                                                                                   ^}"	"To answer this question, we need to find nodes that have both ""drug"" and ""phenotype"" properties. Then, we can use a relationship query to find the nodes that have the ""disease_phenotype_positive"" property. The resulting Cypher statement is:
+MATCH (drug:Drug)-[:INDICATION]->(disease:Disease) WHERE disease.name = 'Multiple Sclerosis' AND drug.name = 'Prednisone'. RETURN disease, drug.name."	MATCH (drug:Drug)-[:INDICATION]->(disease:Disease) WHERE disease.name = 'Multiple Sclerosis' AND drug.name = 'Prednisone'. RETURN disease, drug.name.	MATCH (drug:Drug)-[:INDICATION]->(disease:Disease) WHERE disease.name = 'Multiple Sclerosis' AND drug.name = 'Prednisone'. RETURN disease.name, drug.name.	False
+3	Which drug is contraindicated in a disease that was linked to an exposure to something that interacts with the protein IFNG?	Ascorbic acid;Zinc gluconate;Methylprednisolone;Prednisone;Prednisolone;Hydrocortisone;Cortisone acetate;Hydrocortisone acetate;Dexamethasone;Betamethasone;Triamcinolone	contraindication;disease linked to exposure;interacts with gene_protein	IFNG	drug;disease;exposure;gene_protein	'CONTRAINDICATION'	"To answer this question, we need to find all drugs that are contraindicated for a specific disease. We can use the relationship between disease and contraindication to achieve this. The query should only return nodes that have the property ""disease"" and the relationship ""contraindication"". Then, we can filter out the nodes that do not have the property ""exposure_protein"" which is linked to IFNG protein. Finally, we need to find the drug node that has the relationship ""drug_drug"" with the drug node that has the property ""name"" equal to the name of the drug that is contraindicated for the disease. The resulting Cypher statement should look like this:
+MATCH (disease)-[:CONTRAINDICATION]->(drug) WHERE (disease).name = 'Disease A' AND (drug).name = 'Drug B' RETURN drug
+Note that we are using the ""where"" clause to filter out nodes based on their properties."	MATCH (disease)-[:CONTRAINDICATION]->(drug) WHERE (disease).name = 'Disease A' AND (drug).name = 'Drug B' RETURN drug		False
+3	Which drug is contraindicated in a disease that was linked to an exposure to something that interacts with the protein IL1B?	Ascorbic acid;Zinc gluconate;Methylprednisolone;Prednisone;Prednisolone;Hydrocortisone;Cortisone acetate;Hydrocortisone acetate;Dexamethasone;Betamethasone;Triamcinolone	contraindication;disease linked to exposure;interacts with gene_protein	IL1B	drug;disease;exposure;gene_protein	"Generated Cypher Statement is not valid
+{code: Neo.ClientError.Statement.SyntaxError} {message: Invalid input 'The': expected
+  ""ALTER""
+  ""CALL""
+  ""CREATE""
+  ""DEALLOCATE""
+  ""DELETE""
+  ""DENY""
+  ""DETACH""
+  ""DROP""
+  ""DRYRUN""
+  ""ENABLE""
+  ""FOREACH""
+  ""GRANT""
+  ""LOAD""
+  ""MATCH""
+  ""MERGE""
+  ""OPTIONAL""
+  ""REALLOCATE""
+  ""REMOVE""
+  ""RENAME""
+  ""RETURN""
+  ""REVOKE""
+  ""SET""
+  ""SHOW""
+  ""START""
+  ""STOP""
+  ""TERMINATE""
+  ""UNWIND""
+  ""USE""
+  ""USING""
+  ""WITH"" (line 1, column 1 (offset: 0))
+""The answer is (drug) which has a relationship of contraindication with the disease and is also related to the exposure through the protein IL1B. The Cypher statement would be: MATCH (drug)-[:contraindication]->(disease) AND (drug)-[:exposure_protein]->(IL1B).""
+ ^}"	The answer is (drug) which has a relationship of contraindication with the disease and is also related to the exposure through the protein IL1B. The Cypher statement would be: MATCH (drug)-[:contraindication]->(disease) AND (drug)-[:exposure_protein]->(IL1B).	The answer is (drug) which has a relationship of contraindication with the disease and is also related to the exposure through the protein IL1B. The Cypher statement would be: MATCH (drug)-[:contraindication]->(disease) AND (drug)-[:exposure_protein]->(IL1B).	The answer is (drug) which has a relationship of contraindication with the disease and is also related to the exposure through the protein IL1B. The Cypher statement would be: MATCH (drug)-[:contraindication]->(disease) AND (drug)-[:exposure_protein]->(IL1B).	False
+3	What pathways do the exposures that can lead to multiple sclerosis interact with?	Immunoregulatory interactions between a Lymphoid and a non-Lymphoid cell;Integrin cell surface interactions;Interleukin-10 signaling;Interleukin-4 and Interleukin-13 signaling;Interferon gamma signaling;Regulation of IFNG signaling;RUNX1 and FOXP3 control the development of regulatory T lymphocytes (Tregs);Gene and protein expression by JAK-STAT signaling after Interleukin-12 stimulation;Interleukin-1 processing;Pyroptosis;CLEC7A/inflammasome pathway;Interleukin-1 signaling;Purinergic signaling in leishmaniasis infection	disease linked to exposure;interacts with gene_protein;interacts with gene_protein	multiple sclerosis	pathway;exposure	'INDICATION'	"To answer this question, we need to find all exposures that are related to multiple sclerosis using the indication and contraindication relationships. Then, we need to find all drugs that have an off-label use relationship with multiple sclerosis. Finally, we can query the pathways that these drugs interact with using the drug_drug and drug_effect relationships. The resulting Cypher statement is:
+MATCH (exposure)-[:INDICATION]->(disease) WHERE disease = 'Multiple Sclerosis'.
+MATCH (drug)-[:OFF_LABEL_USE]->(disease) WHERE disease = 'Multiple Sclerosis'.
+RETURN drug.name, drug_drug[drug].name, drug_effect[drug].name, drug_pathway[drug].name."	"MATCH (exposure)-[:INDICATION]->(disease) WHERE disease = 'Multiple Sclerosis'.
+MATCH (drug)-[:OFF_LABEL_USE]->(disease) WHERE disease = 'Multiple Sclerosis'.
+RETURN drug.name, drug_drug[drug].name, drug_effect[drug].name, drug_pathway[drug].name."		False
+3	What pathways do the exposures that can lead to atopic eczema interact with?	Immunoregulatory interactions between a Lymphoid and a non-Lymphoid cell;Integrin cell surface interactions;Interleukin-10 signaling;Interleukin-4 and Interleukin-13 signaling;Interferon gamma signaling	disease linked to exposure;interacts with gene_protein;interacts with gene_protein	atopic eczema	pathway;exposure	"Generated Cypher Statement is not valid
+{code: Neo.ClientError.Statement.SyntaxError} {message: Invalid input 'e': expected
+  ""!=""
+  ""%""
+  ""*""
+  ""+""
+  ""-""
+  ""/""
+  ""::""
+  ""<""
+  ""<=""
+  ""<>""
+  ""=""
+  ""=~""
+  "">""
+  "">=""
+  ""AND""
+  ""CALL""
+  ""CONTAINS""
+  ""CREATE""
+  ""DELETE""
+  ""DETACH""
+  ""ENDS""
+  ""FOREACH""
+  ""IN""
+  ""IS""
+  ""LOAD""
+  ""MATCH""
+  ""MERGE""
+  ""OPTIONAL""
+  ""OR""
+  ""REMOVE""
+  ""RETURN""
+  ""SET""
+  ""STARTS""
+  ""UNION""
+  ""UNWIND""
+  ""USE""
+  ""WITH""
+  ""XOR""
+  ""^""
+  <EOF> (line 1, column 88 (offset: 87))
+""MATCH (e) WHERE (e)-[:EXPOSURE]->(disease) AND (disease).name = ""atopic_eczema"".RETURN e.id.name, e.display_relation.name, d.name, d.display_relation..name""
+                                                                                        ^}"	"To answer this, we need to find all exposures that are related to atopic eczema using the 'exposure_disease' relationship. Then, we need to find all pathways that these exposures interact with using the 'pathway' relationship. The resulting Cypher statement is:
+MATCH (e) WHERE (e)-[:EXPOSURE]->(disease) AND (disease).name = ""atopic_eczema"".RETURN e.id, e.display_relation, d.name, d.display_relation.
+Explanation: The query first identifies all exposures that are related to atopic eczema using the 'exposure_disease' relationship. Then, it finds all pathways that these exposures interact with using the 'pathway' relationship. Finally, it returns the ID of each exposure, its display relation, the disease name, and the disease display relation."	"MATCH (e) WHERE (e)-[:EXPOSURE]->(disease) AND (disease).name = ""atopic_eczema"".RETURN e.id, e.display_relation, d.name, d.display_relation."	"MATCH (e) WHERE (e)-[:EXPOSURE]->(disease) AND (disease).name = ""atopic_eczema"".RETURN e.id.name, e.display_relation.name, d.name, d.display_relation..name"	False
+3	Which exposure can affect drugs that are approved for off-label-use for dermatitis?	Chlorpyrifos;glyphosate;Insecticides;Organophosphates;Pesticides;Lead;Tobacco Smoke Pollution	interacts with gene_protein;carrier;enzyme;target;transporter;off_label_use	dermatitis	exposure;drug	'INDICATION'	"To answer this question, we need to find nodes that have an exposure relationship with a drug that has an off-label use and also have the property ""dermatitis"". The resulting Cypher statement is:
+MATCH (drug)-[:INDICATION]->(disease) WHERE disease.name = 'Dermatitis' AND drug.off_label_use = true;
+RETURN drug.name, disease.name;"	"MATCH (drug)-[:INDICATION]->(disease) WHERE disease.name = 'Dermatitis' AND drug.off_label_use = true;
+RETURN drug.name, disease.name;"		False
+3	Which exposure can affect drugs that are approved for off-label-use for heart disease?	Chlorpyrifos;glyphosate;Insecticides;Organophosphates;Pesticides;Lead;Tobacco Smoke Pollution	interacts with gene_protein;carrier;enzyme;target;transporter;off_label_use	heart disease	exposure;drug	'INDICATION'	"To answer this question, we need to find nodes that have an indication relationship with a drug and also have an off_label_use relationship with the same drug. We can use the following Cypher statement:
+MATCH (drug)-[:INDICATION]->(drug) AND (drug)-[:OFF_LABEL_USE]->(drug) RETURN drug.name"	MATCH (drug)-[:INDICATION]->(drug) AND (drug)-[:OFF_LABEL_USE]->(drug) RETURN drug.name		False
+3	Which drugs have synergistic interactions with drugs that are affected by proteins that CASP1 has protein-protein interactions with?	Methylprednisolone;Prednisone;Prednisolone;Hydrocortisone;Cortisone acetate;Hydrocortisone acetate;Dexamethasone;Zinc gluconate;Betamethasone;Natalizumab;Teriflunomide;Ozanimod;Triamcinolone	protein-protein interaction;carrier;enzyme;target;transporter;synergistic interaction	CASP1	drug;gene_protein	"Generated Cypher Statement is not valid
+{code: Neo.ClientError.Statement.SyntaxError} {message: Invalid input 'INTERACTIONS': expected
+  ""!=""
+  ""%""
+  ""*""
+  ""+""
+  ""-""
+  ""/""
+  ""::""
+  ""<""
+  ""<=""
+  ""<>""
+  ""=""
+  ""=~""
+  "">""
+  "">=""
+  ""AND""
+  ""CALL""
+  ""CONTAINS""
+  ""CREATE""
+  ""DELETE""
+  ""DETACH""
+  ""ENDS""
+  ""FOREACH""
+  ""IN""
+  ""IS""
+  ""LOAD""
+  ""MATCH""
+  ""MERGE""
+  ""OPTIONAL""
+  ""OR""
+  ""REMOVE""
+  ""RETURN""
+  ""SET""
+  ""STARTS""
+  ""UNION""
+  ""UNWIND""
+  ""USE""
+  ""WITH""
+  ""XOR""
+  ""^""
+  <EOF> (line 1, column 110 (offset: 109))
+""MATCH (drug)-[:INDICATION]->(other_drug) WHERE other_drug.name IN [""CASP1""] AND (other_drug).protein-protein INTERACTIONS WITH CASP1 RETURN drug.name""
+                                                                                                              ^}"	"To answer this question, we need to find nodes that are connected to both CASP1 and the drug. We can use the relationship ""indication"" to find drugs that have a synergistic interaction with another drug. Then, we can use the relationship ""protein-protein interactions"" to filter out proteins that interact with CASP1. Finally, we need to find nodes that are connected to both the drug and the protein. The resulting Cypher statement is:
+MATCH (drug)-[:INDICATION]->(other_drug) WHERE other_drug.name IN [""CASP1""] AND (other_drug).protein-protein INTERACTIONS WITH CASP1 RETURN drug.name"	"MATCH (drug)-[:INDICATION]->(other_drug) WHERE other_drug.name IN [""CASP1""] AND (other_drug).protein-protein INTERACTIONS WITH CASP1 RETURN drug.name"	"MATCH (drug)-[:INDICATION]->(other_drug) WHERE other_drug.name IN [""CASP1""] AND (other_drug).protein-protein INTERACTIONS WITH CASP1 RETURN drug.name"	False
+3	Which drugs have synergistic interactions with drugs that are affected by proteins that IL1B has protein-protein interactions with?	Methylprednisolone;Prednisone;Dalfampridine;Prednisolone;Hydrocortisone;Cortisone acetate;Hydrocortisone acetate;Dexamethasone;Zinc gluconate;Betamethasone;Triamcinolone	protein-protein interaction;carrier;enzyme;target;transporter;synergistic interaction	IL1B	drug;gene_protein	'PROTEIN_PROTEIN'	"To answer this question, we need to find nodes that are connected to both IL1B and the drug nodes. We can use the relationship ""indication"" to find drugs that have a synergistic interaction with another drug. Then, we can use the relationship ""protein-protein interactions"" to filter out proteins that interact with both IL1B and the drug nodes. Finally, we can use the relationship ""drug_effect"" to find the effect of the combination of drugs on the disease. The resulting Cypher statement is:
+MATCH (il1b:gene_protein)-[:PROTEIN_PROTEIN]->(drug:drug) WHERE il1b IN V(drug) AND drug IN V(effect_phenotype) RETURN drug, effect_phenotype"	MATCH (il1b:gene_protein)-[:PROTEIN_PROTEIN]->(drug:drug) WHERE il1b IN V(drug) AND drug IN V(effect_phenotype) RETURN drug, effect_phenotype		False
+3	Which biological processes are affected by the gene APOE which are also affected by an exposure to something that is linked to multiple sclerosis?	cholesterol homeostasis;triglyceride metabolic process;cholesterol metabolic process;gene expression	interacts with biological process;interacts with biological process;disease linked to exposure	APOE;multiple sclerosis	biological process;gene_protein;exposure	"Generated Cypher Statement is not valid
+{code: Neo.ClientError.Statement.SyntaxError} {message: Variable `biological_process` not defined (line 5, column 37 (offset: 211))
+""RETURN exposure.name, disease.name, biological_process.name""
+                                     ^}"	"To answer this question, we need a Cypher query that returns nodes that have both APOE and an exposure. We can use the relationship between APOE and disease to find the diseases associated with APOE, then use the relationship between disease and exposure to find the exposures linked to those diseases. Finally, we can use the relationship between exposure and biological process to find the biological processes affected by both APOE and the exposure. Here is an example query:
+MATCH (apoe:APOE)-[:INDIVIDUAL]->()
+WHERE apoe.name IN [""3892"", ""3893""]
+MATCH (exposure:EXPOSURE)-[:INDICATED]->(disease:DISEASE)
+WHERE disease.name IN [""Multiple Sclerosis""]
+RETURN exposure.name, disease.name, biological_process.name
+The query returns the names of the exposures and diseases that are linked to APOE, along with their associated biological processes."	"MATCH (apoe:APOE)-[:INDIVIDUAL]->()
+WHERE apoe.name IN [""3892"", ""3893""]
+MATCH (exposure:EXPOSURE)-[:INDICATED]->(disease:DISEASE)
+WHERE disease.name IN [""Multiple Sclerosis""]
+RETURN exposure.name, disease.name, biological_process.name"	"MATCH (apoe:APOE)-[:INDIVIDUAL]->()
+WHERE apoe.name IN [""3892"", ""3893""]
+MATCH (exposure:EXPOSURE)-[:INDICATED]->(disease:DISEASE)
+WHERE disease.name IN [""Multiple Sclerosis""]
+RETURN exposure.name, disease.name, biological_process.name"	False
+3	Which biological processes are affected by the gene IL1B which are also affected by an exposure to something that is linked to multiple sclerosis?	inflammatory response;immune response	interacts with biological process;interacts with biological process;disease linked to exposure	IL1B;multiple sclerosis	biological process;gene_protein;exposure	'EXPOSED'	"To answer this question, we need to find nodes in the graph database that have both IL1B and an exposure relationship. We can use the following Cypher statement:
+MATCH (il1b:gene_protein)-[:EXPOSED]->(exposure) RETURN il1b.name, exposure.name
+This will return the names of the nodes that have both IL1B and an exposure relationship."	MATCH (il1b:gene_protein)-[:EXPOSED]->(exposure) RETURN il1b.name, exposure.name		False
+3	What drugs should I not take for a disease that I got because exposure to Tobacco Smoke Pollution interacts with a protein relevant to that disease?	Ascorbic acid;Zinc gluconate;Methylprednisolone;Prednisone;Dalfampridine;Prednisolone;Hydrocortisone;Cortisone acetate;Hydrocortisone acetate;Dexamethasone;Betamethasone;Ozanimod;Triamcinolone;Tolvaptan;Nelarabine	contraindication;gene/protein associated with disease;interacts with gene_protein	Tobacco Smoke Pollution	drug;disease;exposure	"Generated Cypher Statement is not valid
+{code: Neo.ClientError.Statement.SyntaxError} {message: Invalid input '[': expected ""+"" or ""-"" (line 2, column 17 (offset: 67))
+""WHERE (disease)-[:INTERACTS WITH]->(protein:Protein) AND (protein)-[:INTERACTS WITH]->(drug)""
+                 ^}"	"To answer this question, we need to find all the proteins that are relevant to the disease and then identify any drug-protein interactions. We can use the ""drug-interacting_protein"" relationship to find these interactions. Then, we can check if there is a protein that interacts with both the disease and the drug. If so, we should avoid taking that drug for that disease.
+The generated Cypher statement would look something like this:
+MATCH (drug:Drug)-[:INDICATION]->(disease:Disease)
+WHERE (disease)-[:INTERACTS WITH]->(protein:Protein) AND (protein)-[:INTERACTS WITH]->(drug)
+RETURN drug.name, disease.name, protein.name
+The resulting Cypher statement would list all the drugs that interact with the proteins relevant to the disease."	"MATCH (drug:Drug)-[:INDICATION]->(disease:Disease)
+WHERE (disease)-[:INTERACTS WITH]->(protein:Protein) AND (protein)-[:INTERACTS WITH]->(drug)
+RETURN drug.name, disease.name, protein.name"	"MATCH (drug:Drug)-[:INDICATION]->(disease:Disease)
+WHERE (disease)-[:INTERACTS WITH]->(protein:Protein) AND (protein)-[:INTERACTS WITH]->(drug)
+RETURN drug.name, disease.name, protein.name"	False
+3	What drugs should I not take for a disease that I got because exposure to Lead interacts with a protein relevant to that disease?	Ascorbic acid;Zinc gluconate;Methylprednisolone;Prednisone;Prednisolone;Hydrocortisone;Cortisone acetate;Hydrocortisone acetate;Dexamethasone;Betamethasone;Ozanimod;Triamcinolone;Tolvaptan;Nelarabine	contraindication;gene/protein associated with disease;interacts with gene_protein	Lead	drug;disease;exposure	"Generated Cypher Statement is not valid
+{code: Neo.ClientError.Statement.SyntaxError} {message: Unexpected end of input: expected CYPHER, EXPLAIN, PROFILE or Query (line 0, column 0 (offset: 1))
+""""
+ ^}"	To answer this question, we need to identify the disease and the protein involved in the interaction. Then, we can use Cypher queries to find out which drugs are contraindicated or have off-label uses that might be harmful for the patient. The query should only return nodes that are specifically asked for in the question.			False
+3	What side effects does Prednisone have that also occur when a protein is expressed that is influenced by exposure to Tobacco Smoke Pollution?	Memory impairment;Fever;Leukocytosis;Lethargy;Cardiomegaly;Nausea;Seizure;Vomiting	interacts with gene_protein;gene/protein associated with phenotype;side effect	Prednisone;Tobacco Smoke Pollution	gene_protein;exposure	"Generated Cypher Statement is not valid
+{code: Neo.ClientError.Statement.SyntaxError} {message: Invalid input 'AND': expected
+  ""(""
+  "",""
+  ""CALL""
+  ""CREATE""
+  ""DELETE""
+  ""DETACH""
+  ""FOREACH""
+  ""LOAD""
+  ""MATCH""
+  ""MERGE""
+  ""OPTIONAL""
+  ""REMOVE""
+  ""RETURN""
+  ""SET""
+  ""UNION""
+  ""UNWIND""
+  ""USE""
+  ""USING""
+  ""WHERE""
+  ""WITH""
+  <EOF> (line 1, column 46 (offset: 45))
+""MATCH (p:Prednisone)-[:INDICATION]->(d:Drug) AND (d)-[:EXPOSURE]->(e:Exposure) WHERE e.name = ""Tobacco Smoke Pollution"" RETURN p.name, d.name, e.name;""
+                                              ^}"	"To answer this question, we need to find nodes in the graph database that are related to both Prednisone and the protein expression influenced by tobacco smoke pollution. We can use the relationship types provided in the schema to generate a Cypher statement. Here is an example of how to do this:
+MATCH (p:Prednisone)-[:INDICATION]->(d:Drug) AND (d)-[:EXPOSURE]->(e:Exposure) WHERE e.name = ""Tobacco Smoke Pollution"" RETURN p.name, d.name, e.name;
+This Cypher statement will return the names of all Prednisone drugs that are indicated for a disease that is also associated with exposure to Tobacco Smoke Pollution."	"MATCH (p:Prednisone)-[:INDICATION]->(d:Drug) AND (d)-[:EXPOSURE]->(e:Exposure) WHERE e.name = ""Tobacco Smoke Pollution"" RETURN p.name, d.name, e.name;"	"MATCH (p:Prednisone)-[:INDICATION]->(d:Drug) AND (d)-[:EXPOSURE]->(e:Exposure) WHERE e.name = ""Tobacco Smoke Pollution"" RETURN p.name, d.name, e.name;"	False
+3	What side effects does Dexamethasone have that also occur when a protein is expressed that is influenced by exposure to Tobacco Smoke Pollution?	Fever;Leukocytosis;Lethargy;Cardiomegaly;Nausea;Seizure;Vomiting	interacts with gene_protein;gene/protein associated with phenotype;side effect	Dexamethasone;Tobacco Smoke Pollution	gene_protein;exposure	'Disease'	"To answer this question, we need to find nodes in the graph database that are related to both Dexamethasone and the protein expression influenced by exposure to Tobacco Smoke Pollution. We can use the relationship properties provided in the schema to generate a Cypher statement. Here is an example:
+MATCH (drug:Drug {name:""Dexamethasone""})-[:INDICATION]->(disease:Disease {name:""Inflammation""})
+MATCH (protein:Gene_Protein {name:""Protein X""})-[:EXPOSURE]->(exposure:Exposure {name:""Tobacco Smoke Pollution""})
+RETURN drug, disease, protein, exposure
+This Cypher statement will return all nodes related to Dexamethasone and the protein expression influenced by exposure to Tobacco Smoke Pollution."	"MATCH (drug:Drug {name:""Dexamethasone""})-[:INDICATION]->(disease:Disease {name:""Inflammation""})
+MATCH (protein:Gene_Protein {name:""Protein X""})-[:EXPOSURE]->(exposure:Exposure {name:""Tobacco Smoke Pollution""})
+RETURN drug, disease, protein, exposure"		False
+3	What drugs can I take that are indicated for a disease whose phenotype is associated with the gene POMC?	Eculizumab	gene/protein associated with phenotype;phenotype present in disease;indication	POMC	drug;disease;phenotype;gene_protein	'INDICATION'	"To answer this question, we need to find all drugs that have an indication relationship with a disease that has a positive association with the gene POMC. We can use the Cypher statement ""MATCH (drug)-[:INDICATION]->(disease) WHERE (disease)-[:POMC_ASSOCIATION]->() RETURN drug."" This will return all drugs that have an indication relationship with a disease that has a positive association with POMC."	"To answer this question, we need to find all drugs that have an indication relationship with a disease that has a positive association with the gene POMC. We can use the Cypher statement ""MATCH (drug)-[:INDICATION]->(disease) WHERE (disease)-[:POMC_ASSOCIATION]->() RETURN drug."" This will return all drugs that have an indication relationship with a disease that has a positive association with POMC."		False
+3	What drugs can I take that are indicated for a disease whose phenotype is associated with the gene IFNG	Eculizumab	gene/protein associated with phenotype;phenotype present in disease;indication	IFNG	drug;disease;phenotype;gene_protein	'INDICATION'	"To answer this, we need to find all drugs that have an indication relationship with a disease that has a positive association with the gene IFNG. We can use the Cypher statement ""MATCH (drug)-[:INDICATION]->(disease) WHERE (disease)-[:IFNG_ASSOCIATION]->() RETURN drug."""	"To answer this, we need to find all drugs that have an indication relationship with a disease that has a positive association with the gene IFNG. We can use the Cypher statement ""MATCH (drug)-[:INDICATION]->(disease) WHERE (disease)-[:IFNG_ASSOCIATION]->() RETURN drug."""		False
+3	What drugs can I take that are approved for off-label-use for a disease that I got because exposure to Tobacco Smoke Pollution interacts with a protein relevant to that disease?	Methylprednisolone;Prednisone;Prednisolone;Hydrocortisone;Cortisone acetate;Dexamethasone;Betamethasone;Triamcinolone	off_label_use;gene/protein associated with disease;interacts with gene_protein	Tobacco Smoke Pollution	drug;disease;exposure	'INDICATION'	"To answer this question, we need to find all the drugs that have an approved off-label use and are relevant to the disease you mentioned. We can then filter out those that do not interact with the protein of interest. The resulting list will be the set of drugs that could potentially help you. Here is a Cypher statement that should accomplish this task:
+MATCH (drug)-[:INDICATION]->(disease) WHERE disease.name = 'Tobacco Smoke Pollution' AND (drug)-[:OFF_LABEL_USE]->() RETURN drug.name
+Note: This query will return all drugs that have an approved off-label use for the disease you mentioned, regardless of whether they interact with the protein of interest."	MATCH (drug)-[:INDICATION]->(disease) WHERE disease.name = 'Tobacco Smoke Pollution' AND (drug)-[:OFF_LABEL_USE]->() RETURN drug.name		False
+3	What drugs can I take that are approved for off-label-use for a disease that I got because exposure to Particulate Matter interacts with a protein relevant to that disease?	Methylprednisolone;Prednisone;Prednisolone;Hydrocortisone;Cortisone acetate;Dexamethasone;Betamethasone;Triamcinolone	off_label_use;gene/protein associated with disease;interacts with gene_protein	Particulate Matter	drug;disease;exposure	'INDICATION'	"To answer this question, we need to find all the drugs that have an approved off-label use and are relevant to the disease you mentioned. We can then filter out those that do not interact with the protein of interest. The resulting list will be the set of drugs that could potentially help you. Here is a Cypher statement that should accomplish this task:
+MATCH (drug)-[:INDICATION]->(disease) WHERE disease.name = 'Particulate Matter Interaction Disease' AND (drug)-[:OFF_LABEL_USE]->() RETURN drug.name
+Note: This Cypher statement assumes that the disease name is Particulate Matter Interaction Disease, which may not be the actual name of your disease. Please adjust accordingly."	MATCH (drug)-[:INDICATION]->(disease) WHERE disease.name = 'Particulate Matter Interaction Disease' AND (drug)-[:OFF_LABEL_USE]->() RETURN drug.name		False
