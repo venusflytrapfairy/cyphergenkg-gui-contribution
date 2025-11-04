@@ -43,7 +43,7 @@ Then, click on the three dots next to the DBMS and choose Open Folder > Import. 
 
 Start the database.
 
-Then, execute `python import_data.py --file-name kg_file-name.csv`.
+Then, execute `python import_data.py --file_name kg_file-name.csv`.
 
 Check that the data have been imported correctly into the database by checking in the Neo4j Browser.
 
