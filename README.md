@@ -58,6 +58,23 @@ When using the sample graph, check the graph file for an inspiration for questio
 
 The 50 benchmark questions can be found in `questions.tsv`.
 
+## Citation
+
+```bibtex
+@Article{biomedinformatics5040070,
+AUTHOR = {Pusch, Larissa and Conrad, Tim O. F.},
+TITLE = {Combining LLMs and Knowledge Graphs to Reduce Hallucinations in Biomedical Question Answering},
+JOURNAL = {BioMedInformatics},
+VOLUME = {5},
+YEAR = {2025},
+NUMBER = {4},
+ARTICLE-NUMBER = {70},
+URL = {https://www.mdpi.com/2673-7426/5/4/70},
+ISSN = {2673-7426},
+DOI = {10.3390/biomedinformatics5040070}
+}
+```
+
 ## License
 
 MIT License
