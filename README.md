@@ -30,24 +30,6 @@ The goal of this extension is to introduce an additional safety layer between LL
 Added file:
 cypher_validator.py
 
-# pipeline extension
-Natural Language Question
-|
-v
-LLM
-|
-v
-Generated Cypher Query
-|
-v
-Cypher Validator <-- Added in this fork
-|
-v
-Neo4j KG
-
-
----
-
 # gui
 
 This repository contains a web gui for querying knowledge graphs using llms and the instructions on how to use it.
