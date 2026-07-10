@@ -1,3 +1,53 @@
+# CypherGenKG GUI — Extended Contribution
+
+This repository is a personal fork/extension of the original **CypherGenKG-GUI** project developed by the Zuse Institute Berlin (ZIB).
+
+Original repository:
+https://git.zib.de/lpusch/cyphergenkg-gui
+
+Original paper:
+
+Pusch, L. and Conrad, T. O. F. (2025).  
+"Combining LLMs and Knowledge Graphs to Reduce Hallucinations in Biomedical Question Answering."  
+BioMedInformatics, 5(4), 70.  
+https://doi.org/10.3390/biomedinformatics5040070
+
+## My Contribution
+
+### Cypher Query Validation Layer
+
+This repository adds a lightweight Cypher validation utility designed to improve the reliability of LLM-generated knowledge graph queries.
+
+The added component:
+
+- checks whether generated Cypher queries are empty or malformed
+- verifies that queries contain required graph retrieval statements (`MATCH`)
+- blocks potentially destructive Cypher operations (`DELETE`, `DROP`, `REMOVE`, `DETACH`)
+- validates Cypher syntax before execution using Neo4j's `EXPLAIN` functionality
+
+The goal of this extension is to introduce an additional safety layer between LLM-generated queries and knowledge graph execution, reducing failures caused by invalid or unsafe Cypher generation.
+
+Added file:
+cypher_validator.py
+
+# pipeline extension
+Natural Language Question
+|
+v
+LLM
+|
+v
+Generated Cypher Query
+|
+v
+Cypher Validator <-- Added in this fork
+|
+v
+Neo4j KG
+
+
+---
+
 # gui
 
 This repository contains a web gui for querying knowledge graphs using llms and the instructions on how to use it.
